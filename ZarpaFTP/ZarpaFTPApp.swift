@@ -7,6 +7,7 @@ struct ZarpaFTPApp: App {
     @StateObject private var access = AccessManager.shared
 
     init() {
+        DispatchQueue.main.async { UpdateChecker.checkInBackground() }
         if FeatureFlags.proTools {
             DispatchQueue.main.async {
                 BackupManager.shared.startScheduler()
@@ -91,6 +92,7 @@ struct AppCommands: Commands {
     var body: some Commands {
         CommandGroup(replacing: .appInfo) {
             Button("Acerca de ZarpaFTP") { AppInfo.showAboutPanel() }
+            Button("Buscar actualizaciones…") { UpdateChecker.checkManually() }
         }
 
         CommandGroup(replacing: .help) {
