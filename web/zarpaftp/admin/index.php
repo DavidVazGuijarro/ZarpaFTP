@@ -61,21 +61,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $v = trim((string)($_POST['newversion'] ?? ''));
         if (ver_ok($v)) { if (!in_array($v, $c['versions'], true)) $c['versions'][] = $v; $msg = "Versión $v añadida."; } else $err = 'Versión no válida (usa el formato 1.7.0).';
     } elseif ($do === 'prices') {
-        $rows = [];
-        foreach ((array)($_POST['from'] ?? []) as $i => $from) {
-            $from = trim((string)$from); $p = str_replace(',', '.', trim((string)($_POST['price'][$i] ?? '')));
-            if ($from === '' && $p === '') continue;
-            if (!ver_ok($from) || !is_numeric($p) || (float)$p < 0) { $err = 'Revisa los precios: versión con formato 1.2.0 y precio numérico.'; break; }
-            $rows[] = ['from' => $from, 'price' => round((float)$p, 2)];
-        }
-        if (!$err) {
-            if (!$rows) $err = 'Debe haber al menos un precio.';
-            else { usort($rows, fn($a, $b) => version_compare($a['from'], $b['from'])); $c['prices'] = $rows; $msg = 'Precios guardados.'; }
-        }
+        $date = trim((string)($_POST['launch_date'] ?? ''));
+        if ($date !== '' && !launch_date($date)) $err = 'Introduce una fecha válida.';
+        else { $c['launch_date'] = $date; $msg = 'Fecha de lanzamiento guardada.'; }
     } elseif ($do === 'links') {
         $store = trim((string)($_POST['appstore'] ?? '')); $orb = trim((string)($_POST['orbita'] ?? '')); $site = trim((string)($_POST['site_url'] ?? ''));
         $okUrl = fn($u) => $u === '' || (bool)preg_match('#^https://[^\s"<>]+$#', $u);
-        if (!$okUrl($store) || $store === '' || !$okUrl($orb) || !$okUrl($site) || $site === '') $err = 'Las direcciones deben empezar por https://';
+        if (!$okUrl($store) || !$okUrl($orb) || !$okUrl($site) || $site === '') $err = 'Las direcciones deben empezar por https://';
         else { $c['appstore'] = $store; $c['orbita'] = $orb; $c['site_url'] = $site; $msg = 'Enlaces guardados.'; }
     } elseif ($do === 'password') {
         $new = (string)($_POST['new'] ?? '');
@@ -101,7 +93,7 @@ page_head('Administración');
 <?php if ($err): ?><p class="err"><?= h($err) ?></p><?php endif; ?>
 
 <section><h2>Versión que muestra la web</h2>
-<p>Ahora mismo: <strong><?= h($cur) ?></strong>. Se muestran automáticamente las funciones, los idiomas y el precio que corresponden a esa versión.</p>
+<p>Ahora mismo: <strong><?= h($cur) ?></strong>. Se muestran automáticamente las funciones y los idiomas que corresponden a esa versión.</p>
 <form method="post" class="row"><input type="hidden" name="csrf" value="<?= h($_SESSION['csrf']) ?>"><input type="hidden" name="do" value="version">
 <select name="version"><?php foreach ($versions as $v): ?><option<?= $v === $cur ? ' selected' : '' ?>><?= h($v) ?></option><?php endforeach; ?></select>
 <button>Aplicar versión</button></form>
@@ -109,30 +101,27 @@ page_head('Administración');
 <input name="newversion" placeholder="Nueva versión, p. ej. 1.7.0" pattern="\d+\.\d+\.\d+"><button class="sec">Añadir a la lista</button></form></section>
 
 <section><h2>Qué muestra cada versión</h2>
-<div class="tbl"><table><thead><tr><th>Versión</th><th>Precio</th><th>Funciones nuevas</th><th>Idiomas nuevos</th><th></th></tr></thead><tbody>
+<div class="tbl"><table><thead><tr><th>Versión</th><th>Funciones nuevas</th><th>Idiomas nuevos</th><th></th></tr></thead><tbody>
 <?php foreach ($versions as $v):
     $f = array_filter($meta['features'], fn($x) => $x['since'] === $v);
     $l = array_filter($langsMeta, fn($x) => $x['since'] === $v);
     $fn = array_map(fn($x) => (load_lang('es')['features'][$x['id']][0] ?? $x['id']), $f);
     $ln = array_map(fn($x) => (load_lang($x['code'])['name'] ?? $x['code']), $l);
-?><tr<?= $v === $cur ? ' class="cur"' : '' ?>><td><?= h($v) ?><?= $v === $cur ? ' (actual)' : '' ?></td><td><?= h(number_format(price_for($v), 2, ',', '')) ?> €</td>
+?><tr<?= $v === $cur ? ' class="cur"' : '' ?>><td><?= h($v) ?><?= $v === $cur ? ' (actual)' : '' ?></td>
 <td><?= $fn ? h(implode(', ', $fn)) : '—' ?></td><td><?= $ln ? h(implode(', ', $ln)) : '—' ?></td>
 <td><a href="<?= h($siteBase) ?>?v=<?= h($v) ?>" target="_blank" rel="noopener">Vista previa</a></td></tr>
 <?php endforeach; ?></tbody></table></div>
 <p class="hint">Las funciones e idiomas de cada versión se definen en <code>data/features.json</code> y <code>data/languages.json</code> (campo <code>since</code>).</p></section>
 
-<section><h2>Precios</h2>
-<p>Cada fila vale “desde esa versión”. El precio de una versión es el de la fila más reciente que no la supere.</p>
+<section><h2>Precio de lanzamiento en España</h2>
+<p>Días 1–7: 4,99 €. Días 8–14: 7,99 €. Días 15–30: 10,99 €. Desde el día 31: 14,99 €. La web cuenta días naturales en Europe/Madrid. Programa los mismos cambios en App Store Connect.</p>
 <form method="post"><input type="hidden" name="csrf" value="<?= h($_SESSION['csrf']) ?>"><input type="hidden" name="do" value="prices">
-<table class="prices"><thead><tr><th>Desde la versión</th><th>Precio (€)</th></tr></thead><tbody>
-<?php $rows = $c['prices']; $rows[] = ['from' => '', 'price' => '']; foreach ($rows as $p): ?>
-<tr><td><input name="from[]" value="<?= h((string)$p['from']) ?>" placeholder="1.0.0"></td><td><input name="price[]" value="<?= $p['price'] === '' ? '' : h(number_format((float)$p['price'], 2, ',', '')) ?>" placeholder="4,99"></td></tr>
-<?php endforeach; ?></tbody></table>
-<p class="hint">Deja una fila vacía para quitarla. La última fila vacía sirve para añadir otra.</p><button>Guardar precios</button></form></section>
+<label>Fecha del primer día de venta <input type="date" name="launch_date" value="<?= h($c['launch_date']) ?>"></label>
+<p>Deja la fecha vacía para mostrar la campaña como próxima.</p><button>Guardar fecha</button></form></section>
 
 <section><h2>Enlaces</h2>
 <form method="post" class="col"><input type="hidden" name="csrf" value="<?= h($_SESSION['csrf']) ?>"><input type="hidden" name="do" value="links">
-<label>Mac App Store<input name="appstore" value="<?= h($c['appstore']) ?>" required></label>
+<label>Mac App Store<input name="appstore" value="<?= h($c['appstore']) ?>"></label>
 <label>Órbita (vacío = no mostrar la sección “otros proyectos”)<input name="orbita" value="<?= h($c['orbita']) ?>"></label>
 <label>Dirección pública de esta web (para canonical e idiomas)<input name="site_url" value="<?= h($c['site_url']) ?>" required></label>
 <button>Guardar enlaces</button></form></section>

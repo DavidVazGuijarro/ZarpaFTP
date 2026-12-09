@@ -9,18 +9,9 @@
         "1.5.0",
         "1.6.0"
     ],
-    "prices": [
-        {
-            "from": "1.0.0",
-            "price": 4.99
-        },
-        {
-            "from": "1.2.0",
-            "price": 9.99
-        }
-    ],
-    "appstore": "https://apps.apple.com/app/zarpaftp",
+    "appstore": "",
     "orbita": "https://orbita.davidvazguijarro.es",
     "site_url": "https://davidvazguijarro.es/zarpaftp",
-    "admin_hash": "$2y$10$p4M0vYrOQ.eYWJlbTSICqusnF7XfPkCUmNKIVEvfRPfIB7eGPaCJG"
+    "admin_hash": "$2y$10$p4M0vYrOQ.eYWJlbTSICqusnF7XfPkCUmNKIVEvfRPfIB7eGPaCJG",
+    "launch_date": ""
 }

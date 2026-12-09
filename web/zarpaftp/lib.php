@@ -14,8 +14,8 @@ function cfg(): array {
     static $c = null;
     if ($c === null) {
         $c = read_json(DATA . (is_file(DATA . '/config.json') ? '/config.json' : '/config.example.json'), []);
-        $c += ['version' => '1.0.0', 'versions' => ['1.0.0'], 'prices' => [['from' => '1.0.0', 'price' => 4.99]],
-               'appstore' => 'https://apps.apple.com/app/zarpaftp', 'orbita' => '', 'site_url' => 'https://davidvazguijarro.es/zarpaftp', 'admin_hash' => ''];
+        $c += ['version' => '1.0.0', 'versions' => ['1.0.0'], 'launch_date' => '',
+               'appstore' => '', 'orbita' => '', 'site_url' => 'https://davidvazguijarro.es/zarpaftp', 'admin_hash' => ''];
     }
     return $c;
 }
@@ -35,18 +35,29 @@ function all_versions(): array {
     $vs = $c['versions'];
     foreach (read_json(DATA . '/features.json')['features'] ?? [] as $f) $vs[] = $f['since'];
     foreach (read_json(DATA . '/languages.json') as $l) $vs[] = $l['since'];
-    foreach ($c['prices'] as $p) $vs[] = $p['from'];
     $vs = array_values(array_unique(array_filter($vs, 'ver_ok')));
     usort($vs, 'version_compare');
     return $vs;
 }
 
-function price_for(string $v): float {
-    $best = 0.0; $bestFrom = '0.0.0';
-    foreach (cfg()['prices'] as $p) {
-        if (ver_ge($v, $p['from']) && version_compare($p['from'], $bestFrom, '>=')) { $best = (float)$p['price']; $bestFrom = $p['from']; }
+const LAUNCH_PRICES = [1 => 4.99, 8 => 7.99, 15 => 10.99, 31 => 14.99];
+
+function launch_date(string $value): ?DateTimeImmutable {
+    $day = DateTimeImmutable::createFromFormat('!Y-m-d', $value, new DateTimeZone('Europe/Madrid'));
+    return $day && $day->format('Y-m-d') === $value ? $day : null;
+}
+
+// A null stage means the launch has not started. Count calendar days in Spain.
+function price_stage(string $launch, ?DateTimeImmutable $now = null): ?int {
+    $start = launch_date($launch);
+    if (!$start) return null;
+    $today = ($now ?? new DateTimeImmutable())->setTimezone($start->getTimezone())->setTime(0, 0);
+    if ($today < $start) return null;
+    $day = 1 + (int)$start->diff($today)->format('%a');
+    foreach (array_reverse(array_keys(LAUNCH_PRICES)) as $first) {
+        if ($day >= $first) return $first;
     }
-    return $best;
+    return null;
 }
 
 function languages_for(string $v): array {

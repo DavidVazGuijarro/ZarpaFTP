@@ -37,3 +37,6 @@ footer{border-top:1px solid var(--bd);padding:28px 0;color:var(--mut);font-size:
 .langsel a[aria-current]{font-weight:700}
 .flag{border-radius:3px;flex:none}
 html[lang="ja"] h1,html[lang="zh-Hans"] h1{font-size:clamp(28px,5vw,48px);line-height:1.25;word-break:keep-all;overflow-wrap:anywhere}
+
+/* Product site uses the same light palette as Órbita. */
+:root{--bg:#fbfaff;--fg:#19152a;--mut:#5e596f;--alt:#f1eef9;--card:#fff;--bd:#dcd8eb;--ac:#5742bf}
