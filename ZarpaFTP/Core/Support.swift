@@ -54,8 +54,29 @@ final class AppSettings: ObservableObject {
         }
     }
 
+    // Horario de límites (1.3.0)
+    @Published var scheduleEnabled: Bool { didSet { defaults.set(scheduleEnabled, forKey: "scheduleEnabled"); applySpeedLimits() } }
+    @Published var scheduleStartHour: Int { didSet { defaults.set(scheduleStartHour, forKey: "scheduleStartHour"); applySpeedLimits() } }
+    @Published var scheduleEndHour: Int { didSet { defaults.set(scheduleEndHour, forKey: "scheduleEndHour"); applySpeedLimits() } }
+    @Published var scheduleUploadKB: Int { didSet { defaults.set(scheduleUploadKB, forKey: "scheduleUploadKB"); applySpeedLimits() } }
+    @Published var scheduleDownloadKB: Int { didSet { defaults.set(scheduleDownloadKB, forKey: "scheduleDownloadKB"); applySpeedLimits() } }
+    private var scheduleTimer: Timer?
+
+    /// ¿Estamos dentro de la franja horaria con límites propios?
+    var scheduleActiveNow: Bool {
+        guard FeatureFlags.workflowTools, scheduleEnabled else { return false }
+        let h = Calendar.current.component(.hour, from: Date())
+        if scheduleStartHour == scheduleEndHour { return true }
+        return scheduleStartHour < scheduleEndHour ? (h >= scheduleStartHour && h < scheduleEndHour)
+                                                    : (h >= scheduleStartHour || h < scheduleEndHour)
+    }
+
     func applySpeedLimits() {
-        SpeedLimits.shared.configure(uploadKB: uploadLimitKB, downloadKB: downloadLimitKB)
+        if scheduleActiveNow {
+            SpeedLimits.shared.configure(uploadKB: scheduleUploadKB, downloadKB: scheduleDownloadKB)
+        } else {
+            SpeedLimits.shared.configure(uploadKB: uploadLimitKB, downloadKB: downloadLimitKB)
+        }
     }
 
     /// Aplica claro/oscuro/automático a todas las ventanas (incluidos Ajustes y Ayuda).
@@ -77,7 +98,15 @@ final class AppSettings: ObservableObject {
         launchAtLogin = SMAppService.mainApp.status == .enabled
         uploadLimitKB = max(0, defaults.integer(forKey: "uploadLimitKB"))
         downloadLimitKB = max(0, defaults.integer(forKey: "downloadLimitKB"))
-        SpeedLimits.shared.configure(uploadKB: uploadLimitKB, downloadKB: downloadLimitKB)
+        scheduleEnabled = defaults.bool(forKey: "scheduleEnabled")
+        scheduleStartHour = min(max(defaults.object(forKey: "scheduleStartHour") as? Int ?? 9, 0), 23)
+        scheduleEndHour = min(max(defaults.object(forKey: "scheduleEndHour") as? Int ?? 18, 0), 23)
+        scheduleUploadKB = max(0, defaults.integer(forKey: "scheduleUploadKB"))
+        scheduleDownloadKB = max(0, defaults.integer(forKey: "scheduleDownloadKB"))
+        applySpeedLimits()
+        scheduleTimer = Timer.scheduledTimer(withTimeInterval: 60, repeats: true) { [weak self] _ in
+            Task { @MainActor in self?.applySpeedLimits() }
+        }
     }
 }
 

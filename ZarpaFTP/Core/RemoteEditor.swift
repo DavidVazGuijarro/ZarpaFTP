@@ -9,6 +9,7 @@ final class RemoteEditSession: ObservableObject, Identifiable {
         case editing
         case uploading
         case synced
+        case conflict
         case failed(String)
     }
 
@@ -24,6 +25,10 @@ final class RemoteEditSession: ObservableObject, Identifiable {
     fileprivate var knownSize: Int64 = -1
     fileprivate var candidateModified: Date?
     fileprivate var candidateSize: Int64 = -1
+    // Estado del archivo en el servidor cuando lo descargamos (para detectar cambios ajenos)
+    fileprivate var remoteSize: Int64 = -1
+    fileprivate var remoteModified: Date?
+    @Published var conflictInfo = ""
 
     init(remotePath: String, localURL: URL) {
         self.remotePath = remotePath
@@ -75,6 +80,8 @@ final class RemoteEditor: ObservableObject {
         try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
         let local = dir.appendingPathComponent(item.name)
         let session = RemoteEditSession(remotePath: item.path, localURL: local)
+        session.remoteSize = item.size
+        session.remoteModified = item.modified
         sessions.append(session)
 
         let client = make()
@@ -134,13 +141,23 @@ final class RemoteEditor: ObservableObject {
         }
     }
 
-    private func upload(_ session: RemoteEditSession) async {
+    private func upload(_ session: RemoteEditSession, force: Bool = false) async {
         guard let make = makeClient else { session.state = .failed(String(localized: "No hay conexión con el servidor.")); return }
         session.state = .uploading
         let client = make()
         do {
             _ = try await client.connect()
+            if !force, let remote = try await remoteItem(session, client: client), changedOnServer(session, remote) {
+                await client.disconnect()
+                session.conflictInfo = String(localized: "El archivo cambió en el servidor mientras lo editabas.")
+                session.state = .conflict
+                return
+            }
             try await client.upload(local: session.localURL, to: session.remotePath, offset: 0, progress: { _ in }, isCancelled: { false })
+            if let remote = try? await remoteItem(session, client: client) {
+                session.remoteSize = remote.size
+                session.remoteModified = remote.modified
+            }
             await client.disconnect()
             session.lastSync = Date()
             session.state = .synced
@@ -150,6 +167,71 @@ final class RemoteEditor: ObservableObject {
             // Reintentará en cuanto el archivo vuelva a cambiar
             session.knownModified = nil
         }
+    }
+
+    // MARK: Conflictos
+
+    private func remoteItem(_ session: RemoteEditSession, client: RemoteClient) async throws -> FileItem? {
+        let list = try await client.list(RPath.parent(session.remotePath))
+        return list.first { $0.path == session.remotePath || $0.name == RPath.lastComponent(session.remotePath) }
+    }
+
+    private func changedOnServer(_ session: RemoteEditSession, _ remote: FileItem) -> Bool {
+        if session.remoteSize >= 0, remote.size != session.remoteSize { return true }
+        if let known = session.remoteModified, let now = remote.modified, abs(now.timeIntervalSince(known)) > 120 { return true }
+        return false
+    }
+
+    /// Sube tu versión aunque el servidor haya cambiado.
+    func overwriteRemote(_ session: RemoteEditSession) async {
+        let now = fileState(session.localURL)
+        session.knownModified = now.modified
+        session.knownSize = now.size
+        await upload(session, force: true)
+    }
+
+    /// Descarta tus cambios y se queda con la versión del servidor.
+    func useRemoteVersion(_ session: RemoteEditSession) async {
+        guard let make = makeClient else { return }
+        session.state = .downloading
+        let client = make()
+        do {
+            _ = try await client.connect()
+            try await client.download(remote: session.remotePath, to: session.localURL, offset: 0, progress: { _ in }, isCancelled: { false })
+            if let remote = try? await remoteItem(session, client: client) {
+                session.remoteSize = remote.size
+                session.remoteModified = remote.modified
+            }
+            await client.disconnect()
+            let now = fileState(session.localURL)
+            session.knownModified = now.modified
+            session.knownSize = now.size
+            session.state = .editing
+        } catch {
+            await client.disconnect()
+            session.state = .failed(ZarpaFTPError.describe(error))
+        }
+    }
+
+    /// Diferencias por líneas: lo que hay en el servidor frente a tu copia.
+    func diff(_ session: RemoteEditSession) async throws -> [DiffLine] {
+        guard let make = makeClient else { throw ZarpaFTPError.notConnected }
+        let tmp = FileManager.default.temporaryDirectory.appendingPathComponent("zarpaftp-diff-\(UUID().uuidString)")
+        defer { try? FileManager.default.removeItem(at: tmp) }
+        let client = make()
+        do {
+            _ = try await client.connect()
+            try await client.download(remote: session.remotePath, to: tmp, offset: 0, progress: { _ in }, isCancelled: { false })
+            await client.disconnect()
+        } catch { await client.disconnect(); throw error }
+        guard let remoteText = try? String(contentsOf: tmp, encoding: .utf8),
+              let localText = try? String(contentsOf: session.localURL, encoding: .utf8) else {
+            throw ZarpaFTPError.message(String(localized: "Solo se pueden comparar archivos de texto."))
+        }
+        guard let lines = TextDiff.lines(old: remoteText, new: localText) else {
+            throw ZarpaFTPError.message(String(localized: "Los archivos son demasiado grandes para compararlos."))
+        }
+        return lines
     }
 
     // MARK: Terminar
@@ -163,6 +245,7 @@ final class RemoteEditor: ObservableObject {
             await upload(session)
         }
         if case .failed = session.state { return }     // no borramos si no se pudo subir
+        if session.state == .conflict { return }       // ni si hay un conflicto sin resolver
         try? FileManager.default.removeItem(at: session.localURL.deletingLastPathComponent())
         sessions.removeAll { $0.id == session.id }
         if sessions.isEmpty { timer?.invalidate(); timer = nil }

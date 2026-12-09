@@ -39,10 +39,14 @@ enum HelpContent {
     }
 
     static var articles: [HelpArticle] {
-        all.filter { FeatureFlags.proTools || !proOnly.contains($0.id) }
+        all.filter {
+            (FeatureFlags.proTools || !proOnly.contains($0.id)) &&
+            (FeatureFlags.workflowTools || !workflowOnly.contains($0.id))
+        }
     }
 
     private static let proOnly: Set<String> = ["backup", "monitor"]
+    private static let workflowOnly: Set<String> = ["watch", "workflow"]
 
     private static let all: [HelpArticle] = [
         HelpArticle(id: "start", title: "Primeros pasos", symbol: "flag", blocks: [
@@ -191,6 +195,31 @@ enum HelpContent {
             .heading("Avisos"),
             .paragraph("Recibirás una notificación cuando una web deje de responder, cuando vuelva a funcionar, y cuando el certificado o el dominio estén a punto de caducar (14, 7, 3 y 1 días para SSL; 60, 30, 14 y 7 para el dominio)."),
             .tip("El icono de la barra de menús muestra un aviso si alguna web está caída o algo está por caducar. Puedes ocultarlo en Ajustes > Herramientas.")
+        ]),
+        HelpArticle(id: "watch", title: "Carpeta vigilada", symbol: "eye", blocks: [
+            .paragraph("Sube automáticamente a tu servidor cada archivo que guardes en una carpeta de tu Mac. Es ideal para trabajar en local y ver los cambios en el servidor sin arrastrar nada."),
+            .steps([
+                "Abre **Flujo de trabajo > Carpetas vigiladas** (**⌥⌘W**) y pulsa **+**.",
+                "Elige la carpeta de tu Mac, el sitio y la carpeta del servidor.",
+                "Pulsa **Iniciar**."
+            ]),
+            .list([
+                "Los archivos se suben cuando dejan de modificarse, así no se envían a medias.",
+                "Puedes excluir carpetas y archivos (por ejemplo .git o node_modules).",
+                "No se borra nada en el servidor.",
+                "Solo funciona mientras ZarpaFTP esté abierto."
+            ]),
+            .tip("Para sitios con contraseña, guárdala en el gestor de sitios: la carpeta vigilada la lee del llavero.")
+        ]),
+        HelpArticle(id: "workflow", title: "Pestañas, búsqueda y conflictos", symbol: "square.on.square", blocks: [
+            .heading("Pestañas"),
+            .paragraph("Pulsa **⌘T** para abrir otra conexión en una pestaña nueva. Cada pestaña tiene su propio servidor y sus propias transferencias."),
+            .heading("Buscar en el servidor"),
+            .paragraph("Con **⌥⌘F** buscas archivos por nombre (admite * y ?) en la carpeta actual y sus subcarpetas. Con SFTP también puedes buscar texto dentro de los archivos."),
+            .heading("Conflictos al editar"),
+            .paragraph("Si editas un archivo del servidor y alguien lo cambia mientras tanto, ZarpaFTP no lo sobrescribe: te avisa y te deja **ver las diferencias**, **sobrescribir** con tu versión o **usar la del servidor**."),
+            .heading("Horario de límites"),
+            .paragraph("En Ajustes puedes definir otros límites de velocidad para una franja horaria, por ejemplo para no saturar la conexión en horas de trabajo.")
         ]),
         HelpArticle(id: "troubleshooting", title: "Solución de problemas", symbol: "wrench.and.screwdriver", blocks: [
             .heading("«El servidor ha cerrado la conexión»"),

@@ -112,6 +112,35 @@ struct SettingsView: View {
                 Text("0 significa sin límite. El límite se reparte entre las transferencias simultáneas.")
                     .font(.caption).foregroundStyle(.secondary)
             }
+            if FeatureFlags.workflowTools {
+                Section("Horario de límites") {
+                    Toggle("Usar otros límites en una franja horaria", isOn: $settings.scheduleEnabled)
+                    if settings.scheduleEnabled {
+                        Picker("Desde", selection: $settings.scheduleStartHour) {
+                            ForEach(0..<24, id: \.self) { Text(String(format: "%02d:00", $0)).tag($0) }
+                        }
+                        Picker("Hasta", selection: $settings.scheduleEndHour) {
+                            ForEach(0..<24, id: \.self) { Text(String(format: "%02d:00", $0)).tag($0) }
+                        }
+                        LabeledContent("Subida") {
+                            HStack(spacing: 6) {
+                                TextField("", value: $settings.scheduleUploadKB, format: .number)
+                                    .textFieldStyle(.roundedBorder).multilineTextAlignment(.trailing).frame(width: 90)
+                                Text("KB/s")
+                            }
+                        }
+                        LabeledContent("Bajada") {
+                            HStack(spacing: 6) {
+                                TextField("", value: $settings.scheduleDownloadKB, format: .number)
+                                    .textFieldStyle(.roundedBorder).multilineTextAlignment(.trailing).frame(width: 90)
+                                Text("KB/s")
+                            }
+                        }
+                        Text("Dentro de la franja se usan estos límites; fuera, los de arriba. Útil para no saturar la conexión en horas de trabajo.")
+                            .font(.caption).foregroundStyle(.secondary)
+                    }
+                }
+            }
             Text("Cada transferencia simultánea usa su propia conexión. Algunos servidores limitan el número de conexiones por usuario.")
                 .font(.caption)
                 .foregroundStyle(.secondary)

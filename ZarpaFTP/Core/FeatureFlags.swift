@@ -10,6 +10,17 @@ enum FeatureFlags {
     /// Copias de seguridad programadas + monitor de webs, en la versión de la App Store.
     static let proToolsInRelease = true
 
+    /// 1.3.0: carpeta vigilada, buscar en el servidor, pestañas, horario de límites y conflictos al editar.
+    static let workflowToolsInRelease = true
+
+    static var workflowTools: Bool {
+        #if DEBUG
+        return true
+        #else
+        return workflowToolsInRelease
+        #endif
+    }
+
     static var proTools: Bool {
         #if DEBUG
         return true
