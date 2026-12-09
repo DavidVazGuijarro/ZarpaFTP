@@ -42,13 +42,15 @@ enum HelpContent {
         all.filter {
             (FeatureFlags.proTools || !proOnly.contains($0.id)) &&
             (FeatureFlags.workflowTools || !workflowOnly.contains($0.id)) &&
-            (FeatureFlags.deployTools || !deployOnly.contains($0.id))
+            (FeatureFlags.deployTools || !deployOnly.contains($0.id)) &&
+            (FeatureFlags.integrationTools || !integrationOnly.contains($0.id))
         }
     }
 
     private static let proOnly: Set<String> = ["backup", "monitor"]
     private static let workflowOnly: Set<String> = ["watch", "workflow"]
     private static let deployOnly: Set<String> = ["deploy"]
+    private static let integrationOnly: Set<String> = ["cloud"]
 
     private static let all: [HelpArticle] = [
         HelpArticle(id: "start", title: "Primeros pasos", symbol: "flag", blocks: [
@@ -240,6 +242,21 @@ enum HelpContent {
             .heading("Terminal SSH"),
             .paragraph("Con **Servidor > Terminal SSH** (**⌥⌘T**) lanzas comandos en la carpeta actual del servidor. Cada comando es independiente: sirve para tareas rápidas, no para programas interactivos."),
             .tip("Los despliegues y la terminal necesitan SFTP. Para guardar la contraseña, actívalo en el gestor de sitios.")
+        ]),
+        HelpArticle(id: "cloud", title: "Nube, Telegram e informes", symbol: "cloud", blocks: [
+            .heading("Copia en la nube"),
+            .paragraph("Cada copia de seguridad puede subirse además a un servicio de almacenamiento: Amazon S3, Backblaze B2, Cloudflare R2 o cualquier servicio S3 compatible, y también WebDAV (Nextcloud, por ejemplo). Se activa dentro de cada copia, en **Copia en la nube**."),
+            .list([
+                "Pulsa **Probar conexión** para comprobar los datos antes de la primera copia.",
+                "Las claves se guardan en el Llavero.",
+                "Se sube una copia sin cifrar de la última instantánea: elige un servicio de confianza."
+            ]),
+            .heading("Avisos por Telegram"),
+            .paragraph("En **Ajustes > Herramientas** puedes poner el token de un bot de Telegram y el ID de un chat. Las notificaciones del monitor, las copias y los despliegues se reenvían también ahí."),
+            .heading("Más comprobaciones del monitor"),
+            .paragraph("En cada web puedes vigilar puertos TCP (por ejemplo 22 o 3306) y comprobar que el dominio tiene correo configurado: registros MX, SPF y DMARC."),
+            .heading("Informe PDF"),
+            .paragraph("El botón **Informe PDF** del monitor genera un resumen con la disponibilidad, el tiempo de respuesta y las caducidades de todas tus webs, listo para enviar a un cliente.")
         ]),
         HelpArticle(id: "troubleshooting", title: "Solución de problemas", symbol: "wrench.and.screwdriver", blocks: [
             .heading("«El servidor ha cerrado la conexión»"),

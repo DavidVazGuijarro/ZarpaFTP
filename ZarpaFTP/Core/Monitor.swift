@@ -1,5 +1,6 @@
 import Foundation
 import Security
+import Network
 
 // MARK: - Modelos
 
@@ -14,6 +15,30 @@ struct MonitoredSite: Identifiable, Codable, Hashable {
     var domainOverride = ""
     var notify = true
     var paused = false
+    var ports = ""               // puertos TCP a comprobar, separados por comas (1.5)
+    var checkEmailDNS = false    // MX, SPF y DMARC del dominio (1.5)
+
+    init() {}
+
+    init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        id = try c.decodeIfPresent(UUID.self, forKey: .id) ?? UUID()
+        name = try c.decodeIfPresent(String.self, forKey: .name) ?? ""
+        url = try c.decodeIfPresent(String.self, forKey: .url) ?? "https://"
+        intervalMinutes = try c.decodeIfPresent(Int.self, forKey: .intervalMinutes) ?? 5
+        keyword = try c.decodeIfPresent(String.self, forKey: .keyword) ?? ""
+        checkSSL = try c.decodeIfPresent(Bool.self, forKey: .checkSSL) ?? true
+        checkDomain = try c.decodeIfPresent(Bool.self, forKey: .checkDomain) ?? true
+        domainOverride = try c.decodeIfPresent(String.self, forKey: .domainOverride) ?? ""
+        notify = try c.decodeIfPresent(Bool.self, forKey: .notify) ?? true
+        paused = try c.decodeIfPresent(Bool.self, forKey: .paused) ?? false
+        ports = try c.decodeIfPresent(String.self, forKey: .ports) ?? ""
+        checkEmailDNS = try c.decodeIfPresent(Bool.self, forKey: .checkEmailDNS) ?? false
+    }
+
+    var portList: [Int] {
+        ports.split(whereSeparator: { ", ;".contains($0) }).compactMap { Int($0) }.filter { (1...65535).contains($0) }
+    }
 
     var displayName: String { name.isEmpty ? (host ?? url) : name }
     var host: String? { URL(string: url.trimmingCharacters(in: .whitespaces))?.host }
@@ -207,6 +232,7 @@ final class MonitorManager: ObservableObject {
     @Published var sites: [MonitoredSite] = [] { didSet { save() } }
     @Published private(set) var status: [UUID: MonitorStatus] = [:]
     @Published private(set) var checking: Set<UUID> = []
+    @Published private(set) var extras: [UUID: [String]] = [:]
 
     private var loop: Task<Void, Never>?
     private let sitesURL: URL
@@ -312,7 +338,7 @@ final class MonitorManager: ObservableObject {
         st.responseMs = result.ms
         st.error = result.ok ? nil : result.error
         st.samples.append(CheckSample(date: Date(), ok: result.ok, ms: result.ms))
-        if st.samples.count > 288 { st.samples.removeFirst(st.samples.count - 288) }
+        if st.samples.count > 2500 { st.samples.removeFirst(st.samples.count - 2500) }
         if newState != previous { st.since = Date() }
         st.state = newState
 
@@ -364,7 +390,81 @@ final class MonitorManager: ObservableObject {
             }
         }
 
+        // Comprobaciones extra (1.5)
+        if FeatureFlags.integrationTools {
+            var issues: [String] = []
+            for port in site.portList, let host = site.host {
+                if !(await ExtraChecks.portOpen(host: host, port: port)) {
+                    issues.append(String(localized: "El puerto \(port) no responde."))
+                }
+            }
+            if site.checkEmailDNS, let domain = site.registrableDomain {
+                issues += await ExtraChecks.emailDNSIssues(domain)
+            }
+            let previousIssues = extras[site.id] ?? []
+            extras[site.id] = issues
+            if site.notify {
+                for issue in issues where !previousIssues.contains(issue) {
+                    Notifier.post(title: site.displayName, body: issue, id: "extra-\(site.id)-\(issue.hashValue)")
+                }
+            }
+        }
+
         status[site.id] = st
         save()
+    }
+}
+
+// MARK: - Comprobaciones extra
+
+enum ExtraChecks {
+    static func portOpen(host: String, port: Int) async -> Bool {
+        guard let p = NWEndpoint.Port(rawValue: UInt16(port)) else { return false }
+        return await withCheckedContinuation { cont in
+            let conn = NWConnection(host: NWEndpoint.Host(host), port: p, using: .tcp)
+            let box = OnceBox()
+            conn.stateUpdateHandler = { state in
+                switch state {
+                case .ready: if box.fire() { conn.cancel(); cont.resume(returning: true) }
+                case .failed, .cancelled: if box.fire() { cont.resume(returning: false) }
+                default: break
+                }
+            }
+            conn.start(queue: .global())
+            DispatchQueue.global().asyncAfter(deadline: .now() + 6) {
+                if box.fire() { conn.cancel(); cont.resume(returning: false) }
+            }
+        }
+    }
+
+    private final class OnceBox: @unchecked Sendable {
+        private let lock = NSLock(); private var done = false
+        func fire() -> Bool { lock.lock(); defer { lock.unlock() }; if done { return false }; done = true; return true }
+    }
+
+    /// Consulta DNS por HTTPS (Cloudflare). Devuelve los textos de los registros, o nil si no se pudo consultar.
+    static func dns(_ name: String, type: String) async -> [String]? {
+        var c = URLComponents(string: "https://cloudflare-dns.com/dns-query")!
+        c.queryItems = [URLQueryItem(name: "name", value: name), URLQueryItem(name: "type", value: type)]
+        guard let url = c.url else { return nil }
+        var req = URLRequest(url: url, timeoutInterval: 10)
+        req.setValue("application/dns-json", forHTTPHeaderField: "Accept")
+        guard let (data, _) = try? await URLSession.shared.data(for: req),
+              let obj = try? JSONSerialization.jsonObject(with: data) as? [String: Any] else { return nil }
+        let answers = obj["Answer"] as? [[String: Any]] ?? []
+        return answers.compactMap { ($0["data"] as? String)?.replacingOccurrences(of: "\"", with: "") }
+    }
+
+    static func emailDNSIssues(_ domain: String) async -> [String] {
+        var out: [String] = []
+        guard let mx = await dns(domain, type: "MX") else { return [] }       // sin red: no avisamos
+        if mx.isEmpty { out.append(String(localized: "El dominio no tiene registros MX (correo).")) }
+        if let txt = await dns(domain, type: "TXT"), !txt.contains(where: { $0.lowercased().hasPrefix("v=spf1") }) {
+            out.append(String(localized: "Falta el registro SPF del dominio."))
+        }
+        if let dmarc = await dns("_dmarc." + domain, type: "TXT"), !dmarc.contains(where: { $0.lowercased().hasPrefix("v=dmarc1") }) {
+            out.append(String(localized: "Falta el registro DMARC del dominio."))
+        }
+        return out
     }
 }
