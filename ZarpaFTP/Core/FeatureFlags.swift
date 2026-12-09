@@ -43,6 +43,28 @@ enum FeatureFlags {
         #endif
     }
 
+    /// 1.6.0: acciones para la app Atajos.
+    static let shortcutToolsInRelease = true
+
+    static var shortcutTools: Bool {
+        #if DEBUG
+        return true
+        #else
+        return shortcutToolsInRelease
+        #endif
+    }
+
+    /// Recomendación de Órbita en Ayuda. Apagado hasta que confirmes la web y la oferta.
+    static let orbitaPromoInRelease = false
+
+    static var orbitaPromo: Bool {
+        #if DEBUG
+        return true
+        #else
+        return orbitaPromoInRelease
+        #endif
+    }
+
     static var proTools: Bool {
         #if DEBUG
         return true

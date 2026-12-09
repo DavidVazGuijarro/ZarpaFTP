@@ -8,6 +8,8 @@ enum AppInfo {
     static let xHandle = "@davidvaz1999"
     static let xURL = URL(string: "https://x.com/davidvaz1999")!
     static let author = "David Vaz Guijarro"
+    /// Web de Órbita (cambia esta dirección por la definitiva).
+    static let orbitaURL = URL(string: "https://davidvazguijarro.es/orbita")!
 }
 
 import AppKit

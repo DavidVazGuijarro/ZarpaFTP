@@ -43,7 +43,9 @@ enum HelpContent {
             (FeatureFlags.proTools || !proOnly.contains($0.id)) &&
             (FeatureFlags.workflowTools || !workflowOnly.contains($0.id)) &&
             (FeatureFlags.deployTools || !deployOnly.contains($0.id)) &&
-            (FeatureFlags.integrationTools || !integrationOnly.contains($0.id))
+            (FeatureFlags.integrationTools || !integrationOnly.contains($0.id)) &&
+            (FeatureFlags.shortcutTools || !shortcutOnly.contains($0.id)) &&
+            (FeatureFlags.orbitaPromo || $0.id != "orbita")
         }
     }
 
@@ -51,6 +53,7 @@ enum HelpContent {
     private static let workflowOnly: Set<String> = ["watch", "workflow"]
     private static let deployOnly: Set<String> = ["deploy"]
     private static let integrationOnly: Set<String> = ["cloud"]
+    private static let shortcutOnly: Set<String> = ["shortcuts"]
 
     private static let all: [HelpArticle] = [
         HelpArticle(id: "start", title: "Primeros pasos", symbol: "flag", blocks: [
@@ -257,6 +260,18 @@ enum HelpContent {
             .paragraph("En cada web puedes vigilar puertos TCP (por ejemplo 22 o 3306) y comprobar que el dominio tiene correo configurado: registros MX, SPF y DMARC."),
             .heading("Informe PDF"),
             .paragraph("El botón **Informe PDF** del monitor genera un resumen con la disponibilidad, el tiempo de respuesta y las caducidades de todas tus webs, listo para enviar a un cliente.")
+        ]),
+        HelpArticle(id: "shortcuts", title: "Atajos de macOS", symbol: "square.stack.3d.up", blocks: [
+            .paragraph("ZarpaFTP añade acciones a la app **Atajos** para que automatices tareas sin abrir la ventana."),
+            .list([
+                "**Ejecutar una copia de seguridad**: lanza ahora la copia que elijas por su nombre.",
+                "**Comprobar mis webs**: comprueba todas las webs del monitor y te dice cuántas están caídas."
+            ]),
+            .tip("En Atajos, busca ZarpaFTP en la lista de apps para ver las acciones. Puedes ejecutarlas a una hora fija o con un atajo de teclado.")
+        ]),
+        HelpArticle(id: "orbita", title: "Órbita, mi editor de código", symbol: "chevron.left.forwardslash.chevron.right", blocks: [
+            .paragraph("También hago **Órbita**, un editor de código nativo para macOS, rápido y sin anuncios. Si programas las webs que subes con ZarpaFTP, puede que te guste."),
+            .link(title: String(localized: "Conocer Órbita"), url: AppInfo.orbitaURL, symbol: "arrow.up.right.square")
         ]),
         HelpArticle(id: "troubleshooting", title: "Solución de problemas", symbol: "wrench.and.screwdriver", blocks: [
             .heading("«El servidor ha cerrado la conexión»"),
