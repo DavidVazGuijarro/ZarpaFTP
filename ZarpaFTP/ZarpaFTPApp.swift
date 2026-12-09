@@ -7,9 +7,11 @@ struct ZarpaFTPApp: App {
     @StateObject private var access = AccessManager.shared
 
     init() {
-        DispatchQueue.main.async {
-            BackupManager.shared.startScheduler()
-            MonitorManager.shared.start()
+        if FeatureFlags.proTools {
+            DispatchQueue.main.async {
+                BackupManager.shared.startScheduler()
+                MonitorManager.shared.start()
+            }
         }
     }
 
@@ -34,14 +36,17 @@ struct ZarpaFTPApp: App {
                 .environmentObject(settings)
         }
         .defaultSize(width: 980, height: 700)
+        .commandsRemoved()
 
         Window("Monitor de webs", id: "monitor") {
             MonitorView()
                 .environmentObject(settings)
         }
         .defaultSize(width: 920, height: 640)
+        .commandsRemoved()
 
-        MenuBarExtra(isInserted: $settings.showMenuBar) {
+        MenuBarExtra(isInserted: Binding(get: { FeatureFlags.proTools && settings.showMenuBar },
+                                         set: { settings.showMenuBar = $0 })) {
             MonitorMenuContent()
         } label: {
             MonitorMenuLabel()
@@ -87,11 +92,13 @@ struct AppCommands: Commands {
                 .disabled(session == nil || session?.state == .disconnected)
         }
 
-        CommandMenu("Herramientas") {
-            Button("Copias de seguridad…") { openWindow(id: "backup") }
-                .keyboardShortcut("b", modifiers: [.command, .option])
-            Button("Monitor de webs…") { openWindow(id: "monitor") }
-                .keyboardShortcut("m", modifiers: [.command, .option])
+        if FeatureFlags.proTools {
+            CommandMenu("Herramientas") {
+                Button("Copias de seguridad…") { openWindow(id: "backup") }
+                    .keyboardShortcut("b", modifiers: [.command, .option])
+                Button("Monitor de webs…") { openWindow(id: "monitor") }
+                    .keyboardShortcut("m", modifiers: [.command, .option])
+            }
         }
 
         CommandMenu("Archivos") {

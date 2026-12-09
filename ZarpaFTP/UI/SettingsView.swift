@@ -11,7 +11,9 @@ struct SettingsView: View {
             general.tabItem { Label("General", systemImage: "gearshape") }
             appearance.tabItem { Label("Apariencia", systemImage: "paintpalette") }
             transfers.tabItem { Label("Transferencias", systemImage: "arrow.up.arrow.down") }
-            tools.tabItem { Label("Herramientas", systemImage: "wrench.and.screwdriver") }
+            if FeatureFlags.proTools {
+                tools.tabItem { Label("Herramientas", systemImage: "wrench.and.screwdriver") }
+            }
             security.tabItem { Label("Seguridad", systemImage: "lock.shield") }
         }
         .frame(width: 560, height: 460)

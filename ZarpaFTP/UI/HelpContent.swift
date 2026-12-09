@@ -38,7 +38,13 @@ enum HelpContent {
         return "\(v) (\(b))"
     }
 
-    static let articles: [HelpArticle] = [
+    static var articles: [HelpArticle] {
+        all.filter { FeatureFlags.proTools || !proOnly.contains($0.id) }
+    }
+
+    private static let proOnly: Set<String> = ["backup", "monitor"]
+
+    private static let all: [HelpArticle] = [
         HelpArticle(id: "start", title: "Primeros pasos", symbol: "flag", blocks: [
             .paragraph("ZarpaFTP muestra tu Mac a la izquierda y el servidor a la derecha. Transferir es arrastrar archivos de un lado al otro."),
             .steps([
