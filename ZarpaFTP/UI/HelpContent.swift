@@ -39,7 +39,14 @@ enum HelpContent {
     }
 
     static var articles: [HelpArticle] {
-        all.filter { FeatureFlags.orbitaPromo || $0.id != "orbita" }.filter { FeatureFlags.proTools || !proOnly.contains($0.id) }
+        all.filter { FeatureFlags.orbitaPromo || $0.id != "orbita" }.filter {
+            (FeatureFlags.proTools || !proOnly.contains($0.id)) &&
+            (FeatureFlags.workflowTools || !workflowOnly.contains($0.id)) &&
+            (FeatureFlags.deployTools || !deployOnly.contains($0.id)) &&
+            (FeatureFlags.integrationTools || !integrationOnly.contains($0.id)) &&
+            (FeatureFlags.shortcutTools || !shortcutOnly.contains($0.id)) &&
+            (FeatureFlags.orbitaPromo || $0.id != "orbita")
+        }
     }
 
     private static let proOnly: Set<String> = ["backup", "monitor"]
@@ -196,6 +203,70 @@ enum HelpContent {
             .paragraph("Recibirás una notificación cuando una web deje de responder, cuando vuelva a funcionar, y cuando el certificado o el dominio estén a punto de caducar (14, 7, 3 y 1 días para SSL; 60, 30, 14 y 7 para el dominio)."),
             .tip("El icono de la barra de menús muestra un aviso si alguna web está caída o algo está por caducar. Puedes ocultarlo en Ajustes > Herramientas.")
         ]),
+        HelpArticle(id: "watch", title: "Carpeta vigilada", symbol: "eye", blocks: [
+            .paragraph("Sube automáticamente a tu servidor cada archivo que guardes en una carpeta de tu Mac. Es ideal para trabajar en local y ver los cambios en el servidor sin arrastrar nada."),
+            .steps([
+                "Abre **Flujo de trabajo > Carpetas vigiladas** (**⌥⌘W**) y pulsa **+**.",
+                "Elige la carpeta de tu Mac, el sitio y la carpeta del servidor.",
+                "Pulsa **Iniciar**."
+            ]),
+            .list([
+                "Los archivos se suben cuando dejan de modificarse, así no se envían a medias.",
+                "Puedes excluir carpetas y archivos (por ejemplo .git o node_modules).",
+                "No se borra nada en el servidor.",
+                "Solo funciona mientras ZarpaFTP esté abierto."
+            ]),
+            .tip("Para sitios con contraseña, guárdala en el gestor de sitios: la carpeta vigilada la lee del llavero.")
+        ]),
+        HelpArticle(id: "workflow", title: "Pestañas, búsqueda y conflictos", symbol: "square.on.square", blocks: [
+            .heading("Pestañas"),
+            .paragraph("Pulsa **⌘T** para abrir otra conexión en una pestaña nueva. Cada pestaña tiene su propio servidor y sus propias transferencias."),
+            .heading("Buscar en el servidor"),
+            .paragraph("Con **⌥⌘F** buscas archivos por nombre (admite * y ?) en la carpeta actual y sus subcarpetas. Con SFTP también puedes buscar texto dentro de los archivos."),
+            .heading("Conflictos al editar"),
+            .paragraph("Si editas un archivo del servidor y alguien lo cambia mientras tanto, ZarpaFTP no lo sobrescribe: te avisa y te deja **ver las diferencias**, **sobrescribir** con tu versión o **usar la del servidor**."),
+            .heading("Horario de límites"),
+            .paragraph("En Ajustes puedes definir otros límites de velocidad para una franja horaria, por ejemplo para no saturar la conexión en horas de trabajo.")
+        ]),
+        HelpArticle(id: "deploy", title: "Desplegar y terminal SSH", symbol: "paperplane", blocks: [
+            .paragraph("Publica los cambios de tu web con un clic y con red de seguridad: ves qué se va a subir antes de hacerlo y puedes deshacerlo después."),
+            .steps([
+                "Abre **Servidor > Despliegues** (**⌥⌘P**) y pulsa **+**.",
+                "Elige la carpeta de tu Mac, el sitio y la carpeta del servidor.",
+                "Pulsa **Ver cambios** para comparar con el servidor.",
+                "Si todo es correcto, pulsa **Desplegar**."
+            ]),
+            .list([
+                "Antes de subir se guarda una copia de los archivos que se van a reemplazar.",
+                "**Deshacer el último** restaura esos archivos y elimina los nuevos.",
+                "Los **comandos tras subir** se ejecutan por SSH en la carpeta del servidor (por ejemplo, vaciar una caché).",
+                "Solo se compara por tamaño y fecha; no se borra nada del servidor."
+            ]),
+            .heading("Terminal SSH"),
+            .paragraph("Con **Servidor > Terminal SSH** (**⌥⌘T**) lanzas comandos en la carpeta actual del servidor. Cada comando es independiente: sirve para tareas rápidas, no para programas interactivos."),
+            .tip("Los despliegues y la terminal necesitan SFTP. Para guardar la contraseña, actívalo en el gestor de sitios.")
+        ]),
+        HelpArticle(id: "cloud", title: "Nube e informes", symbol: "cloud", blocks: [
+            .heading("Copia en la nube"),
+            .paragraph("Cada copia de seguridad puede subirse además a un servicio de almacenamiento: Amazon S3, Backblaze B2, Cloudflare R2 o cualquier servicio S3 compatible, y también WebDAV (Nextcloud, por ejemplo). Se activa dentro de cada copia, en **Copia en la nube**."),
+            .list([
+                "Pulsa **Probar conexión** para comprobar los datos antes de la primera copia.",
+                "Las claves se guardan en el Llavero.",
+                "Se sube una copia sin cifrar de la última instantánea: elige un servicio de confianza."
+            ]),
+            .heading("Más comprobaciones del monitor"),
+            .paragraph("En cada web puedes vigilar puertos TCP (por ejemplo 22 o 3306) y comprobar que el dominio tiene correo configurado: registros MX, SPF y DMARC."),
+            .heading("Informe PDF"),
+            .paragraph("El botón **Informe PDF** del monitor genera un resumen con la disponibilidad, el tiempo de respuesta y las caducidades de todas tus webs, listo para enviar a un cliente.")
+        ]),
+        HelpArticle(id: "shortcuts", title: "Atajos de macOS", symbol: "square.stack.3d.up", blocks: [
+            .paragraph("ZarpaFTP añade acciones a la app **Atajos** para que automatices tareas sin abrir la ventana."),
+            .list([
+                "**Ejecutar una copia de seguridad**: lanza ahora la copia que elijas por su nombre.",
+                "**Comprobar mis webs**: comprueba todas las webs del monitor y te dice cuántas están caídas."
+            ]),
+            .tip("En Atajos, busca ZarpaFTP en la lista de apps para ver las acciones. Puedes ejecutarlas a una hora fija o con un atajo de teclado.")
+        ]),
         HelpArticle(id: "orbita", title: "Órbita, mi editor de código", symbol: "chevron.left.forwardslash.chevron.right", blocks: [
             .paragraph("También hago **Órbita**, un editor de código nativo para macOS, rápido y sin anuncios. Si programas las webs que subes con ZarpaFTP, puede que te guste."),
             .link(title: String(localized: "Conocer Órbita"), url: AppInfo.orbitaURL, symbol: "arrow.up.right.square")
@@ -225,7 +296,7 @@ enum HelpContent {
             .paragraph("Cliente SFTP, FTPS y FTP nativo para macOS."),
             .paragraph(String(format: String(localized: "Creado por %@"), AppInfo.author)),
             .link(title: "X: \(AppInfo.xHandle)", url: AppInfo.xURL, symbol: "at"),
-            .link(title: "zarpaftp.davidvazguijarro.es", url: AppInfo.webURL, symbol: "globe"),
+            .link(title: "davidvazguijarro.es/zarpaftp", url: AppInfo.webURL, symbol: "globe"),
             .link(title: String(localized: "Política de privacidad"), url: AppInfo.privacyURL, symbol: "hand.raised"),
             .heading("Software de terceros"),
             .list([
