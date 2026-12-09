@@ -57,7 +57,7 @@ enum HelpContent {
             .heading("Claves SSH"),
             .paragraph("En un sitio SFTP puedes elegir **Clave privada** en lugar de contraseña. Se admiten claves OpenSSH **ed25519** y **RSA**, con o sin frase de paso. La frase de paso se guarda en el Llavero."),
             .heading("Gestor de sitios"),
-            .paragraph("Abre el gestor con **⌘K**. Allí puedes crear, duplicar y borrar sitios, y **importar los de FileZilla** desde su archivo sitemanager.xml. Las contraseñas se guardan en el Llavero de macOS, nunca en un archivo."),
+            .paragraph("Abre el gestor con **⌘K**. Allí puedes crear, duplicar y borrar sitios. Las contraseñas se guardan en el Llavero de macOS, nunca en un archivo."),
             .tip("Si dejas desmarcada «Guardar contraseña en el Llavero», ZarpaFTP te la pedirá en cada conexión.")
         ]),
         HelpArticle(id: "files", title: "Archivos y paneles", symbol: "rectangle.split.2x1", blocks: [

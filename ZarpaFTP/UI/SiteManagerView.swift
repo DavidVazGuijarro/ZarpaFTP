@@ -11,7 +11,6 @@ struct SiteManagerView: View {
     @State private var draft = Site()
     @State private var password = ""
     @State private var passphrase = ""
-    @State private var importMessage: String?
 
     var body: some View {
         HStack(spacing: 0) {
@@ -53,12 +52,6 @@ struct SiteManagerView: View {
                     .disabled(selectedID == nil)
                     .help("Eliminar sitio")
                 Spacer()
-                Menu {
-                    Button("Importar desde FileZilla…") { importFileZilla() }
-                } label: { Image(systemName: "square.and.arrow.down") }
-                    .menuStyle(.borderlessButton)
-                    .fixedSize()
-                    .help("Importar")
             }
             .buttonStyle(.borderless)
             .padding(8)
@@ -73,7 +66,6 @@ struct SiteManagerView: View {
             VStack(spacing: 10) {
                 Image(systemName: "server.rack").font(.system(size: 34)).foregroundStyle(.secondary)
                 Text("Crea un sitio con el botón +").foregroundStyle(.secondary)
-                if let importMessage { Text(importMessage).font(.caption).foregroundStyle(.secondary) }
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
         } else {
@@ -185,22 +177,5 @@ struct SiteManagerView: View {
         guard panel.runModal() == .OK, let url = panel.url else { return }
         draft.keyBookmark = try? url.bookmarkData(options: .withSecurityScope, includingResourceValuesForKeys: nil, relativeTo: nil)
         draft.keyDisplayName = url.lastPathComponent
-    }
-
-    private func importFileZilla() {
-        let panel = NSOpenPanel()
-        panel.canChooseFiles = true
-        panel.canChooseDirectories = false
-        panel.allowedContentTypes = [.xml]
-        panel.showsHiddenFiles = true
-        panel.message = "Elige el archivo sitemanager.xml de FileZilla (en ~/.config/filezilla o Biblioteca)"
-        guard panel.runModal() == .OK, let url = panel.url else { return }
-        do {
-            let count = try store.importFileZilla(from: url)
-            importMessage = "Se importaron \(count) sitios."
-            if let first = store.sites.last { select(first.id) }
-        } catch {
-            importMessage = "No se pudo importar: \(ZarpaFTPError.describe(error))"
-        }
     }
 }

@@ -4,6 +4,7 @@ import SwiftUI
 struct MainView: View {
     @EnvironmentObject private var sites: SiteStore
     @EnvironmentObject private var settings: AppSettings
+    @EnvironmentObject private var access: AccessManager
     @StateObject private var session = ConnectionSession()
 
     @Environment(\.openWindow) private var openWindow
@@ -82,6 +83,10 @@ struct MainView: View {
             }
         }
         .focusedSceneObject(session)
+        .onReceive(access.$grantedFolders) { _ in
+            // Al conceder o quitar acceso, el panel local se recarga solo.
+            DispatchQueue.main.async { session.local.reload() }
+        }
         .tint(settings.theme.color)
         .preferredColorScheme(settings.appearance.colorScheme)
         .onAppear {

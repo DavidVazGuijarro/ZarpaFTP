@@ -85,7 +85,7 @@ struct WelcomeView: View {
                 row("lock", "FTPS", "FTP cifrado con TLS, explícito o implícito.")
                 row("lock.open", "FTP", "Sin cifrar. Solo se usa si no queda otra, y te avisa.")
             }
-            Text("Guarda tus servidores en el gestor de sitios, o impórtalos desde FileZilla.")
+            Text("Guarda tus servidores en el gestor de sitios para conectarte con un solo clic.")
                 .foregroundStyle(.secondary)
             Spacer(minLength: 0)
         }
