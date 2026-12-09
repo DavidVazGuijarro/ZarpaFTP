@@ -38,12 +38,6 @@ struct FileItem: Identifiable, Hashable, Sendable {
 // MARK: - Rutas remotas (siempre con "/")
 
 enum RPath {
-    /// Quita barras repetidas y la barra final ("/a//b/" -> "/a/b").
-    static func normalize(_ path: String) -> String {
-        let parts = path.split(separator: "/", omittingEmptySubsequences: true)
-        return "/" + parts.joined(separator: "/")
-    }
-
     static func join(_ base: String, _ name: String) -> String {
         if base == "/" || base.isEmpty { return "/" + name }
         return base.hasSuffix("/") ? base + name : base + "/" + name
@@ -75,13 +69,11 @@ enum RPath {
         return result
     }
 
-    /// Normaliza lo que el usuario escribe en la barra de ruta.
+    /// Normaliza una ruta (también lo que se escribe en la barra de ruta):
+    /// recorta espacios, añade la barra inicial y quita barras repetidas y la final ("/a//b/" -> "/a/b").
     static func normalize(_ input: String) -> String {
-        var p = input.trimmingCharacters(in: .whitespaces)
-        if p.isEmpty { return "/" }
-        if !p.hasPrefix("/") { p = "/" + p }
-        while p.count > 1 && p.hasSuffix("/") { p.removeLast() }
-        return p
+        let parts = input.trimmingCharacters(in: .whitespaces).split(separator: "/", omittingEmptySubsequences: true)
+        return "/" + parts.joined(separator: "/")
     }
 }
 
