@@ -65,6 +65,60 @@ actor SFTPRemoteClient: RemoteClient {
         self.decideHostKey = decideHostKey
     }
 
+    // MARK: Comandos remotos (copias de bases de datos)
+
+    /// Ejecuta un comando por SSH y guarda su salida estándar en un archivo local.
+    /// Devuelve los bytes escritos. Si el comando falla, el error incluye el texto de stderr.
+    func runCommand(_ command: String, output: URL) async throws -> Int64 {
+        try await ensureConnected()
+        guard let ssh else { throw ZarpaFTPError.notConnected }
+        FileManager.default.createFile(atPath: output.path, contents: nil)
+        let handle = try FileHandle(forWritingTo: output)
+        defer { try? handle.close() }
+        var written: Int64 = 0
+        var errText = ""
+        do {
+            let stream = try await ssh.executeCommandStream(command)
+            for try await chunk in stream {
+                switch chunk {
+                case .stdout(let buf):
+                    let data = Data(buf.readableBytesView)
+                    try handle.write(contentsOf: data)
+                    written += Int64(data.count)
+                case .stderr(let buf):
+                    if errText.count < 4000 { errText += String(decoding: buf.readableBytesView, as: UTF8.self) }
+                }
+            }
+        } catch {
+            let detail = errText.trimmingCharacters(in: .whitespacesAndNewlines)
+            if !detail.isEmpty { throw ZarpaFTPError.message(detail) }
+            throw error
+        }
+        return written
+    }
+
+    /// Ejecuta un comando y devuelve su salida (texto), para comandos cortos.
+    func runCommandText(_ command: String) async throws -> String {
+        try await ensureConnected()
+        guard let ssh else { throw ZarpaFTPError.notConnected }
+        var out = ""
+        var errText = ""
+        do {
+            let stream = try await ssh.executeCommandStream(command)
+            for try await chunk in stream {
+                switch chunk {
+                case .stdout(let buf): if out.count < 20_000 { out += String(decoding: buf.readableBytesView, as: UTF8.self) }
+                case .stderr(let buf): if errText.count < 4000 { errText += String(decoding: buf.readableBytesView, as: UTF8.self) }
+                }
+            }
+        } catch {
+            let detail = errText.trimmingCharacters(in: .whitespacesAndNewlines)
+            if !detail.isEmpty { throw ZarpaFTPError.message(detail) }
+            throw error
+        }
+        return out
+    }
+
     // MARK: Conexión
 
     func connect() async throws -> String {

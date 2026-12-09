@@ -6,6 +6,13 @@ struct ZarpaFTPApp: App {
     @StateObject private var settings = AppSettings.shared
     @StateObject private var access = AccessManager.shared
 
+    init() {
+        DispatchQueue.main.async {
+            BackupManager.shared.startScheduler()
+            MonitorManager.shared.start()
+        }
+    }
+
     var body: some Scene {
         WindowGroup {
             MainView()
@@ -21,6 +28,25 @@ struct ZarpaFTPApp: App {
             HelpView()
         }
         .defaultSize(width: 860, height: 600)
+
+        Window("Copias de seguridad", id: "backup") {
+            BackupView()
+                .environmentObject(settings)
+        }
+        .defaultSize(width: 980, height: 700)
+
+        Window("Monitor de webs", id: "monitor") {
+            MonitorView()
+                .environmentObject(settings)
+        }
+        .defaultSize(width: 920, height: 640)
+
+        MenuBarExtra(isInserted: $settings.showMenuBar) {
+            MonitorMenuContent()
+        } label: {
+            MonitorMenuLabel()
+        }
+        .menuBarExtraStyle(.window)
 
         Settings {
             SettingsView()
@@ -59,6 +85,13 @@ struct AppCommands: Commands {
             Button("Desconectar") { Task { await session?.disconnect() } }
                 .keyboardShortcut("d", modifiers: [.command, .option])
                 .disabled(session == nil || session?.state == .disconnected)
+        }
+
+        CommandMenu("Herramientas") {
+            Button("Copias de seguridad…") { openWindow(id: "backup") }
+                .keyboardShortcut("b", modifiers: [.command, .option])
+            Button("Monitor de webs…") { openWindow(id: "monitor") }
+                .keyboardShortcut("m", modifiers: [.command, .option])
         }
 
         CommandMenu("Archivos") {

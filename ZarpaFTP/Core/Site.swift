@@ -79,7 +79,7 @@ enum Keychain {
         guard !value.isEmpty else { return }
         var q = query(account)
         q[kSecValueData as String] = Data(value.utf8)
-        q[kSecAttrAccessible as String] = kSecAttrAccessibleWhenUnlocked
+        q[kSecAttrAccessible as String] = kSecAttrAccessibleAfterFirstUnlock
         SecItemAdd(q as CFDictionary, nil)
     }
 

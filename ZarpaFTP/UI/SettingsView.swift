@@ -11,6 +11,7 @@ struct SettingsView: View {
             general.tabItem { Label("General", systemImage: "gearshape") }
             appearance.tabItem { Label("Apariencia", systemImage: "paintpalette") }
             transfers.tabItem { Label("Transferencias", systemImage: "arrow.up.arrow.down") }
+            tools.tabItem { Label("Herramientas", systemImage: "wrench.and.screwdriver") }
             security.tabItem { Label("Seguridad", systemImage: "lock.shield") }
         }
         .frame(width: 560, height: 460)
@@ -43,6 +44,24 @@ struct SettingsView: View {
                         settings.hasSeenWelcome = false
                         NotificationCenter.default.post(name: .showWelcomeRequested, object: nil)
                     }
+                }
+            }
+        }
+        .formStyle(.grouped)
+    }
+
+    private var tools: some View {
+        Form {
+            Section("Monitor y copias") {
+                Toggle("Mostrar el monitor en la barra de menús", isOn: $settings.showMenuBar)
+                Toggle("Abrir ZarpaFTP al iniciar sesión", isOn: $settings.launchAtLogin)
+                Text("Las copias programadas y las comprobaciones del monitor se hacen mientras ZarpaFTP esté abierto. Con la apertura al iniciar sesión, siguen funcionando sin que tengas que acordarte.")
+                    .font(.caption).foregroundStyle(.secondary)
+            }
+            Section {
+                HStack {
+                    Button("Copias de seguridad…") { openWindow(id: "backup") }
+                    Button("Monitor de webs…") { openWindow(id: "monitor") }
                 }
             }
         }

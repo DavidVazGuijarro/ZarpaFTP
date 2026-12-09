@@ -152,6 +152,40 @@ enum HelpContent {
                 ("Intro", "Conectar (en la barra superior)")
             ])
         ]),
+        HelpArticle(id: "backup", title: "Copias de seguridad", symbol: "externaldrive.badge.timemachine", blocks: [
+            .paragraph("Guarda automáticamente en tu Mac o en iCloud Drive los archivos de tu web y, si quieres, su base de datos, con historial para volver atrás cuando haga falta."),
+            .steps([
+                "Abre **Herramientas > Copias de seguridad** (**⌥⌘B**) y pulsa **+**.",
+                "Elige el **sitio** guardado y la **carpeta del servidor** que quieres copiar.",
+                "Elige la **carpeta de destino** en tu Mac, o pulsa **iCloud Drive** para guardarla allí.",
+                "Elige la **frecuencia** y cuántas copias conservar. Pulsa **Copiar ahora** para probar."
+            ]),
+            .paragraph("Cada copia es una instantánea completa. Los archivos que no han cambiado se reutilizan sin volver a descargarlos, así que las copias nuevas son rápidas y ocupan poco."),
+            .heading("Base de datos"),
+            .paragraph("Con un sitio SFTP puedes incluir la base de datos: ZarpaFTP ejecuta en el servidor un comando de volcado (por ejemplo mysqldump) y guarda el resultado junto a los archivos. Usa el menú **Plantillas** para empezar con MySQL, MariaDB o PostgreSQL. Los comandos se guardan en el Llavero de macOS."),
+            .heading("Restaurar con un clic"),
+            .paragraph("En el historial de la copia, pulsa **Restaurar…**, elige si quieres devolver los archivos, la base de datos o ambos, y confirma. Los archivos existentes se sobrescriben; los que creaste después de la copia no se borran."),
+            .warning("Para que una copia automática pueda conectarse, el sitio debe tener la contraseña guardada en el Llavero y ya haber confiado en la clave del servidor al menos una vez."),
+            .tip("Las copias programadas se hacen mientras ZarpaFTP esté abierto. Activa **Abrir ZarpaFTP al iniciar sesión** en Ajustes > Herramientas para no tener que acordarte.")
+        ]),
+        HelpArticle(id: "monitor", title: "Monitor de webs", symbol: "waveform.path.ecg", blocks: [
+            .paragraph("Vigila tus webs desde la barra de menús: si están caídas, cuándo caduca su certificado SSL y cuándo caduca el dominio. Todo se hace en tu Mac, sin cuentas ni servicios externos."),
+            .steps([
+                "Abre **Herramientas > Monitor de webs** (**⌥⌘M**) y pulsa **+**.",
+                "Escribe la dirección completa, por ejemplo https://ejemplo.com.",
+                "Elige cada cuánto comprobarla y si quieres notificaciones."
+            ]),
+            .heading("Qué comprueba"),
+            .list([
+                "**Disponibilidad**: que la web responda correctamente y cuánto tarda. Antes de avisar de una caída, vuelve a comprobarla para evitar falsas alarmas.",
+                "**Texto de la página**: opcionalmente, que aparezca una palabra concreta.",
+                "**Certificado SSL**: los días que le quedan.",
+                "**Dominio**: los días que faltan para su caducidad, cuando el registro del dominio ofrece ese dato."
+            ]),
+            .heading("Avisos"),
+            .paragraph("Recibirás una notificación cuando una web deje de responder, cuando vuelva a funcionar, y cuando el certificado o el dominio estén a punto de caducar (14, 7, 3 y 1 días para SSL; 60, 30, 14 y 7 para el dominio)."),
+            .tip("El icono de la barra de menús muestra un aviso si alguna web está caída o algo está por caducar. Puedes ocultarlo en Ajustes > Herramientas.")
+        ]),
         HelpArticle(id: "troubleshooting", title: "Solución de problemas", symbol: "wrench.and.screwdriver", blocks: [
             .heading("«El servidor ha cerrado la conexión»"),
             .paragraph("Casi siempre significa que el servidor no ofrece SFTP en ese puerto. Muchos hostings compartidos solo admiten FTP o FTPS por el puerto 21. Usa el modo **Automático** o elige **FTPS explícito**."),

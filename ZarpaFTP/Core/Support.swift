@@ -1,4 +1,5 @@
 import Foundation
+import ServiceManagement
 import AppKit
 import CryptoKit
 import UniformTypeIdentifiers
@@ -43,6 +44,15 @@ final class AppSettings: ObservableObject {
     }
     @Published var theme: AppTheme { didSet { defaults.set(theme.rawValue, forKey: "theme") } }
     @Published var hasSeenWelcome: Bool { didSet { defaults.set(hasSeenWelcome, forKey: "hasSeenWelcome") } }
+    @Published var showMenuBar: Bool { didSet { defaults.set(showMenuBar, forKey: "showMenuBar") } }
+    @Published var launchAtLogin: Bool {
+        didSet {
+            defaults.set(launchAtLogin, forKey: "launchAtLogin")
+            do {
+                if launchAtLogin { try SMAppService.mainApp.register() } else { try SMAppService.mainApp.unregister() }
+            } catch { }
+        }
+    }
 
     func applySpeedLimits() {
         SpeedLimits.shared.configure(uploadKB: uploadLimitKB, downloadKB: downloadLimitKB)
@@ -63,6 +73,8 @@ final class AppSettings: ObservableObject {
         appearance = AppAppearance(rawValue: defaults.string(forKey: "appearance") ?? "") ?? .auto
         theme = AppTheme(rawValue: defaults.string(forKey: "theme") ?? "") ?? .turquesa
         hasSeenWelcome = defaults.bool(forKey: "hasSeenWelcome")
+        showMenuBar = defaults.object(forKey: "showMenuBar") as? Bool ?? true
+        launchAtLogin = SMAppService.mainApp.status == .enabled
         uploadLimitKB = max(0, defaults.integer(forKey: "uploadLimitKB"))
         downloadLimitKB = max(0, defaults.integer(forKey: "downloadLimitKB"))
         SpeedLimits.shared.configure(uploadKB: uploadLimitKB, downloadKB: downloadLimitKB)
