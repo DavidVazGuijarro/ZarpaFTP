@@ -39,7 +39,7 @@ enum HelpContent {
     }
 
     static var articles: [HelpArticle] {
-        all.filter {
+        all.filter { FeatureFlags.orbitaPromo || $0.id != "orbita" }.filter {
             (FeatureFlags.proTools || !proOnly.contains($0.id)) &&
             (FeatureFlags.workflowTools || !workflowOnly.contains($0.id)) &&
             (FeatureFlags.deployTools || !deployOnly.contains($0.id))
@@ -240,6 +240,10 @@ enum HelpContent {
             .heading("Terminal SSH"),
             .paragraph("Con **Servidor > Terminal SSH** (**⌥⌘T**) lanzas comandos en la carpeta actual del servidor. Cada comando es independiente: sirve para tareas rápidas, no para programas interactivos."),
             .tip("Los despliegues y la terminal necesitan SFTP. Para guardar la contraseña, actívalo en el gestor de sitios.")
+        ]),
+        HelpArticle(id: "orbita", title: "Órbita, mi editor de código", symbol: "chevron.left.forwardslash.chevron.right", blocks: [
+            .paragraph("También hago **Órbita**, un editor de código nativo para macOS, rápido y sin anuncios. Si programas las webs que subes con ZarpaFTP, puede que te guste."),
+            .link(title: String(localized: "Conocer Órbita"), url: AppInfo.orbitaURL, symbol: "arrow.up.right.square")
         ]),
         HelpArticle(id: "troubleshooting", title: "Solución de problemas", symbol: "wrench.and.screwdriver", blocks: [
             .heading("«El servidor ha cerrado la conexión»"),
