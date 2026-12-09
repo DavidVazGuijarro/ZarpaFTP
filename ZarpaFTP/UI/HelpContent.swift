@@ -39,7 +39,7 @@ enum HelpContent {
     }
 
     static var articles: [HelpArticle] {
-        all.filter {
+        all.filter { FeatureFlags.orbitaPromo || $0.id != "orbita" }.filter {
             (FeatureFlags.proTools || !proOnly.contains($0.id)) &&
             (FeatureFlags.workflowTools || !workflowOnly.contains($0.id)) &&
             (FeatureFlags.deployTools || !deployOnly.contains($0.id)) &&
