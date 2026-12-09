@@ -3789,6 +3789,42 @@
             "state": "translated",
             "value": "Implementação sem nome"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Implementatie zonder naam"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wdrożenie bez nazwy"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Развёртывание без названия"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adsız dağıtım"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "名称未設定のデプロイ"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未命名部署"
+          }
         }
       }
     },
@@ -3841,6 +3877,42 @@
           "stringUnit": {
             "state": "translated",
             "value": "Escolha um site para esta implementação."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kies een site voor deze implementatie."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wybierz witrynę dla tego wdrożenia."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Выберите сайт для этого развёртывания."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu dağıtım için bir site seçin."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "このデプロイのサイトを選んでください。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请为此部署选择一个站点。"
           }
         }
       }
@@ -3895,6 +3967,42 @@
             "state": "translated",
             "value": "Escolha a pasta local."
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kies de lokale map."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wybierz folder lokalny."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Выберите локальную папку."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yerel klasörü seçin."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ローカルフォルダを選んでください。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请选择本地文件夹。"
+          }
         }
       }
     },
@@ -3947,6 +4055,42 @@
           "stringUnit": {
             "state": "translated",
             "value": "A comparar com o servidor…"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vergelijken met de server…"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Porównywanie z serwerem…"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сравнение с сервером…"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sunucuyla karşılaştırılıyor…"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "サーバーと比較中…"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在与服务器比较…"
           }
         }
       }
@@ -4001,6 +4145,42 @@
             "state": "translated",
             "value": "Não há alterações para implementar."
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Er zijn geen wijzigingen om te implementeren."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Brak zmian do wdrożenia."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Нет изменений для развёртывания."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dağıtılacak değişiklik yok."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "デプロイする変更はありません。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "没有需要部署的更改。"
+          }
         }
       }
     },
@@ -4053,6 +4233,42 @@
           "stringUnit": {
             "state": "translated",
             "value": "%lld ficheiros para enviar."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld bestanden om te uploaden."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pliki do wysłania: %lld."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Файлов к отправке: %lld."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yüklenecek %lld dosya."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "アップロードするファイル: %lld 個。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "有 %lld 个文件待上传。"
           }
         }
       }
@@ -4107,6 +4323,42 @@
             "state": "translated",
             "value": "A guardar uma cópia do que vai ser substituído…"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopie opslaan van wat wordt vervangen…"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zapisywanie kopii tego, co zostanie zastąpione…"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сохранение копии того, что будет заменено…"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Değiştirilecek dosyaların kopyası kaydediliyor…"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "置き換えられる内容のコピーを保存中…"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在保存将被替换内容的副本…"
+          }
         }
       }
     },
@@ -4159,6 +4411,42 @@
           "stringUnit": {
             "state": "translated",
             "value": "A enviar ficheiros…"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bestanden uploaden…"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wysyłanie plików…"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Отправка файлов…"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dosyalar yükleniyor…"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ファイルをアップロード中…"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在上传文件…"
           }
         }
       }
@@ -4213,6 +4501,42 @@
             "state": "translated",
             "value": "%lld ficheiros enviados."
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld bestanden geüpload."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wysłane pliki: %lld."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Отправлено файлов: %lld."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld dosya yüklendi."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld 個のファイルをアップロードしました。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已上传 %lld 个文件。"
+          }
         }
       }
     },
@@ -4265,6 +4589,42 @@
           "stringUnit": {
             "state": "translated",
             "value": "Os comandos só podem ser executados com SFTP (SSH)."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opdrachten kunnen alleen worden uitgevoerd via SFTP (SSH)."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Polecenia można wykonywać tylko przez SFTP (SSH)."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Команды можно выполнять только по SFTP (SSH)."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Komutlar yalnızca SFTP (SSH) ile çalıştırılabilir."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "コマンドは SFTP (SSH) でのみ実行できます。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "命令只能通过 SFTP (SSH) 执行。"
           }
         }
       }
@@ -4319,6 +4679,42 @@
             "state": "translated",
             "value": "Implementação concluída."
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Implementatie voltooid."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wdrożenie zakończone."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Развёртывание завершено."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dağıtım tamamlandı."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "デプロイが完了しました。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "部署完成。"
+          }
         }
       }
     },
@@ -4371,6 +4767,42 @@
           "stringUnit": {
             "state": "translated",
             "value": "Implementação concluída"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Implementatie voltooid"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wdrożenie zakończone"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Развёртывание завершено"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dağıtım tamamlandı"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "デプロイが完了しました"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "部署完成"
           }
         }
       }
@@ -4425,6 +4857,42 @@
             "state": "translated",
             "value": "A desfazer a última implementação…"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Laatste implementatie ongedaan maken…"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cofanie ostatniego wdrożenia…"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Отмена последнего развёртывания…"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Son dağıtım geri alınıyor…"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "直前のデプロイを元に戻し中…"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在撤销上一次部署…"
+          }
         }
       }
     },
@@ -4477,6 +4945,42 @@
           "stringUnit": {
             "state": "translated",
             "value": "Implementação desfeita: %lld restaurados, %lld removidos."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Implementatie ongedaan gemaakt: %lld hersteld, %lld verwijderd."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wdrożenie cofnięto: przywrócono %lld, usunięto %lld."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Развёртывание отменено: восстановлено %lld, удалено %lld."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dağıtım geri alındı: %lld geri yüklendi, %lld silindi."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "デプロイを元に戻しました: 復元 %lld 件、削除 %lld 件。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "部署已撤销：恢复 %lld 个，删除 %lld 个。"
           }
         }
       }
@@ -17525,6 +18029,42 @@
             "state": "translated",
             "value": "Ainda não tem implementações"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je hebt nog geen implementaties"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nie masz jeszcze wdrożeń"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Развёртываний пока нет"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Henüz dağıtımınız yok"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "デプロイはまだありません"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "还没有部署"
+          }
         }
       }
     },
@@ -17577,6 +18117,42 @@
           "stringUnit": {
             "state": "translated",
             "value": "Crie uma com o botão +"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Maak er een met de knop +"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Utwórz jedno przyciskiem +"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Создайте его кнопкой +"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "+ düğmesiyle bir tane oluşturun"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "+ ボタンで作成してください"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "点按 + 按钮创建一个"
           }
         }
       }
@@ -17631,6 +18207,42 @@
             "state": "translated",
             "value": "Nova implementação"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nieuwe implementatie"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nowe wdrożenie"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Новое развёртывание"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yeni dağıtım"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "新規デプロイ"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "新建部署"
+          }
         }
       }
     },
@@ -17683,6 +18295,42 @@
           "stringUnit": {
             "state": "translated",
             "value": "Escolha uma implementação ou crie uma nova"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kies een implementatie of maak een nieuwe"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wybierz wdrożenie lub utwórz nowe"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Выберите развёртывание или создайте новое"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir dağıtım seçin veya yeni bir tane oluşturun"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "デプロイを選ぶか、新規作成してください"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "选择一个部署或新建一个"
           }
         }
       }
@@ -17737,6 +18385,42 @@
             "state": "translated",
             "value": "Origem e destino"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bron en bestemming"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Źródło i cel"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Источник и назначение"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kaynak ve hedef"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ソースと宛先"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "来源和目标"
+          }
         }
       }
     },
@@ -17789,6 +18473,42 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sem pasta local"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geen lokale map"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Brak folderu lokalnego"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Нет локальной папки"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yerel klasör yok"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ローカルフォルダなし"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "没有本地文件夹"
           }
         }
       }
@@ -17843,6 +18563,42 @@
             "state": "translated",
             "value": "Comandos após enviar (um por linha, só SFTP)"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opdrachten na het uploaden (één per regel, alleen SFTP)"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Polecenia po wysłaniu (po jednym w wierszu, tylko SFTP)"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Команды после отправки (по одной в строке, только SFTP)"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yüklemeden sonraki komutlar (her satıra bir tane, yalnızca SFTP)"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "アップロード後のコマンド (1 行に 1 つ、SFTP のみ)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "上传后的命令（每行一个，仅 SFTP）"
+          }
         }
       }
     },
@@ -17895,6 +18651,42 @@
           "stringUnit": {
             "state": "translated",
             "value": "São executados na pasta do servidor, por exemplo: composer install --no-dev"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ze worden uitgevoerd in de servermap, bijvoorbeeld: composer install --no-dev"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Są wykonywane w folderze serwera, na przykład: composer install --no-dev"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Выполняются в папке сервера, например: composer install --no-dev"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sunucu klasöründe çalıştırılırlar, örneğin: composer install --no-dev"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "サーバーのフォルダで実行されます。例: composer install --no-dev"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在服务器文件夹中执行，例如：composer install --no-dev"
           }
         }
       }
@@ -17949,6 +18741,42 @@
             "state": "translated",
             "value": "Ver alterações"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wijzigingen bekijken"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zobacz zmiany"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Посмотреть изменения"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Değişiklikleri gör"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "変更を表示"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "查看更改"
+          }
         }
       }
     },
@@ -18001,6 +18829,42 @@
           "stringUnit": {
             "state": "translated",
             "value": "Implementar"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Implementeren"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wdróż"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Развернуть"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dağıt"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "デプロイ"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "部署"
           }
         }
       }
@@ -18055,6 +18919,42 @@
             "state": "translated",
             "value": "Desfazer o último"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Laatste ongedaan maken"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cofnij ostatnie"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Отменить последнее"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sonuncuyu geri al"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "直前のものを元に戻す"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "撤销上一次"
+          }
         }
       }
     },
@@ -18107,6 +19007,42 @@
           "stringUnit": {
             "state": "translated",
             "value": "Implementação de %@"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Implementatie van %@"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wdrożenie z %@"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Развёртывание от %@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ tarihli dağıtım"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ のデプロイ"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ 的部署"
           }
         }
       }
@@ -18161,6 +19097,42 @@
             "state": "translated",
             "value": "Antes de enviar, é guardada uma cópia dos ficheiros a substituir para poder desfazer."
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voor het uploaden wordt een kopie bewaard van de bestanden die worden vervangen, zodat je het ongedaan kunt maken."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Przed wysłaniem zapisywana jest kopia plików, które zostaną zastąpione, aby można było to cofnąć."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Перед отправкой сохраняется копия заменяемых файлов, чтобы это можно было отменить."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yüklemeden önce, geri alabilmeniz için değiştirilecek dosyaların bir kopyası kaydedilir."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "アップロードの前に、元に戻せるよう置き換えられるファイルのコピーを保存します。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "上传之前会保存将被替换文件的副本，以便撤销。"
+          }
         }
       }
     },
@@ -18213,6 +19185,42 @@
           "stringUnit": {
             "state": "translated",
             "value": "Novo"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nieuw"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nowy"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Новый"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yeni"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "新規"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "新增"
           }
         }
       }
@@ -18267,6 +19275,42 @@
             "state": "translated",
             "value": "Modificado"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gewijzigd"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zmieniony"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Изменён"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Değiştirilmiş"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "変更あり"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已修改"
+          }
         }
       }
     },
@@ -18319,6 +19363,42 @@
           "stringUnit": {
             "state": "translated",
             "value": "…e mais %lld"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "…en nog %lld"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "…i jeszcze %lld"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "…и ещё %lld"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "…ve %lld tane daha"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "…ほか %lld 件"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "…还有 %lld 个"
           }
         }
       }
@@ -18373,6 +19453,42 @@
             "state": "translated",
             "value": "Registo"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Logboek"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dziennik"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Журнал"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kayıt"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ログ"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "日志"
+          }
         }
       }
     },
@@ -18425,6 +19541,42 @@
           "stringUnit": {
             "state": "translated",
             "value": "Escolha a pasta que quer implementar"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kies de map die je wilt implementeren"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wybierz folder do wdrożenia"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Выберите папку для развёртывания"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dağıtmak istediğiniz klasörü seçin"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "デプロイするフォルダを選んでください"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "选择要部署的文件夹"
           }
         }
       }
@@ -36902,6 +38054,42 @@
             "state": "translated",
             "value": "Implementar e terminal SSH"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Implementeren en SSH-terminal"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wdrażanie i terminal SSH"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Развёртывание и SSH-терминал"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dağıtım ve SSH terminali"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "デプロイと SSH ターミナル"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "部署和 SSH 终端"
+          }
         }
       }
     },
@@ -36954,6 +38142,42 @@
           "stringUnit": {
             "state": "translated",
             "value": "Publique as alterações do seu site com um clique e com rede de segurança: vê o que vai ser enviado antes de o fazer e pode desfazer depois."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Publiceer de wijzigingen van je website met één klik en met vangnet: je ziet wat er wordt geüpload voordat je het doet en je kunt het achteraf ongedaan maken."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Publikuj zmiany swojej strony jednym kliknięciem i z siatką bezpieczeństwa: widzisz, co zostanie wysłane, zanim to zrobisz, i możesz to potem cofnąć."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Публикуйте изменения сайта одним щелчком и со страховкой: вы видите, что будет отправлено, до отправки и можете отменить после."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sitenizin değişikliklerini tek tıkla ve güvenceyle yayınlayın: yüklemeden önce nelerin yükleneceğini görür, sonra geri alabilirsiniz."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ワンクリックで安全に Web サイトの変更を公開できます。アップロード前に内容を確認でき、後から元に戻すこともできます。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "一键发布您网站的更改，并有安全保障：上传前可以看到将上传的内容，事后还可以撤销。"
           }
         }
       }
@@ -37008,6 +38232,42 @@
             "state": "translated",
             "value": "Abra **Servidor > Implementações** (**⌥⌘P**) e clique em **+**."
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open **Server > Implementaties** (**⌥⌘P**) en klik op **+**."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Otwórz **Serwer > Wdrożenia** (**⌥⌘P**) i kliknij **+**."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Откройте **Сервер > Развёртывания** (**⌥⌘P**) и нажмите **+**."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "**Sunucu > Dağıtımlar**'ı (**⌥⌘P**) açın ve **+**'ya basın."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "**サーバー > デプロイ** (**⌥⌘P**) を開き、**+** をクリックします。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "打开**服务器 > 部署** (**⌥⌘P**)，点按 **+**。"
+          }
         }
       }
     },
@@ -37060,6 +38320,42 @@
           "stringUnit": {
             "state": "translated",
             "value": "Clique em **Ver alterações** para comparar com o servidor."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Klik op **Wijzigingen bekijken** om met de server te vergelijken."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kliknij **Zobacz zmiany**, aby porównać z serwerem."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Нажмите **Посмотреть изменения**, чтобы сравнить с сервером."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sunucuyla karşılaştırmak için **Değişiklikleri gör**'e basın."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "**変更を表示**をクリックして、サーバーと比較します。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "点按**查看更改**以与服务器比较。"
           }
         }
       }
@@ -37114,6 +38410,42 @@
             "state": "translated",
             "value": "Se estiver tudo correto, clique em **Implementar**."
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Als alles klopt, klik je op **Implementeren**."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jeśli wszystko się zgadza, kliknij **Wdróż**."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Если всё верно, нажмите **Развернуть**."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Her şey doğruysa **Dağıt**'a basın."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "問題なければ**デプロイ**をクリックします。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "如果一切无误，点按**部署**。"
+          }
         }
       }
     },
@@ -37166,6 +38498,42 @@
           "stringUnit": {
             "state": "translated",
             "value": "Antes de enviar, é guardada uma cópia dos ficheiros a substituir."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voor het uploaden wordt een kopie bewaard van de bestanden die worden vervangen."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Przed wysłaniem zapisywana jest kopia plików, które zostaną zastąpione."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Перед отправкой сохраняется копия заменяемых файлов."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yüklemeden önce değiştirilecek dosyaların bir kopyası kaydedilir."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "アップロード前に、置き換えられるファイルのコピーが保存されます。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "上传之前会保存将被替换文件的副本。"
           }
         }
       }
@@ -37220,6 +38588,42 @@
             "state": "translated",
             "value": "**Desfazer o último** restaura esses ficheiros e remove os novos."
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "**Laatste ongedaan maken** herstelt die bestanden en verwijdert de nieuwe."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "**Cofnij ostatnie** przywraca te pliki i usuwa nowe."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "**Отменить последнее** восстанавливает эти файлы и удаляет новые."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "**Sonuncuyu geri al** bu dosyaları geri yükler ve yenileri siler."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "**直前のものを元に戻す**は、それらのファイルを復元し、新しいファイルを削除します。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "**撤销上一次**会恢复这些文件并删除新增的文件。"
+          }
         }
       }
     },
@@ -37272,6 +38676,42 @@
           "stringUnit": {
             "state": "translated",
             "value": "Os **comandos após enviar** são executados por SSH na pasta do servidor (por exemplo, limpar uma cache)."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De **opdrachten na het uploaden** worden via SSH in de servermap uitgevoerd (bijvoorbeeld een cache legen)."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "**Polecenia po wysłaniu** są wykonywane przez SSH w folderze serwera (na przykład wyczyszczenie pamięci podręcznej)."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "**Команды после отправки** выполняются по SSH в папке сервера (например, очистка кэша)."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "**Yüklemeden sonraki komutlar** SSH ile sunucu klasöründe çalıştırılır (örneğin önbelleği boşaltmak)."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "**アップロード後のコマンド**は、サーバーのフォルダで SSH 経由で実行されます (例: キャッシュの消去)。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "**上传后的命令**通过 SSH 在服务器文件夹中执行（例如清空缓存）。"
           }
         }
       }
@@ -37326,6 +38766,42 @@
             "state": "translated",
             "value": "A comparação é feita apenas por tamanho e data; nada é apagado no servidor."
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Er wordt alleen op grootte en datum vergeleken; er wordt niets van de server verwijderd."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Porównanie odbywa się tylko według rozmiaru i daty; nic nie jest usuwane z serwera."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сравнение идёт только по размеру и дате; с сервера ничего не удаляется."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yalnızca boyut ve tarihe göre karşılaştırılır; sunucudan hiçbir şey silinmez."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "比較はサイズと日時のみで行われ、サーバー上では何も削除されません。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "只按大小和日期比较；不会删除服务器上的任何内容。"
+          }
         }
       }
     },
@@ -37378,6 +38854,42 @@
           "stringUnit": {
             "state": "translated",
             "value": "Terminal SSH"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SSH-terminal"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Terminal SSH"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SSH-терминал"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SSH terminali"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SSH ターミナル"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SSH 终端"
           }
         }
       }
@@ -37432,6 +38944,42 @@
             "state": "translated",
             "value": "Com **Servidor > Terminal SSH** (**⌥⌘T**) executa comandos na pasta atual do servidor. Cada comando é independente: serve para tarefas rápidas, não para programas interativos."
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Met **Server > SSH-terminal** (**⌥⌘T**) voer je opdrachten uit in de huidige servermap. Elke opdracht is onafhankelijk: handig voor snelle taken, niet voor interactieve programma's."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Przez **Serwer > Terminal SSH** (**⌥⌘T**) uruchamiasz polecenia w bieżącym folderze serwera. Każde polecenie jest niezależne: służy do szybkich zadań, nie do programów interaktywnych."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Через **Сервер > SSH-терминал** (**⌥⌘T**) вы запускаете команды в текущей папке сервера. Каждая команда независима: подходит для быстрых задач, а не для интерактивных программ."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "**Sunucu > SSH terminali** (**⌥⌘T**) ile sunucunun geçerli klasöründe komut çalıştırırsınız. Her komut bağımsızdır: hızlı işler içindir, etkileşimli programlar için değil."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "**サーバー > SSH ターミナル** (**⌥⌘T**) で、サーバーの現在のフォルダでコマンドを実行できます。各コマンドは独立しており、対話型プログラムではなく手早い作業向けです。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "通过**服务器 > SSH 终端** (**⌥⌘T**)，在服务器当前文件夹中运行命令。每个命令都是独立的：适合快速任务，不适合交互式程序。"
+          }
         }
       }
     },
@@ -37484,6 +39032,42 @@
           "stringUnit": {
             "state": "translated",
             "value": "As implementações e o terminal precisam de SFTP. Para guardar a palavra-passe, ative-o no gestor de sites."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Implementaties en de terminal vereisen SFTP. Schakel het bewaren van het wachtwoord in bij het sitebeheer."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wdrożenia i terminal wymagają SFTP. Aby zapisać hasło, włącz to w menedżerze witryn."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Развёртывания и терминал требуют SFTP. Чтобы сохранить пароль, включите это в менеджере сайтов."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dağıtımlar ve terminal SFTP gerektirir. Parolayı kaydetmek için site yöneticisinde etkinleştirin."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "デプロイとターミナルには SFTP が必要です。パスワードを保存するには、サイトマネージャで有効にしてください。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "部署和终端需要 SFTP。要保存密码，请在站点管理器中启用。"
           }
         }
       }
@@ -53469,6 +55053,42 @@
             "state": "translated",
             "value": "Os comandos são executados em %@. Cada um é independente: não há sessão interativa."
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opdrachten worden uitgevoerd in %@. Elke opdracht is onafhankelijk: er is geen interactieve sessie."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Polecenia są wykonywane w %@. Każde jest niezależne: nie ma sesji interaktywnej."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Команды выполняются в %@. Каждая независима: интерактивной сессии нет."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Komutlar %@ içinde çalıştırılır. Her biri bağımsızdır: etkileşimli oturum yoktur."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "コマンドは %@ で実行されます。各コマンドは独立しており、対話型セッションはありません。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "命令在 %@ 中执行。每个命令都是独立的：没有交互式会话。"
+          }
         }
       }
     },
@@ -53522,6 +55142,42 @@
             "state": "translated",
             "value": "Limpar"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wissen"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wyczyść"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Очистить"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Temizle"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "消去"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "清除"
+          }
         }
       }
     },
@@ -53574,6 +55230,42 @@
           "stringUnit": {
             "state": "translated",
             "value": "O terminal só funciona com SFTP (SSH)."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De terminal werkt alleen met SFTP (SSH)."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Terminal działa tylko przez SFTP (SSH)."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Терминал работает только по SFTP (SSH)."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Terminal yalnızca SFTP (SSH) ile çalışır."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ターミナルは SFTP (SSH) でのみ使えます。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "终端仅适用于 SFTP (SSH)。"
           }
         }
       }
@@ -57900,6 +59592,42 @@
             "state": "translated",
             "value": "Implementações"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Implementaties"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wdrożenia"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Развёртывания"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dağıtımlar"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "デプロイ"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "部署"
+          }
         }
       }
     },
@@ -58665,6 +60393,42 @@
             "state": "translated",
             "value": "Implementações…"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Implementaties…"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wdrożenia…"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Развёртывания…"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dağıtımlar…"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "デプロイ…"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "部署…"
+          }
         }
       }
     },
@@ -58717,6 +60481,42 @@
           "stringUnit": {
             "state": "translated",
             "value": "Terminal SSH…"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SSH-terminal…"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Terminal SSH…"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SSH-терминал…"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SSH terminali…"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SSH ターミナル…"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SSH 终端…"
           }
         }
       }
@@ -59251,165 +61051,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "了解 Órbita"
-          }
-        }
-      }
-    },
-    "Órbita, mi editor de código": {
-      "extractionState": "manual",
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Órbita, mi editor de código"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Órbita, my code editor"
-          }
-        },
-        "ca": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Órbita, el meu editor de codi"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Órbita, mein Code-Editor"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Órbita, mon éditeur de code"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Órbita, il mio editor di codice"
-          }
-        },
-        "gl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Órbita, o meu editor de código"
-          }
-        },
-        "pt-PT": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Órbita, o meu editor de código"
-          }
-        }
-      }
-    },
-    "También hago **Órbita**, un editor de código nativo para macOS, rápido y sin anuncios. Si programas las webs que subes con ZarpaFTP, puede que te guste.": {
-      "extractionState": "manual",
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "También hago **Órbita**, un editor de código nativo para macOS, rápido y sin anuncios. Si programas las webs que subes con ZarpaFTP, puede que te guste."
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "I also make **Órbita**, a native code editor for macOS: fast and ad-free. If you code the websites you upload with ZarpaFTP, you might like it."
-          }
-        },
-        "ca": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "També faig **Órbita**, un editor de codi natiu per a macOS, ràpid i sense anuncis. Si programes les webs que puges amb ZarpaFTP, potser t'agradarà."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ich entwickle auch **Órbita**, einen nativen Code-Editor für macOS: schnell und ohne Werbung. Wenn du die Websites programmierst, die du mit ZarpaFTP hochlädst, gefällt er dir vielleicht."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Je fais aussi **Órbita**, un éditeur de code natif pour macOS, rapide et sans publicité. Si tu programmes les sites que tu envoies avec ZarpaFTP, il pourrait te plaire."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Faccio anche **Órbita**, un editor di codice nativo per macOS, veloce e senza pubblicità. Se programmi i siti che carichi con ZarpaFTP, potrebbe piacerti."
-          }
-        },
-        "gl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tamén fago **Órbita**, un editor de código nativo para macOS, rápido e sen anuncios. Se programas as webs que subes con ZarpaFTP, quizais che guste."
-          }
-        },
-        "pt-PT": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Também faço o **Órbita**, um editor de código nativo para macOS, rápido e sem anúncios. Se programa os sites que envia com o ZarpaFTP, talvez goste."
-          }
-        }
-      }
-    },
-    "Conocer Órbita": {
-      "extractionState": "manual",
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Conocer Órbita"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Discover Órbita"
-          }
-        },
-        "ca": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Conèixer Órbita"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Órbita entdecken"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Découvrir Órbita"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Scopri Órbita"
-          }
-        },
-        "gl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Coñecer Órbita"
-          }
-        },
-        "pt-PT": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Conhecer o Órbita"
           }
         }
       }
