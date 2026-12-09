@@ -14,7 +14,7 @@ struct HelpView: View {
     var body: some View {
         NavigationSplitView {
             List(filtered, selection: $selection) { article in
-                Label(article.title, systemImage: article.symbol)
+                Label(LocalizedStringKey(article.title), systemImage: article.symbol)
                     .tag(article.id)
             }
             .navigationSplitViewColumnWidth(min: 200, ideal: 230, max: 280)
@@ -51,7 +51,7 @@ private struct ArticleView: View {
                     Image(systemName: article.symbol)
                         .font(.title)
                         .foregroundStyle(settings.theme.color)
-                    Text(article.title).font(.largeTitle.bold())
+                    Text(LocalizedStringKey(article.title)).font(.largeTitle.bold())
                 }
                 .padding(.bottom, 4)
                 ForEach(Array(article.blocks.enumerated()), id: \.offset) { _, block in
@@ -71,7 +71,7 @@ private struct ArticleView: View {
             Text(LocalizedStringKey(text))
                 .fixedSize(horizontal: false, vertical: true)
         case .heading(let text):
-            Text(text).font(.title3.bold()).padding(.top, 8)
+            Text(LocalizedStringKey(text)).font(.title3.bold()).padding(.top, 8)
         case .steps(let items):
             VStack(alignment: .leading, spacing: 10) {
                 ForEach(Array(items.enumerated()), id: \.offset) { index, item in
@@ -98,16 +98,21 @@ private struct ArticleView: View {
             callout(text, symbol: "lightbulb", color: settings.theme.color)
         case .warning(let text):
             callout(text, symbol: "exclamationmark.triangle", color: .orange)
+        case .link(let title, let url, let symbol):
+            Link(destination: url) {
+                Label(title, systemImage: symbol)
+            }
+            .buttonStyle(.link)
         case .shortcuts(let rows):
             Grid(alignment: .leading, horizontalSpacing: 20, verticalSpacing: 10) {
                 ForEach(Array(rows.enumerated()), id: \.offset) { _, row in
                     GridRow {
-                        Text(row.keys)
+                        Text(LocalizedStringKey(row.keys))
                             .font(.system(.body, design: .rounded).weight(.semibold))
                             .padding(.horizontal, 9)
                             .padding(.vertical, 3)
                             .background(.quaternary, in: RoundedRectangle(cornerRadius: 6))
-                        Text(row.action)
+                        Text(LocalizedStringKey(row.action))
                     }
                 }
             }

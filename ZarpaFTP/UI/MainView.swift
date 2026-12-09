@@ -22,7 +22,7 @@ struct MainView: View {
                         .frame(minWidth: 380)
                 }
                 .frame(minHeight: 300)
-                TransferPanelView(queue: session.queue)
+                TransferPanelView(queue: session.queue, editor: session.editor)
                     .frame(minHeight: 110, idealHeight: 190)
             }
             StatusBarView(session: session)
@@ -52,6 +52,14 @@ struct MainView: View {
                 .help("Cerrar la conexión")
 
                 Button {
+                    session.showSync = true
+                } label: {
+                    Label("Sincronizar", systemImage: "arrow.triangle.2.circlepath")
+                }
+                .disabled(!session.isConnected)
+                .help("Sincronizar las carpetas abiertas")
+
+                Button {
                     openWindow(id: "help")
                 } label: {
                     Label("Ayuda", systemImage: "questionmark.circle")
@@ -76,6 +84,17 @@ struct MainView: View {
         .sheet(item: $session.hostKeyPrompt) { prompt in
             HostKeyPromptView(prompt: prompt)
         }
+        .sheet(item: $session.permissionsRequest) { request in
+            PermissionsSheet(request: request) { mode, recursive in
+                session.applyPermissions(request.items, mode: mode, recursive: recursive)
+            }
+        }
+        .sheet(item: $session.previewModel) { model in
+            PreviewSheet(model: model) { session.closePreview() }
+        }
+        .sheet(isPresented: $session.showSync) {
+            SyncView(session: session)
+        }
         .sheet(isPresented: $session.showWelcome) {
             WelcomeView {
                 settings.hasSeenWelcome = true
@@ -91,6 +110,7 @@ struct MainView: View {
         .preferredColorScheme(settings.appearance.colorScheme)
         .onAppear {
             settings.applyAppearance()
+            RemoteEditor.cleanOldFiles()
             if !settings.hasSeenWelcome { session.showWelcome = true }
         }
         .onReceive(NotificationCenter.default.publisher(for: .showWelcomeRequested)) { _ in

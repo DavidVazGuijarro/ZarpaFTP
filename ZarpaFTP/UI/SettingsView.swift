@@ -13,7 +13,7 @@ struct SettingsView: View {
             transfers.tabItem { Label("Transferencias", systemImage: "arrow.up.arrow.down") }
             security.tabItem { Label("Seguridad", systemImage: "lock.shield") }
         }
-        .frame(width: 540, height: 400)
+        .frame(width: 560, height: 460)
         .tint(settings.theme.color)
         .preferredColorScheme(settings.appearance.colorScheme)
     }
@@ -73,6 +73,24 @@ struct SettingsView: View {
                 ForEach(ExistingFilePolicy.allCases) { Text($0.title).tag($0) }
             }
             Toggle("Conservar la fecha de modificación al descargar", isOn: $settings.preserveModificationDates)
+            Section("Límite de velocidad") {
+                LabeledContent("Subida") {
+                    HStack(spacing: 6) {
+                        TextField("", value: $settings.uploadLimitKB, format: .number)
+                            .textFieldStyle(.roundedBorder).multilineTextAlignment(.trailing).frame(width: 90)
+                        Text("KB/s")
+                    }
+                }
+                LabeledContent("Bajada") {
+                    HStack(spacing: 6) {
+                        TextField("", value: $settings.downloadLimitKB, format: .number)
+                            .textFieldStyle(.roundedBorder).multilineTextAlignment(.trailing).frame(width: 90)
+                        Text("KB/s")
+                    }
+                }
+                Text("0 significa sin límite. El límite se reparte entre las transferencias simultáneas.")
+                    .font(.caption).foregroundStyle(.secondary)
+            }
             Text("Cada transferencia simultánea usa su propia conexión. Algunos servidores limitan el número de conexiones por usuario.")
                 .font(.caption)
                 .foregroundStyle(.secondary)

@@ -197,6 +197,13 @@ actor SFTPRemoteClient: RemoteClient {
         try await client().rename(at: from, to: to)
     }
 
+    func setPermissions(_ path: String, mode: UInt32) async throws {
+        let sftp = try await client()
+        var attrs = SFTPFileAttributes()
+        attrs.permissions = mode & 0o7777
+        try await sftp.setAttributes(at: path, to: attrs)
+    }
+
     func fileSize(_ path: String) async throws -> Int64? {
         let sftp = try await client()
         do {
@@ -225,6 +232,7 @@ actor SFTPRemoteClient: RemoteClient {
 
         let chunk = readChunk
         let window = readWindow
+        let throttle = Throttle(upload: false)
         let file = try await sftp.openFile(filePath: remote, flags: .read)
         var position = UInt64(offset)
         var finished = false
@@ -252,6 +260,7 @@ actor SFTPRemoteClient: RemoteClient {
                     if block.count < Int(chunk) { finished = true; break }
                 }
                 progress(Int64(position))
+                try await throttle.pace(blocks.reduce(0) { $0 + $1.count })
             }
             try await file.close()
         } catch {
@@ -285,6 +294,7 @@ actor SFTPRemoteClient: RemoteClient {
 
         let chunk = writeChunk
         let window = writeWindow
+        let throttle = Throttle(upload: true)
         var position = UInt64(offset)
         do {
             while true {
@@ -306,6 +316,7 @@ actor SFTPRemoteClient: RemoteClient {
                 }
                 position += UInt64(data.count)
                 progress(Int64(position))
+                try await throttle.pace(data.count)
             }
             try await file.close()
         } catch {

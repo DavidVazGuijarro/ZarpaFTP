@@ -129,6 +129,11 @@ final class FTPClient: RemoteClient, @unchecked Sendable {
     func deleteDirectory(_ path: String) async throws { try await runCommands(["RMD " + path]) }
     func rename(_ from: String, to: String) async throws { try await runCommands(["RNFR " + from, "RNTO " + to]) }
 
+    func setPermissions(_ path: String, mode: UInt32) async throws {
+        let octal = String(mode & 0o7777, radix: 8)
+        try await runCommands(["SITE CHMOD \(octal) \(path)"])
+    }
+
     func fileSize(_ path: String) async throws -> Int64? {
         try await onQueue {
             let h = try self.prepare(url: self.url(for: path, directory: false))
@@ -152,6 +157,8 @@ final class FTPClient: RemoteClient, @unchecked Sendable {
             defer { fclose(file) }
 
             mu_opt_ptr(h, CURLOPT_WRITEDATA, UnsafeMutableRawPointer(file))
+            let limit = SpeedLimits.shared.perTransfer(upload: false)
+            if limit > 0 { mu_opt_off(h, CURLOPT_MAX_RECV_SPEED_LARGE, curl_off_t(limit)) }
             if offset > 0 { mu_opt_off(h, CURLOPT_RESUME_FROM_LARGE, curl_off_t(offset)) }
             let box = ProgressBox(report: progress, cancelled: isCancelled, isUpload: false, base: offset)
             try withExtendedLifetime(box) {
@@ -175,6 +182,8 @@ final class FTPClient: RemoteClient, @unchecked Sendable {
             mu_opt_long(h, CURLOPT_UPLOAD, 1)
             mu_opt_ptr(h, CURLOPT_READDATA, UnsafeMutableRawPointer(file))
             mu_opt_off(h, CURLOPT_INFILESIZE_LARGE, curl_off_t(total))
+            let limit = SpeedLimits.shared.perTransfer(upload: true)
+            if limit > 0 { mu_opt_off(h, CURLOPT_MAX_SEND_SPEED_LARGE, curl_off_t(limit)) }
             if offset > 0 { mu_opt_off(h, CURLOPT_RESUME_FROM_LARGE, curl_off_t(offset)) }
             let box = ProgressBox(report: progress, cancelled: isCancelled, isUpload: true, base: offset)
             try withExtendedLifetime(box) {

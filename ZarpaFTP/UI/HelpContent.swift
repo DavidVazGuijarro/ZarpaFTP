@@ -8,12 +8,14 @@ enum HelpBlock {
     case warning(String)
     case shortcuts([(keys: String, action: String)])
     case list([String])
+    case link(title: String, url: URL, symbol: String)
 
     var plainText: String {
         switch self {
         case .paragraph(let s), .heading(let s), .tip(let s), .warning(let s): return s
         case .steps(let a), .list(let a): return a.joined(separator: " ")
         case .shortcuts(let a): return a.map { $0.keys + " " + $0.action }.joined(separator: " ")
+        case .link(let title, _, _): return title
         }
     }
 }
@@ -24,7 +26,9 @@ struct HelpArticle: Identifiable {
     let symbol: String
     let blocks: [HelpBlock]
 
-    var searchableText: String { title + " " + blocks.map(\.plainText).joined(separator: " ") }
+    var searchableText: String {
+        (NSLocalizedString(title, comment: "") + " " + blocks.map { NSLocalizedString($0.plainText, comment: "") }.joined(separator: " "))
+    }
 }
 
 enum HelpContent {
@@ -43,8 +47,8 @@ enum HelpContent {
                 "Cuando se abra el panel derecho, arrastra archivos entre los paneles, o usa los botones **Subir** y **Descargar**.",
                 "Sigue el progreso en el panel **Transferencias**, abajo."
             ]),
-            .tip("Si solo vas a conectarte una vez, no hace falta guardar nada. Para servidores que usas a menudo, pulsa el botón + de la barra para guardarlos."),
-            .paragraph("La primera vez, macOS te pedirá permiso para ver tus carpetas. Es normal: es el sandbox de la App Store, que protege tus archivos.")
+            .tip("Si solo vas a conectarte una vez, no hace falta guardar nada. Para servidores que usas a menudo, guárdalos en el gestor de sitios."),
+            .paragraph("La primera vez, macOS te pedirá permiso para ver tus carpetas. Es normal: es la protección del sandbox de la App Store.")
         ]),
         HelpArticle(id: "connect", title: "Conectar a un servidor", symbol: "bolt.horizontal", blocks: [
             .heading("Modo Automático"),
@@ -65,13 +69,45 @@ enum HelpContent {
             .list([
                 "**Doble clic** en una carpeta la abre. En un archivo, lo sube o lo descarga según el panel.",
                 "**Clic en la cabecera** de una columna ordena la lista.",
-                "**Clic derecho** abre el menú: renombrar, nueva carpeta, copiar ruta, mostrar en Finder y eliminar.",
+                "**Clic derecho** abre el menú: vista previa, editar, permisos, renombrar, nueva carpeta, copiar ruta, mostrar en Finder y eliminar.",
                 "**Arrastra** archivos entre paneles, o desde Finder al panel del servidor."
             ]),
+            .heading("Marcadores de ruta"),
+            .paragraph("Pulsa la estrella de la cabecera de un panel para guardar la carpeta actual como marcador. Los marcadores del servidor son propios de cada servidor, y los del Mac son comunes."),
+            .heading("Vista previa"),
+            .paragraph("Selecciona un archivo y pulsa la **barra espaciadora**. Se muestra con Quick Look: imágenes, PDF, vídeo, texto y más. Los archivos del servidor se descargan antes (hasta 200 MB)."),
+            .heading("Permisos del servidor"),
+            .paragraph("Con clic derecho en un archivo o carpeta del servidor, elige **Permisos…** para marcar lectura, escritura y ejecución, o escribir el valor octal (por ejemplo 755). Funciona por SFTP y por FTP si el servidor admite SITE CHMOD."),
             .heading("Borrar"),
             .paragraph("En tu Mac, los archivos van a la **Papelera** y se pueden recuperar. En el servidor, el borrado es **definitivo** y recursivo para carpetas, por eso se pide confirmación (puedes desactivarla en Ajustes)."),
-            .heading("Permisos de carpetas"),
+            .heading("Permisos de carpetas del Mac"),
             .paragraph("Si al abrir una carpeta ves «ZarpaFTP necesita tu permiso», pulsa **Conceder acceso** y elígela. Queda recordado. Puedes revisar y quitar accesos en Ajustes > General.")
+        ]),
+        HelpArticle(id: "edit", title: "Editar archivos del servidor", symbol: "square.and.pencil", blocks: [
+            .paragraph("Puedes abrir un archivo del servidor en tu editor favorito y que los cambios se suban solos cada vez que guardes."),
+            .steps([
+                "Haz clic derecho en el archivo del servidor y elige **Editar** (o **Editar con…** para escoger la aplicación).",
+                "ZarpaFTP lo descarga y lo abre. Edita y guarda como siempre.",
+                "En cuanto guardas, ZarpaFTP sube el archivo. Verás «Sincronizado» en el panel de transferencias.",
+                "Cuando acabes, pulsa **Terminar**: sube lo último y borra la copia local."
+            ]),
+            .tip("El límite para editar es de 50 MB por archivo. Para archivos más grandes, descárgalos."),
+            .warning("Si el servidor cambia el archivo mientras lo editas, tu versión lo sustituirá al guardar.")
+        ]),
+        HelpArticle(id: "sync", title: "Sincronizar carpetas", symbol: "arrow.triangle.2.circlepath", blocks: [
+            .paragraph("Compara la carpeta abierta en tu Mac con la abierta en el servidor y transfiere solo lo que ha cambiado."),
+            .steps([
+                "Abre en cada panel las dos carpetas que quieres sincronizar.",
+                "Pulsa **Sincronizar** en la barra, o **⌥⌘S**.",
+                "Elige la dirección: del Mac al servidor, del servidor al Mac, o en ambos sentidos.",
+                "Revisa la lista, desmarca lo que no quieras y pulsa **Sincronizar**."
+            ]),
+            .list([
+                "**En ambos sentidos** copia lo que falta en cada lado y, si un archivo es distinto, gana el más reciente. No borra nada.",
+                "**Eliminar lo que sobra** es opcional y siempre pide confirmación. Lo del Mac va a la Papelera.",
+                "**Comparar solo por tamaño** es útil con servidores que no guardan bien las fechas."
+            ]),
+            .tip("Las copias se hacen con la cola de transferencias, así que puedes pausarlas, cancelarlas y reintentarlas.")
         ]),
         HelpArticle(id: "transfers", title: "Transferencias", symbol: "arrow.up.arrow.down", blocks: [
             .paragraph("Todo lo que subes o descargas pasa por la cola. Verás el progreso, la velocidad y el estado de cada archivo."),
@@ -81,10 +117,13 @@ enum HelpContent {
                 "**Reintentar**: las fallidas se pueden reintentar una a una o todas a la vez.",
                 "**Cancelar**: una transferencia, o todas."
             ]),
+            .heading("Límite de velocidad"),
+            .paragraph("En Ajustes > Transferencias puedes limitar la subida y la bajada en KB/s para no saturar tu conexión. El límite se reparte entre las transferencias simultáneas."),
+            .heading("Si cierras la app a medias"),
+            .paragraph("Las transferencias sin terminar se guardan. La próxima vez que te conectes a ese servidor, ZarpaFTP te ofrecerá **Reanudar** desde donde se quedaron."),
             .heading("Si el archivo ya existe"),
             .paragraph("Puedes elegir qué hacer siempre en Ajustes, o que ZarpaFTP pregunte:"),
             .list(["**Sobrescribir** el archivo del destino", "**Omitir** el archivo", "**Reanudar** desde donde se quedó, si el destino es más pequeño", "**Renombrar** el nuevo, por ejemplo «informe (2).pdf»"]),
-            .tip("Si se corta una transferencia grande, vuelve a lanzarla y elige **Reanudar**: continuará desde donde se quedó."),
             .paragraph("Mientras hay transferencias activas, el Mac no se duerme y el icono del Dock muestra cuántas quedan.")
         ]),
         HelpArticle(id: "security", title: "Seguridad y privacidad", symbol: "lock.shield", blocks: [
@@ -95,7 +134,7 @@ enum HelpContent {
             .heading("Certificados FTPS"),
             .paragraph("Por defecto se verifica el certificado del servidor. Algunos hostings usan certificados que no coinciden con el nombre del servidor; en ese caso puedes activar «Aceptar certificados no válidos» en el sitio, sabiendo que reduce la protección."),
             .heading("Tus datos"),
-            .paragraph("ZarpaFTP **no recopila datos**, no tiene publicidad y no usa servicios de análisis. Toda la información (sitios, huellas, ajustes) se queda en tu Mac.")
+            .paragraph("ZarpaFTP **no recopila datos**, no tiene publicidad y no usa servicios de análisis. Toda la información (sitios, huellas, marcadores, ajustes) se queda en tu Mac.")
         ]),
         HelpArticle(id: "shortcuts", title: "Atajos de teclado", symbol: "command", blocks: [
             .shortcuts([
@@ -103,7 +142,9 @@ enum HelpContent {
                 ("⌥⌘D", "Desconectar"),
                 ("⌘U", "Subir los archivos seleccionados"),
                 ("⌘D", "Descargar los archivos seleccionados"),
+                ("⌥⌘S", "Sincronizar carpetas"),
                 ("⌘R", "Actualizar los dos paneles"),
+                ("Espacio", "Vista previa del archivo seleccionado"),
                 ("⌘N", "Nueva ventana (otra conexión)"),
                 ("⌘,", "Ajustes"),
                 ("⌘?", "Abrir esta ayuda"),
@@ -113,23 +154,31 @@ enum HelpContent {
         ]),
         HelpArticle(id: "troubleshooting", title: "Solución de problemas", symbol: "wrench.and.screwdriver", blocks: [
             .heading("«El servidor ha cerrado la conexión»"),
-            .paragraph("Casi siempre significa que el servidor no ofrece SFTP en ese puerto. Muchos hostings compartidos (OVH, por ejemplo) solo admiten FTP o FTPS por el puerto 21. Usa el modo **Automático** o elige **FTPS explícito**."),
+            .paragraph("Casi siempre significa que el servidor no ofrece SFTP en ese puerto. Muchos hostings compartidos solo admiten FTP o FTPS por el puerto 21. Usa el modo **Automático** o elige **FTPS explícito**."),
             .heading("«Rechazó el usuario o la contraseña»"),
             .paragraph("El servidor sí responde, pero los datos no son correctos. Comprueba mayúsculas y minúsculas, y que el usuario no sea el del panel de control sino el de FTP."),
             .heading("Falla el FTPS con un error de certificado"),
             .paragraph("Guarda el servidor como sitio y activa «Aceptar certificados no válidos». Úsalo solo con servidores en los que confíes."),
             .heading("«Se necesita permiso para ver esta carpeta»"),
             .paragraph("Pulsa **Conceder acceso** y elige la carpeta. Es una protección de macOS."),
+            .heading("No puedo cambiar los permisos"),
+            .paragraph("Algunos servidores FTP no admiten SITE CHMOD, y en otros solo el propietario puede cambiarlos. Por SFTP casi siempre funciona."),
             .heading("Las transferencias van lentas"),
-            .list(["Sube el número de transferencias simultáneas en Ajustes.", "Prefiere SFTP o FTPS: muchos hostings limitan el FTP sin cifrar.", "Si hay miles de archivos pequeños, la latencia domina: es normal que tarde más que un único archivo grande."]),
+            .list(["Sube el número de transferencias simultáneas en Ajustes.", "Comprueba que no tienes puesto un límite de velocidad.", "Prefiere SFTP o FTPS: muchos hostings limitan el FTP sin cifrar.", "Si hay miles de archivos pequeños, la latencia domina: es normal que tarde más que un único archivo grande."]),
             .heading("No veo archivos ocultos"),
             .paragraph("Pulsa el icono del ojo en la barra del panel, o actívalo en Ajustes > General."),
             .heading("Un servidor limita las conexiones"),
-            .paragraph("Si aparecen errores al lanzar varias transferencias a la vez, baja las simultáneas a 1 o 2.")
+            .paragraph("Si aparecen errores al lanzar varias transferencias a la vez, baja las simultáneas a 1 o 2."),
+            .paragraph("¿Sigue sin funcionar? Escríbeme y lo miramos."),
+            .link(title: String(localized: "Soporte"), url: AppInfo.supportURL, symbol: "lifepreserver")
         ]),
         HelpArticle(id: "about", title: "Acerca de ZarpaFTP", symbol: "info.circle", blocks: [
-            .paragraph("**ZarpaFTP** versión \(HelpContent.appVersion)"),
-            .paragraph("Cliente SFTP, FTPS y FTP nativo para macOS. Creado por David Vaz Guijarro."),
+            .paragraph(String(format: String(localized: "**ZarpaFTP** versión %@"), HelpContent.appVersion)),
+            .paragraph("Cliente SFTP, FTPS y FTP nativo para macOS."),
+            .paragraph(String(format: String(localized: "Creado por %@"), AppInfo.author)),
+            .link(title: "X: \(AppInfo.xHandle)", url: AppInfo.xURL, symbol: "at"),
+            .link(title: "davidvazguijarro.es/zarpaftp", url: AppInfo.webURL, symbol: "globe"),
+            .link(title: String(localized: "Política de privacidad"), url: AppInfo.privacyURL, symbol: "hand.raised"),
             .heading("Software de terceros"),
             .list([
                 "**Citadel** (SFTP y cliente SSH): licencia MIT",

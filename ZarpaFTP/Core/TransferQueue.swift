@@ -71,6 +71,10 @@ final class TransferJob: ObservableObject, Identifiable {
     let name: String
     let total: Int64
     let remoteModified: Date?
+    /// Sincronización: el usuario ya decidió sobrescribir, no se pregunta.
+    var forceOverwrite = false
+    /// Reanudación de la sesión anterior: continuar donde se quedó sin preguntar.
+    var preferResume = false
 
     @Published var state: State = .queued
     @Published var transferred: Int64 = 0
@@ -113,6 +117,10 @@ final class TransferQueue: ObservableObject {
     @Published private(set) var jobs: [TransferJob] = []
     @Published var pendingConflict: ConflictRequest?
     @Published private(set) var isPlanning = false
+    /// Transferencias que quedaron a medias en la sesión anterior con este servidor.
+    @Published private(set) var resumable: [PersistedTransfer] = []
+    /// Servidor al que pertenece la cola (para guardarla en disco).
+    var siteKey: String?
 
     /// Fábrica de clientes nuevos para transferencias en paralelo (una conexión por transferencia).
     var makeClient: (() -> RemoteClient)?
@@ -176,6 +184,73 @@ final class TransferQueue: ObservableObject {
         }
     }
 
+    // MARK: Cola persistente
+
+    func loadResumable() {
+        guard let key = siteKey else { resumable = []; return }
+        resumable = PendingTransferStore.shared.load(key)
+    }
+
+    func resumePending() {
+        let items = resumable
+        resumable = []
+        for p in items {
+            let job = TransferJob(direction: p.isUpload ? .upload : .download,
+                                  localURL: URL(fileURLWithPath: p.localPath),
+                                  remotePath: p.remotePath, total: p.total, remoteModified: p.remoteModified)
+            job.preferResume = true
+            jobs.append(job)
+        }
+        persist()
+        pump()
+    }
+
+    func discardPending() {
+        resumable = []
+        if let key = siteKey { PendingTransferStore.shared.save([], for: key) }
+    }
+
+    /// Guarda en disco lo que no ha terminado (en cola, en marcha o fallido).
+    private func persist() {
+        guard let key = siteKey else { return }
+        let unfinished = jobs.filter { job in
+            switch job.state {
+            case .queued, .running, .failed: return true
+            default: return false
+            }
+        }.map {
+            PersistedTransfer(isUpload: $0.direction == .upload, localPath: $0.localURL.path,
+                              remotePath: $0.remotePath, total: $0.total, remoteModified: $0.remoteModified)
+        }
+        PendingTransferStore.shared.save(unfinished + resumable, for: key)
+    }
+
+    // MARK: Sincronización
+
+    /// Encola transferencias exactas (origen -> destino) decididas por la sincronización.
+    func enqueueSync(uploads: [(local: URL, remote: String, size: Int64)],
+                     downloads: [(remote: String, local: URL, size: Int64, modified: Date?)],
+                     remoteDirs: [String], using client: RemoteClient) async {
+        isPlanning = true
+        defer { isPlanning = false }
+        for dir in remoteDirs.sorted(by: { $0.count < $1.count }) {
+            try? await client.makeDirectory(dir)    // si ya existe, seguimos
+        }
+        for up in uploads {
+            let job = TransferJob(direction: .upload, localURL: up.local, remotePath: up.remote, total: up.size)
+            job.forceOverwrite = true
+            jobs.append(job)
+        }
+        for down in downloads {
+            try? FileManager.default.createDirectory(at: down.local.deletingLastPathComponent(), withIntermediateDirectories: true)
+            let job = TransferJob(direction: .download, localURL: down.local, remotePath: down.remote,
+                                  total: down.size, remoteModified: down.modified)
+            job.forceOverwrite = true
+            jobs.append(job)
+        }
+        pump()
+    }
+
     // MARK: Control
 
     func cancel(_ job: TransferJob) {
@@ -185,6 +260,7 @@ final class TransferQueue: ObservableObject {
         default: break
         }
         updateBadge()
+        persist()
     }
 
     func cancelAll() {
@@ -207,8 +283,11 @@ final class TransferQueue: ObservableObject {
     }
 
     func reset() {
+        persist()                       // lo pendiente se podrá reanudar al volver a conectar
+        siteKey = nil
         cancelAll()
         jobs.removeAll()
+        resumable = []
         let clients = idleClients
         idleClients = []
         Task { for c in clients { await c.disconnect() } }
@@ -226,7 +305,9 @@ final class TransferQueue: ObservableObject {
             beginActivity()
             Task { await self.run(job) }
         }
+        SpeedLimits.shared.setActive(running)
         updateBadge()
+        persist()
         if running == 0 && !jobs.contains(where: { $0.state == .queued }) { batchFinished() }
     }
 
@@ -267,7 +348,7 @@ final class TransferQueue: ObservableObject {
         switch job.direction {
         case .upload:
             if let existing = try await client.fileSize(remotePath) {
-                let decision = await decide(name: job.name, localSize: job.total, remoteSize: existing, direction: .upload)
+                let decision = await resolve(job, localSize: job.total, remoteSize: existing)
                 switch decision {
                 case .skip:
                     job.state = .skipped("Ya existe")
@@ -283,7 +364,7 @@ final class TransferQueue: ObservableObject {
             }
         case .download:
             if let existing = LocalFS.size(of: localURL) {
-                let decision = await decide(name: job.name, localSize: existing, remoteSize: job.total, direction: .download)
+                let decision = await resolve(job, localSize: existing, remoteSize: job.total)
                 switch decision {
                 case .skip:
                     job.state = .skipped("Ya existe")
@@ -317,6 +398,12 @@ final class TransferQueue: ObservableObject {
         job.transferred = job.total
         job.speed = 0
         job.state = .done
+    }
+
+    private func resolve(_ job: TransferJob, localSize: Int64, remoteSize: Int64) async -> ConflictDecision {
+        if job.forceOverwrite { return .overwrite }
+        if job.preferResume { return .resume }
+        return await decide(name: job.name, localSize: localSize, remoteSize: remoteSize, direction: job.direction)
     }
 
     private func uniqueRemotePath(_ path: String, client: RemoteClient) async throws -> String {

@@ -35,6 +35,10 @@ struct AppCommands: Commands {
     @FocusedObject private var session: ConnectionSession?
 
     var body: some Commands {
+        CommandGroup(replacing: .appInfo) {
+            Button("Acerca de ZarpaFTP") { AppInfo.showAboutPanel() }
+        }
+
         CommandGroup(replacing: .help) {
             Button("Ayuda de ZarpaFTP") { openWindow(id: "help") }
                 .keyboardShortcut("?", modifiers: .command)
@@ -42,7 +46,10 @@ struct AppCommands: Commands {
                 NotificationCenter.default.post(name: .showWelcomeRequested, object: nil)
             }
             Divider()
-            Link("Sitio web", destination: URL(string: "https://davidvazguijarro.es")!)
+            Link("Sitio web de ZarpaFTP", destination: AppInfo.webURL)
+            Link("Soporte", destination: AppInfo.supportURL)
+            Link("Política de privacidad", destination: AppInfo.privacyURL)
+            Link("X (@davidvaz1999)", destination: AppInfo.xURL)
         }
 
         CommandMenu("Conexión") {
@@ -62,6 +69,9 @@ struct AppCommands: Commands {
                 .keyboardShortcut("d", modifiers: .command)
                 .disabled(session?.isConnected != true)
             Divider()
+            Button("Sincronizar carpetas…") { session?.showSync = true }
+                .keyboardShortcut("s", modifiers: [.command, .option])
+                .disabled(session?.isConnected != true)
             Button("Actualizar") {
                 session?.local.reload()
                 session?.remote.reload()

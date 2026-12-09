@@ -18,6 +18,21 @@ struct FileItem: Identifiable, Hashable, Sendable {
     // Claves no opcionales para poder ordenar en Table
     var modifiedKey: Date { modified ?? .distantPast }
     var permissionsKey: String { permissions ?? "" }
+
+    /// Permisos como número (0o755) a partir de "rwxr-xr-x", si el servidor los da.
+    var permissionBits: UInt32? {
+        guard let p = permissions, p.count >= 9 else { return nil }
+        let chars = Array(p.suffix(9))
+        var mode: UInt32 = 0
+        for (i, c) in chars.enumerated() where c != "-" && c != " " {
+            let bit: UInt32 = 1 << UInt32(8 - i)
+            switch (i % 3, c) {
+            case (0, "r"), (1, "w"), (2, "x"), (2, "s"), (2, "t"): mode |= bit
+            default: break
+            }
+        }
+        return mode
+    }
 }
 
 // MARK: - Rutas remotas (siempre con "/")
@@ -112,6 +127,8 @@ protocol RemoteClient: AnyObject, Sendable {
     func deleteFile(_ path: String) async throws
     func deleteDirectory(_ path: String) async throws
     func rename(_ from: String, to: String) async throws
+    /// Cambia los permisos Unix (por ejemplo 0o755).
+    func setPermissions(_ path: String, mode: UInt32) async throws
     /// Tamaño de un fichero remoto, o nil si no existe.
     func fileSize(_ path: String) async throws -> Int64?
     func download(remote: String, to local: URL, offset: Int64,

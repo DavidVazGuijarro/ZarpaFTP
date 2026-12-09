@@ -26,6 +26,9 @@ struct FilePaneView: View {
     @State private var dropTargeted = false
 
     private var isRemote: Bool { side == .remote }
+    private var bookmarkScope: String {
+        isRemote ? (session.site?.bookmarkKey ?? "remote") : BookmarkStore.localScope
+    }
     private var isUsable: Bool { !isRemote || session.isConnected }
 
     var body: some View {
@@ -73,6 +76,7 @@ struct FilePaneView: View {
                 Text(isRemote ? (session.site?.displayName ?? "Servidor remoto") : "Este Mac")
                     .font(.headline)
                 Spacer()
+                BookmarksMenu(scope: bookmarkScope, currentPath: model.path, isEnabled: isUsable) { model.navigate(to: $0) }
                 if !isRemote { locationsMenu }
             }
             HStack(spacing: 4) {
@@ -186,6 +190,12 @@ struct FilePaneView: View {
             primaryAction(ids)
         }
         .onDeleteCommand { confirmDelete(model.selectedItems()) }
+        .onKeyPress(.space) {
+            let selected = model.selectedItems()
+            guard selected.count == 1, let item = selected.first, !item.isDirectory else { return .ignored }
+            session.preview(item, isRemote: isRemote)
+            return .handled
+        }
         .onDrop(of: acceptedDropTypes, isTargeted: $dropTargeted, perform: handleDrop)
         .overlay {
             if dropTargeted {
@@ -213,7 +223,17 @@ struct FilePaneView: View {
             }
             if items.count == 1, let item = items.first {
                 if item.isDirectory { Button("Abrir", systemImage: "folder") { model.open(item) } }
+                if !item.isDirectory {
+                    Button("Vista previa", systemImage: "eye") { session.preview(item, isRemote: isRemote) }
+                }
+                if isRemote && !item.isDirectory {
+                    Button("Editar", systemImage: "square.and.pencil") { session.editRemote(item, chooseApp: false) }
+                    Button("Editar con…", systemImage: "square.and.pencil") { session.editRemote(item, chooseApp: true) }
+                }
                 Button("Renombrar…", systemImage: "pencil") { promptRename(item) }
+            }
+            if isRemote {
+                Button("Permisos…", systemImage: "lock") { session.permissionsRequest = PermissionsRequest(items: items) }
             }
             Button("Copiar ruta", systemImage: "doc.on.doc") {
                 NSPasteboard.general.clearContents()

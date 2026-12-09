@@ -1,6 +1,7 @@
 import Foundation
 import SwiftUI
 import Network
+import UniformTypeIdentifiers
 
 struct HostKeyPrompt: Identifiable {
     let id = UUID()
@@ -28,10 +29,14 @@ final class ConnectionSession: ObservableObject {
     @Published private(set) var securityNote: String?
     @Published var showSiteManager = false
     @Published var showWelcome = false
+    @Published var showSync = false
+    @Published var previewModel: PreviewModel?
+    @Published var permissionsRequest: PermissionsRequest?
 
     let local: BrowserModel
     let remote = BrowserModel(side: .remote, startPath: "/")
     let queue = TransferQueue()
+    let editor = RemoteEditor()
 
     private var client: RemoteClient?
     private var factory: (() -> RemoteClient)?
@@ -49,6 +54,12 @@ final class ConnectionSession: ObservableObject {
     }
 
     var isConnected: Bool { state == .connected }
+
+    /// Cliente principal (conexión abierta), para operaciones puntuales como sincronizar.
+    var currentClient: RemoteClient? { client }
+
+    /// Crea una conexión nueva e independiente al servidor actual.
+    var makeClient: (() -> RemoteClient)? { factory }
 
     // MARK: Conexión
 
@@ -95,6 +106,9 @@ final class ConnectionSession: ObservableObject {
                 self.site = candidate
                 remote.provider = RemoteProvider(client: primary)
                 queue.makeClient = make
+                editor.makeClient = make
+                queue.siteKey = candidate.bookmarkKey
+                queue.loadResumable()
                 if candidate.protocolType == .ftp {
                     var note = "Conexión FTP sin cifrar: usuario y contraseña viajan en claro."
                     if !failures.isEmpty { note += " Antes falló: " + failures.joined(separator: " · ") }
@@ -165,6 +179,10 @@ final class ConnectionSession: ObservableObject {
     }
 
     func disconnect() async {
+        await editor.finishAll()
+        editor.makeClient = nil
+        previewModel?.cleanUp()
+        previewModel = nil
         queue.reset()
         remote.reset()
         remote.provider = nil
@@ -259,6 +277,78 @@ final class ConnectionSession: ObservableObject {
 
     func uploadSelected() {
         upload(local.selectedItems().map { URL(fileURLWithPath: $0.path) })
+    }
+}
+
+// MARK: - Permisos, edición remota y vista previa
+
+struct PermissionsRequest: Identifiable {
+    let id = UUID()
+    let items: [FileItem]
+}
+
+extension ConnectionSession {
+    /// Cambia los permisos de los elementos; con `recursive` también a todo su contenido.
+    func applyPermissions(_ items: [FileItem], mode: UInt32, recursive: Bool) {
+        guard let client else { return }
+        Task {
+            var failure: String?
+            func apply(_ path: String) async {
+                do { try await client.setPermissions(path, mode: mode) }
+                catch { if failure == nil { failure = ZarpaFTPError.describe(error) } }
+            }
+            func walk(_ dir: String) async {
+                guard let children = try? await client.list(dir) else { return }
+                for child in children {
+                    if child.isSymlink { continue }
+                    await apply(child.path)
+                    if child.isDirectory { await walk(child.path) }
+                }
+            }
+            for item in items {
+                await apply(item.path)
+                if recursive && item.isDirectory && !item.isSymlink { await walk(item.path) }
+            }
+            remote.reload()
+            if let failure { remote.errorMessage = failure }
+        }
+    }
+
+    /// Abre un archivo remoto en un editor y lo vuelve a subir cuando se guarda.
+    func editRemote(_ item: FileItem, chooseApp: Bool) {
+        guard isConnected, !item.isDirectory else { return }
+        var appURL: URL?
+        if chooseApp {
+            let panel = NSOpenPanel()
+            panel.canChooseFiles = true
+            panel.canChooseDirectories = false
+            panel.allowedContentTypes = [.application]
+            panel.directoryURL = URL(fileURLWithPath: "/Applications")
+            panel.message = String(localized: "Elige la aplicación con la que editar el archivo")
+            guard panel.runModal() == .OK, let url = panel.url else { return }
+            appURL = url
+        }
+        Task {
+            do { try await editor.edit(item, appURL: appURL) }
+            catch { remote.errorMessage = ZarpaFTPError.describe(error) }
+        }
+    }
+
+    /// Vista previa con Quick Look de un archivo del Mac o del servidor.
+    func preview(_ item: FileItem, isRemote: Bool) {
+        guard !item.isDirectory else { return }
+        previewModel?.cleanUp()
+        if isRemote {
+            guard isConnected else { return }
+            previewModel = PreviewModel(remote: item, makeClient: factory)
+        } else {
+            previewModel = PreviewModel(localURL: URL(fileURLWithPath: item.path))
+        }
+    }
+
+    func closePreview() {
+        previewModel?.cleanUp()
+        previewModel = nil
     }
 }
 

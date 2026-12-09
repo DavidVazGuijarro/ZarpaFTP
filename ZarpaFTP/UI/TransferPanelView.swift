@@ -2,6 +2,7 @@ import SwiftUI
 
 struct TransferPanelView: View {
     @ObservedObject var queue: TransferQueue
+    @ObservedObject var editor: RemoteEditor
 
     var body: some View {
         VStack(spacing: 0) {
@@ -27,6 +28,24 @@ struct TransferPanelView: View {
             .padding(.horizontal, 12)
             .padding(.vertical, 6)
             Divider()
+            if !queue.resumable.isEmpty {
+                HStack(spacing: 10) {
+                    Image(systemName: "clock.arrow.circlepath").foregroundStyle(Color.accentColor)
+                    Text("Quedaron \(queue.resumable.count) transferencias a medias con este servidor.")
+                        .font(.callout)
+                    Spacer()
+                    Button("Reanudar") { queue.resumePending() }
+                    Button("Descartar") { queue.discardPending() }
+                }
+                .buttonStyle(.borderless)
+                .padding(.horizontal, 12)
+                .padding(.vertical, 6)
+                .background(Color.accentColor.opacity(0.08))
+                Divider()
+            }
+            if !editor.sessions.isEmpty {
+                EditSessionsView(editor: editor)
+            }
             if queue.jobs.isEmpty {
                 Text("Arrastra archivos entre los paneles, o usa Subir / Descargar.")
                     .foregroundStyle(.secondary)

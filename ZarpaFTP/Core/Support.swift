@@ -29,6 +29,12 @@ final class AppSettings: ObservableObject {
     @Published var showHiddenFiles: Bool { didSet { defaults.set(showHiddenFiles, forKey: "showHiddenFiles") } }
     @Published var confirmDelete: Bool { didSet { defaults.set(confirmDelete, forKey: "confirmDelete") } }
     @Published var preserveModificationDates: Bool { didSet { defaults.set(preserveModificationDates, forKey: "preserveDates") } }
+    @Published var uploadLimitKB: Int {
+        didSet { defaults.set(uploadLimitKB, forKey: "uploadLimitKB"); applySpeedLimits() }
+    }
+    @Published var downloadLimitKB: Int {
+        didSet { defaults.set(downloadLimitKB, forKey: "downloadLimitKB"); applySpeedLimits() }
+    }
     @Published var appearance: AppAppearance {
         didSet {
             defaults.set(appearance.rawValue, forKey: "appearance")
@@ -37,6 +43,10 @@ final class AppSettings: ObservableObject {
     }
     @Published var theme: AppTheme { didSet { defaults.set(theme.rawValue, forKey: "theme") } }
     @Published var hasSeenWelcome: Bool { didSet { defaults.set(hasSeenWelcome, forKey: "hasSeenWelcome") } }
+
+    func applySpeedLimits() {
+        SpeedLimits.shared.configure(uploadKB: uploadLimitKB, downloadKB: downloadLimitKB)
+    }
 
     /// Aplica claro/oscuro/automático a todas las ventanas (incluidos Ajustes y Ayuda).
     func applyAppearance() {
@@ -53,6 +63,9 @@ final class AppSettings: ObservableObject {
         appearance = AppAppearance(rawValue: defaults.string(forKey: "appearance") ?? "") ?? .auto
         theme = AppTheme(rawValue: defaults.string(forKey: "theme") ?? "") ?? .turquesa
         hasSeenWelcome = defaults.bool(forKey: "hasSeenWelcome")
+        uploadLimitKB = max(0, defaults.integer(forKey: "uploadLimitKB"))
+        downloadLimitKB = max(0, defaults.integer(forKey: "downloadLimitKB"))
+        SpeedLimits.shared.configure(uploadKB: uploadLimitKB, downloadKB: downloadLimitKB)
     }
 }
 
