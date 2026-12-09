@@ -63,15 +63,20 @@ enum CloudMirror {
         return req
     }
 
-    /// Sube todos los archivos de `folder` a `<prefix>/<remoteFolder>/…`. Devuelve (subidos, error).
-    static func upload(folder: URL, remoteFolder: String, cfg: MirrorConfig, secret: String) async -> (Int, String?) {
-        let fm = FileManager.default
-        guard let en = fm.enumerator(at: folder, includingPropertiesForKeys: [.isRegularFileKey], options: []) else { return (0, String(localized: "No se pudo leer la copia.")) }
+    /// Lista de forma síncrona los archivos regulares de una carpeta (el enumerador no puede usarse en contextos async).
+    private static func listFiles(_ folder: URL) -> [(URL, String)]? {
+        guard let en = FileManager.default.enumerator(at: folder, includingPropertiesForKeys: [.isRegularFileKey], options: []) else { return nil }
         let base = folder.path.count + 1
         var files: [(URL, String)] = []
         for case let url as URL in en where (try? url.resourceValues(forKeys: [.isRegularFileKey]))?.isRegularFile == true {
             files.append((url, String(url.path.dropFirst(base))))
         }
+        return files
+    }
+
+    /// Sube todos los archivos de `folder` a `<prefix>/<remoteFolder>/…`. Devuelve (subidos, error).
+    static func upload(folder: URL, remoteFolder: String, cfg: MirrorConfig, secret: String) async -> (Int, String?) {
+        guard let files = listFiles(folder) else { return (0, String(localized: "No se pudo leer la copia.")) }
         let prefix = cfg.prefix.trimmingCharacters(in: CharacterSet(charactersIn: "/ "))
         let root = (prefix.isEmpty ? "" : prefix + "/") + remoteFolder
         var done = 0

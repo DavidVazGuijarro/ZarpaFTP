@@ -154,11 +154,12 @@ final class WatchManager: ObservableObject {
         guard job.localBookmark != nil else { record(job.id, String(localized: "Elige la carpeta local."), ok: false); return }
         var st = state(job.id); st.running = true; st.error = nil; status[job.id] = st
         let id = job.id
-        tasks[id] = Task.detached { [weak self] in
+        let manager = self
+        tasks[id] = Task.detached {
             await WatchEngine.run(job: job, site: site) { text, ok, isUpload in
-                Task { @MainActor in self?.record(id, text, ok: ok, countsAsUpload: isUpload) }
+                Task { @MainActor in manager.record(id, text, ok: ok, countsAsUpload: isUpload) }
             }
-            await MainActor.run { self?.finished(id) }
+            await MainActor.run { manager.finished(id) }
         }
     }
 

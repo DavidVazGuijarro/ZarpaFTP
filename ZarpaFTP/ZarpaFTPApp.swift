@@ -126,7 +126,7 @@ struct AppCommands: Commands {
 
         if FeatureFlags.workflowTools {
             CommandMenu("Flujo de trabajo") {
-                Button("Nueva pestaña") { NSApp.sendAction(Selector(("newWindowForTab:")), to: nil, from: nil) }
+                Button("Nueva pestaña") { NSApp.sendAction(NSSelectorFromString("newWindowForTab:"), to: nil, from: nil) }
                     .keyboardShortcut("t", modifiers: .command)
                 Button("Buscar en el servidor…") { session?.showSearch = true }
                     .keyboardShortcut("f", modifiers: [.command, .option])

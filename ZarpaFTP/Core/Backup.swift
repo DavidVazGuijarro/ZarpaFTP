@@ -298,6 +298,18 @@ enum BackupEngine {
 
     // MARK: Restaurar
 
+    /// Recorre una carpeta de forma síncrona (el enumerador no puede usarse en contextos async).
+    private static func listTree(_ root: URL) -> (dirs: [String], files: [String]) {
+        var dirs: [String] = []
+        var files: [String] = []
+        guard let en = FileManager.default.enumerator(at: root, includingPropertiesForKeys: [.isDirectoryKey]) else { return (dirs, files) }
+        for case let url as URL in en {
+            let rel = String(url.path.dropFirst(root.path.count + 1))
+            if (try? url.resourceValues(forKeys: [.isDirectoryKey]))?.isDirectory == true { dirs.append(rel) } else { files.append(rel) }
+        }
+        return (dirs, files)
+    }
+
     static func restore(snapshot: BackupSnapshot, job: BackupJob, site: Site, target: String, files: Bool,
                         database: Bool, restoreCommand: String, cancel: CancelFlag, report: @escaping Report) async throws {
         guard let dest = ScopedFolder.open(job.destinationBookmark) else {
@@ -308,20 +320,13 @@ enum BackupEngine {
         report(progress)
         let client = try await HeadlessConnector.connect(site)
         defer { Task { await client.disconnect() } }
-        let fm = FileManager.default
         let root = RPath.normalize(target)
 
         if files {
             progress.phase = String(localized: "Restaurando archivos…")
-            var dirs: [String] = []
-            var fileList: [String] = []
-            if let en = fm.enumerator(at: snapshot.filesURL, includingPropertiesForKeys: [.isDirectoryKey]) {
-                for case let url as URL in en {
-                    let rel = String(url.path.dropFirst(snapshot.filesURL.path.count + 1))
-                    if (try? url.resourceValues(forKeys: [.isDirectoryKey]))?.isDirectory == true { dirs.append(rel) } else { fileList.append(rel) }
-                }
-            }
-            dirs.sort { $0.count < $1.count }
+            let tree = listTree(snapshot.filesURL)
+            let dirs = tree.dirs.sorted { $0.count < $1.count }
+            let fileList = tree.files
             progress.total = fileList.count
             report(progress)
             try? await client.makeDirectory(root)
@@ -463,8 +468,8 @@ final class BackupManager: ObservableObject {
             var message = ""
             var ok = true
             do {
-                let manifest = try await BackupEngine.run(job: jobCopy, site: site, dump: dump, cancel: flag) { [weak self] p in
-                    Task { @MainActor in if self?.progress[jobCopy.id] != nil { self?.progress[jobCopy.id] = p } }
+                let manifest = try await BackupEngine.run(job: jobCopy, site: site, dump: dump, cancel: flag) { p in
+                    Task { @MainActor in if self.progress[jobCopy.id] != nil { self.progress[jobCopy.id] = p } }
                 }
                 ok = manifest.warnings.isEmpty
                 message = String(localized: "\(manifest.fileCount) archivos · \(Format.bytes(manifest.totalBytes))")
@@ -516,8 +521,8 @@ final class BackupManager: ObservableObject {
             var ok = true
             do {
                 try await BackupEngine.restore(snapshot: snap, job: job, site: site, target: target, files: files,
-                                               database: database, restoreCommand: restoreCommand, cancel: flag) { [weak self] p in
-                    Task { @MainActor in if self?.progress[job.id] != nil { self?.progress[job.id] = p } }
+                                               database: database, restoreCommand: restoreCommand, cancel: flag) { p in
+                    Task { @MainActor in if self.progress[job.id] != nil { self.progress[job.id] = p } }
                 }
                 message = String(localized: "Restauración completada")
             } catch {
