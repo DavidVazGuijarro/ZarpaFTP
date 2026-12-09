@@ -8,7 +8,7 @@ import Foundation
 /// herramientas siempre están activas, para que puedas probarlas.
 enum FeatureFlags {
     /// Copias de seguridad programadas + monitor de webs, en la versión de la App Store.
-    static let proToolsInRelease = false
+    static let proToolsInRelease = true
 
     static var proTools: Bool {
         #if DEBUG
