@@ -63,8 +63,13 @@ struct ZarpaFTPApp: App {
         .defaultSize(width: 900, height: 640)
         .commandsRemoved()
 
+        // SwiftUI llama al setter mientras actualiza la escena; publicar el cambio en ese
+        // momento está prohibido y provoca un cierre inesperado. Se aplaza al siguiente ciclo.
         MenuBarExtra(isInserted: Binding(get: { FeatureFlags.proTools && settings.showMenuBar },
-                                         set: { settings.showMenuBar = $0 })) {
+                                         set: { newValue in
+            guard FeatureFlags.proTools, settings.showMenuBar != newValue else { return }
+            DispatchQueue.main.async { settings.showMenuBar = newValue }
+        })) {
             MonitorMenuContent()
         } label: {
             MonitorMenuLabel()
