@@ -1,0 +1,144 @@
+import SwiftUI
+
+struct TransferPanelView: View {
+    @ObservedObject var queue: TransferQueue
+
+    var body: some View {
+        VStack(spacing: 0) {
+            HStack(spacing: 10) {
+                Label("Transferencias", systemImage: "arrow.up.arrow.down.circle")
+                    .font(.headline)
+                if queue.isPlanning {
+                    ProgressView().controlSize(.small)
+                    Text("Preparando…").font(.caption).foregroundStyle(.secondary)
+                } else if queue.activeCount > 0 {
+                    Text("\(queue.activeCount) pendientes").font(.caption).foregroundStyle(.secondary)
+                }
+                Spacer()
+                if queue.jobs.contains(where: { if case .failed = $0.state { return true } else { return false } }) {
+                    Button("Reintentar fallidas") { queue.retryFailed() }
+                }
+                Button("Cancelar todo") { queue.cancelAll() }
+                    .disabled(queue.activeCount == 0)
+                Button("Limpiar") { queue.clearFinished() }
+                    .disabled(!queue.jobs.contains { $0.state.isClearable })
+            }
+            .buttonStyle(.borderless)
+            .padding(.horizontal, 12)
+            .padding(.vertical, 6)
+            Divider()
+            if queue.jobs.isEmpty {
+                Text("Arrastra archivos entre los paneles, o usa Subir / Descargar.")
+                    .foregroundStyle(.secondary)
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+            } else {
+                List(queue.jobs) { job in
+                    TransferRow(job: job, queue: queue)
+                }
+                .listStyle(.plain)
+            }
+        }
+        .sheet(item: $queue.pendingConflict) { request in
+            ConflictSheet(request: request)
+        }
+    }
+}
+
+private struct TransferRow: View {
+    @ObservedObject var job: TransferJob
+    let queue: TransferQueue
+
+    var body: some View {
+        HStack(spacing: 10) {
+            Image(systemName: job.direction == .upload ? "arrow.up.circle" : "arrow.down.circle")
+                .foregroundStyle(job.direction == .upload ? Color.blue : Color.green)
+            VStack(alignment: .leading, spacing: 2) {
+                Text(job.name).lineLimit(1).truncationMode(.middle)
+                Text(job.remotePath).font(.caption2).foregroundStyle(.secondary).lineLimit(1).truncationMode(.head)
+            }
+            .frame(minWidth: 160, alignment: .leading)
+            Spacer(minLength: 8)
+            statusView
+            actionButton
+        }
+        .padding(.vertical, 2)
+    }
+
+    @ViewBuilder
+    private var statusView: some View {
+        switch job.state {
+        case .queued:
+            Text("En cola").font(.caption).foregroundStyle(.secondary)
+        case .running:
+            VStack(alignment: .trailing, spacing: 2) {
+                ProgressView(value: job.fraction).frame(width: 160)
+                Text("\(Format.bytes(job.transferred)) de \(Format.bytes(job.total))  \(Format.speed(job.speed))")
+                    .font(.caption2).foregroundStyle(.secondary).monospacedDigit()
+            }
+        case .done:
+            Label(Format.bytes(job.total), systemImage: "checkmark.circle.fill")
+                .font(.caption).foregroundStyle(.green)
+        case .cancelled:
+            Text("Cancelada").font(.caption).foregroundStyle(.secondary)
+        case .skipped(let reason):
+            Text(reason).font(.caption).foregroundStyle(.secondary)
+        case .failed(let message):
+            Label(message, systemImage: "exclamationmark.triangle.fill")
+                .font(.caption).foregroundStyle(.red).lineLimit(2).frame(maxWidth: 280, alignment: .trailing)
+        }
+    }
+
+    @ViewBuilder
+    private var actionButton: some View {
+        switch job.state {
+        case .queued, .running:
+            Button { queue.cancel(job) } label: { Image(systemName: "xmark.circle") }
+                .buttonStyle(.borderless)
+                .help("Cancelar")
+        case .failed, .cancelled:
+            Button { queue.retry(job) } label: { Image(systemName: "arrow.clockwise.circle") }
+                .buttonStyle(.borderless)
+                .help("Reintentar")
+        default:
+            EmptyView()
+        }
+    }
+}
+
+// MARK: - Archivo existente
+
+struct ConflictSheet: View {
+    let request: ConflictRequest
+    @State private var applyToAll = false
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            Label("El archivo ya existe", systemImage: "doc.on.doc")
+                .font(.headline)
+            Text("«\(request.fileName)» ya existe en el destino.")
+            Grid(alignment: .leading, horizontalSpacing: 14, verticalSpacing: 4) {
+                GridRow {
+                    Text("En tu Mac").foregroundStyle(.secondary)
+                    Text(Format.bytes(request.localSize))
+                }
+                GridRow {
+                    Text("En el servidor").foregroundStyle(.secondary)
+                    Text(Format.bytes(request.remoteSize))
+                }
+            }
+            Toggle("Aplicar a todos los archivos de esta tanda", isOn: $applyToAll)
+            HStack {
+                Button("Omitir") { request.resolve(.skip, applyToAll) }
+                Button("Renombrar") { request.resolve(.rename, applyToAll) }
+                Button("Reanudar") { request.resolve(.resume, applyToAll) }
+                    .help("Continúa desde donde se quedó si el destino es más pequeño")
+                Spacer()
+                Button("Sobrescribir") { request.resolve(.overwrite, applyToAll) }
+                    .keyboardShortcut(.defaultAction)
+            }
+        }
+        .padding(20)
+        .frame(width: 460)
+        .interactiveDismissDisabled()
+    }
+}

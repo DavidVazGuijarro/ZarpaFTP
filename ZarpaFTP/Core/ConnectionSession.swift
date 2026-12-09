@@ -1,0 +1,272 @@
+import Foundation
+import SwiftUI
+import Network
+
+struct HostKeyPrompt: Identifiable {
+    let id = UUID()
+    let host: String
+    let port: Int
+    let keyType: String
+    let fingerprint: String
+    /// true si ya teníamos otra clave guardada para este servidor (posible suplantación)
+    let changed: Bool
+    let resolve: (Bool) -> Void
+}
+
+enum ConnectionState: Equatable {
+    case disconnected
+    case connecting
+    case connected
+    case failed(String)
+}
+
+@MainActor
+final class ConnectionSession: ObservableObject {
+    @Published private(set) var state: ConnectionState = .disconnected
+    @Published private(set) var site: Site?
+    @Published var hostKeyPrompt: HostKeyPrompt?
+    @Published private(set) var securityNote: String?
+
+    let local: BrowserModel
+    let remote = BrowserModel(side: .remote, startPath: "/")
+    let queue = TransferQueue()
+
+    private var client: RemoteClient?
+    private var factory: (() -> RemoteClient)?
+    private let settings = AppSettings.shared
+    private let access = AccessManager.shared
+
+    init() {
+        local = BrowserModel(side: .local, startPath: AccessManager.realHome.path)
+        local.provider = LocalProvider()
+        queue.onIdle = { [weak self] in
+            self?.local.reload()
+            self?.remote.reload()
+        }
+        local.navigate(to: AccessManager.realHome.path)
+    }
+
+    var isConnected: Bool { state == .connected }
+
+    // MARK: Conexión
+
+    func connect(_ site: Site, password: String?, passphrase: String?) async {
+        guard state != .connecting else { return }
+        if client != nil { await disconnect() }
+        state = .connecting
+        securityNote = nil
+        self.site = site
+
+        // Clave privada (el fichero se lee mediante un marcador con ámbito de seguridad)
+        var keyContents: String?
+        if site.protocolType == .sftp, site.auth == .privateKey {
+            do {
+                keyContents = try readPrivateKey(site)
+            } catch {
+                state = .failed(ZarpaFTPError.describe(error))
+                return
+            }
+        }
+
+        let decide: HostKeyDecider = { [weak self] host, port, openSSH in
+            await self?.decideHostKey(host: host, port: port, openSSHKey: openSSH) ?? false
+        }
+
+        let candidates = Self.candidates(for: site)
+        var failures: [String] = []
+
+        for candidate in candidates {
+            let label = "\(candidate.protocolType.shortName) (puerto \(candidate.port))"
+            // Un puerto SSH cerrado se descarta en pocos segundos en vez de esperar al timeout largo
+            if candidates.count > 1, candidate.protocolType == .sftp,
+               !(await Self.portOpen(candidate.host, candidate.port)) {
+                failures.append("\(label): puerto cerrado o sin respuesta")
+                continue
+            }
+            let make = Self.makeFactory(site: candidate, password: password ?? "", passphrase: passphrase ?? "",
+                                        privateKey: keyContents, decide: decide)
+            let primary = make()
+            do {
+                let start = try await primary.connect()
+                client = primary
+                factory = make
+                self.site = candidate
+                remote.provider = RemoteProvider(client: primary)
+                queue.makeClient = make
+                if candidate.protocolType == .ftp {
+                    var note = "Conexión FTP sin cifrar: usuario y contraseña viajan en claro."
+                    if !failures.isEmpty { note += " Antes falló: " + failures.joined(separator: " · ") }
+                    securityNote = note
+                }
+                state = .connected
+                remote.reset()
+                remote.navigate(to: start)
+                return
+            } catch {
+                await primary.disconnect()
+                if candidates.count == 1 {
+                    state = .failed(ZarpaFTPError.describe(error))
+                    return
+                }
+                if ZarpaFTPError.isHostKeyRejected(error) {
+                    state = .failed(ZarpaFTPError.describe(error))
+                    return
+                }
+                if ZarpaFTPError.isAuthError(error) {
+                    // El servidor sí habla este protocolo: el problema son los datos de acceso
+                    state = .failed("El servidor respondió por \(label), pero rechazó el usuario o la contraseña. Revísalos.")
+                    return
+                }
+                failures.append("\(label): \(ZarpaFTPError.describe(error))")
+            }
+        }
+        state = .failed("No se pudo conectar con ninguna combinación:\n" + failures.joined(separator: "\n"))
+    }
+
+    /// Combinaciones a probar, de más a menos seguras.
+    private static func candidates(for site: Site) -> [Site] {
+        guard site.protocolType == .auto else { return [site] }
+        let standard: Set<Int> = [0, 21, 22, 990]
+        let custom = !standard.contains(site.port)
+        let plan: [(SiteProtocol, Int)] = [(.sftp, 22), (.ftpsExplicit, 21), (.ftpsImplicit, 990), (.ftp, 21)]
+        return plan.map { proto, port in
+            var c = site
+            c.protocolType = proto
+            c.port = custom ? site.port : port
+            c.auth = .password
+            return c
+        }
+    }
+
+    /// Comprueba por TCP si hay algo escuchando en el puerto.
+    private static func portOpen(_ host: String, _ port: Int, timeout: TimeInterval = 4) async -> Bool {
+        await withCheckedContinuation { (cont: CheckedContinuation<Bool, Never>) in
+            guard let nwPort = NWEndpoint.Port(rawValue: UInt16(clamping: port)) else { cont.resume(returning: false); return }
+            let connection = NWConnection(host: NWEndpoint.Host(host), port: nwPort, using: .tcp)
+            let once = OnceFlag()
+            let finish: (Bool) -> Void = { result in
+                if once.fire() {
+                    connection.cancel()
+                    cont.resume(returning: result)
+                }
+            }
+            connection.stateUpdateHandler = { newState in
+                switch newState {
+                case .ready: finish(true)
+                case .failed: finish(false)
+                default: break
+                }
+            }
+            connection.start(queue: .global())
+            DispatchQueue.global().asyncAfter(deadline: .now() + timeout) { finish(false) }
+        }
+    }
+
+    func disconnect() async {
+        queue.reset()
+        remote.reset()
+        remote.provider = nil
+        let c = client
+        client = nil
+        factory = nil
+        state = .disconnected
+        securityNote = nil
+        site = nil
+        if let c { await c.disconnect() }
+    }
+
+    private static func makeFactory(site: Site, password: String, passphrase: String, privateKey: String?,
+                                    decide: @escaping HostKeyDecider) -> () -> RemoteClient {
+        return {
+            switch site.protocolType {
+            case .sftp:
+                return SFTPRemoteClient(
+                    host: site.host, port: site.port,
+                    credentials: .init(username: site.username, password: password, privateKey: privateKey, passphrase: passphrase),
+                    initialPath: site.initialRemotePath,
+                    decideHostKey: decide)
+            case .ftp, .ftpsExplicit, .ftpsImplicit, .auto:
+                let security: FTPClient.Security
+                switch site.protocolType {
+                case .ftpsExplicit: security = .explicitTLS
+                case .ftpsImplicit: security = .implicitTLS
+                default: security = .none
+                }
+                return FTPClient(host: site.host, port: site.port, username: site.username, password: password,
+                                 security: security, verifyCertificates: !site.acceptInvalidCertificates,
+                                 initialPath: site.initialRemotePath)
+            }
+        }
+    }
+
+    private func readPrivateKey(_ site: Site) throws -> String {
+        guard let bookmark = site.keyBookmark else {
+            throw ZarpaFTPError.message("Este sitio usa clave privada pero no hay ninguna seleccionada.")
+        }
+        var stale = false
+        let url = try URL(resolvingBookmarkData: bookmark, options: .withSecurityScope, relativeTo: nil, bookmarkDataIsStale: &stale)
+        guard url.startAccessingSecurityScopedResource() else {
+            throw ZarpaFTPError.message("No hay permiso para leer la clave privada. Vuelve a seleccionarla en el sitio.")
+        }
+        defer { url.stopAccessingSecurityScopedResource() }
+        guard let text = try? String(contentsOf: url, encoding: .utf8) else {
+            throw ZarpaFTPError.message("No se pudo leer el archivo de clave privada.")
+        }
+        return text
+    }
+
+    // MARK: Clave del servidor (primera conexión / cambio)
+
+    private func decideHostKey(host: String, port: Int, openSSHKey: String) async -> Bool {
+        let store = KnownHostsStore.shared
+        if let known = store.storedKey(host: host, port: port), known == openSSHKey { return true }
+        let changed = store.storedKey(host: host, port: port) != nil
+        // Si ya hay un aviso abierto (varias conexiones a la vez), espera.
+        while hostKeyPrompt != nil { try? await Task.sleep(nanoseconds: 150_000_000) }
+        if let known = store.storedKey(host: host, port: port), known == openSSHKey { return true }
+        return await withCheckedContinuation { (cont: CheckedContinuation<Bool, Never>) in
+            hostKeyPrompt = HostKeyPrompt(
+                host: host, port: port,
+                keyType: KnownHostsStore.keyType(of: openSSHKey),
+                fingerprint: KnownHostsStore.fingerprint(of: openSSHKey),
+                changed: changed) { [weak self] accept in
+                if accept { store.trust(host: host, port: port, openSSHKey: openSSHKey) }
+                self?.hostKeyPrompt = nil
+                cont.resume(returning: accept)
+            }
+        }
+    }
+
+    // MARK: Transferencias
+
+    func upload(_ urls: [URL]) {
+        guard let client, !urls.isEmpty else { return }
+        let dir = remote.path
+        Task { await queue.enqueueUploads(urls, toRemoteDir: dir, using: client) }
+    }
+
+    func downloadSelected() {
+        download(remote.selectedItems())
+    }
+
+    func download(_ items: [FileItem]) {
+        guard let client, !items.isEmpty else { return }
+        let dir = URL(fileURLWithPath: local.path, isDirectory: true)
+        Task { await queue.enqueueDownloads(items, toLocalDir: dir, using: client) }
+    }
+
+    func uploadSelected() {
+        upload(local.selectedItems().map { URL(fileURLWithPath: $0.path) })
+    }
+}
+
+final class OnceFlag: @unchecked Sendable {
+    private let lock = NSLock()
+    private var fired = false
+    func fire() -> Bool {
+        lock.lock(); defer { lock.unlock() }
+        if fired { return false }
+        fired = true
+        return true
+    }
+}

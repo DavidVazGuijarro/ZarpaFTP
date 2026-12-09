@@ -1,0 +1,137 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		2DC1E1792543F32806957071 /* BrowserModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3C287A95708783D9CF7F5658;};
+		BED3BE738246B673BC072087 /* ConnectionSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = 91CA6CAAA9286C91F3CE4B18;};
+		74694AA1010AD1FA88BE0BC9 /* FTPClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 134969F6742A231120783E6A;};
+		AA20E61DDAF620BE35F6B671 /* FTPListParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = D9E7863C86ECB0150D0EB903;};
+		DBA277EAC069971CC8CB5F7D /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5EEBFA649DC63E97633225EA;};
+		343162649231CF5D994FDD33 /* SFTPClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7606A860347D84419F9FABA7;};
+		1E264EA3EBBFF6B38AB51006 /* Site.swift in Sources */ = {isa = PBXBuildFile; fileRef = E728CBF165F7E2AB044AA5DA;};
+		CF26AB9F9895A33C088A52B7 /* Support.swift in Sources */ = {isa = PBXBuildFile; fileRef = F6477F8B56F107B860A2B1E9;};
+		1EC715220C72784101E8097F /* TransferQueue.swift in Sources */ = {isa = PBXBuildFile; fileRef = A084B02D218A1B362ED4C218;};
+		762F918226AD4320213AF267 /* FilePaneView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6EF19254B20F44A188C2F76E;};
+		CD430237DAE6DA642BC9F243 /* MainView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 212F4E539BD1BC28547A498B;};
+		88D0AF57610F0955F5DC1866 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 05BBC34AE443887804824DC2;};
+		3A4A0ED33F7490B65A5966CB /* SiteManagerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 47453716752BF9B2C8032309;};
+		8217A638F8882F430346627A /* TransferPanelView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE5C93D8D44CEEB3F6A5253D;};
+		319A0A0E5D5960BB8118D562 /* ZarpaFTPApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A7A883A8B6CCCEC4D32A9B3;};
+		61AC5A6844C0330AEFFCAF74 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 73F5AB629CC15D0597E4B7B3;};
+		714FD154022C8975AF65BF68 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 1A45CACF9E077236955A1F61;};
+		6B25D4A53DA90513E2047823 /* FTPListParserTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B385D980B948B8BE11BA60DE;};
+		3203FE6D35EF1A5C3D21AF53 /* libcurl.tbd in Frameworks */ = {isa = PBXBuildFile; fileRef = D5ACE0986BA0E13758941E99;};
+		F981647DAB472A729278D61B /* Citadel in Frameworks */ = {isa = PBXBuildFile; productRef = 57D22F645140B3DAB13E64E9;};
+		1295DE144BCCF1C11F13E2FC /* NIOSSH in Frameworks */ = {isa = PBXBuildFile; productRef = 56CCA1E3AA8DCEF21C5FBB18;};
+		EEDB14636FF133975A0C7E28 /* NIOCore in Frameworks */ = {isa = PBXBuildFile; productRef = 706AEA34107357CD95463CEB;};
+		400145FEA41CA42EED12DFBC /* Crypto in Frameworks */ = {isa = PBXBuildFile; productRef = 55AE81EDE4EE8075D065A57D;};
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		431387EB7262E1CFC79B125E /* PBXContainerItemProxy */ = {isa = PBXContainerItemProxy; containerPortal = 46F86FAA6BBF9AC94A7E4595; proxyType = 1; remoteGlobalIDString = C113BA6F79F9BC73AAF1DC4C; remoteInfo = ZarpaFTP;};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		3C287A95708783D9CF7F5658 /* BrowserModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "BrowserModel.swift"; sourceTree = "<group>";};
+		91CA6CAAA9286C91F3CE4B18 /* ConnectionSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ConnectionSession.swift"; sourceTree = "<group>";};
+		134969F6742A231120783E6A /* FTPClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "FTPClient.swift"; sourceTree = "<group>";};
+		D9E7863C86ECB0150D0EB903 /* FTPListParser.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "FTPListParser.swift"; sourceTree = "<group>";};
+		5EEBFA649DC63E97633225EA /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Models.swift"; sourceTree = "<group>";};
+		7606A860347D84419F9FABA7 /* SFTPClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SFTPClient.swift"; sourceTree = "<group>";};
+		E728CBF165F7E2AB044AA5DA /* Site.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Site.swift"; sourceTree = "<group>";};
+		F6477F8B56F107B860A2B1E9 /* Support.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Support.swift"; sourceTree = "<group>";};
+		A084B02D218A1B362ED4C218 /* TransferQueue.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "TransferQueue.swift"; sourceTree = "<group>";};
+		6EF19254B20F44A188C2F76E /* FilePaneView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "FilePaneView.swift"; sourceTree = "<group>";};
+		212F4E539BD1BC28547A498B /* MainView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MainView.swift"; sourceTree = "<group>";};
+		05BBC34AE443887804824DC2 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SettingsView.swift"; sourceTree = "<group>";};
+		47453716752BF9B2C8032309 /* SiteManagerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SiteManagerView.swift"; sourceTree = "<group>";};
+		EE5C93D8D44CEEB3F6A5253D /* TransferPanelView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "TransferPanelView.swift"; sourceTree = "<group>";};
+		2A7A883A8B6CCCEC4D32A9B3 /* ZarpaFTPApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ZarpaFTPApp.swift"; sourceTree = "<group>";};
+		97937993FB292BDAC0AAAFCD /* ZarpaFTP-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "ZarpaFTP-Bridging-Header.h"; sourceTree = "<group>";};
+		15242959DB251F42138EB883 /* CurlShim.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "CurlShim.h"; sourceTree = "<group>";};
+		02111435476C6B5984AB7922 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "Info.plist"; sourceTree = "<group>";};
+		CBF47B45C94E18F8E508F589 /* ZarpaFTP.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = "ZarpaFTP.entitlements"; sourceTree = "<group>";};
+		73F5AB629CC15D0597E4B7B3 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = "PrivacyInfo.xcprivacy"; sourceTree = "<group>";};
+		1A45CACF9E077236955A1F61 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Assets.xcassets"; sourceTree = "<group>";};
+		B385D980B948B8BE11BA60DE /* FTPListParserTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "FTPListParserTests.swift"; sourceTree = "<group>";};
+		9F175B98D7516620A7EFC3FA /* ZarpaFTP.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ZarpaFTP.app; sourceTree = BUILT_PRODUCTS_DIR;};
+		05D1552986052A677E718EEA /* ZarpaFTPTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = ZarpaFTPTests.xctest; sourceTree = BUILT_PRODUCTS_DIR;};
+		D5ACE0986BA0E13758941E99 /* libcurl.tbd */ = {isa = PBXFileReference; lastKnownFileType = "sourcecode.text-based-dylib-definition"; name = libcurl.tbd; path = usr/lib/libcurl.tbd; sourceTree = SDKROOT;};
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		0CD125DB77DB5E95C85E0AE4 /* Frameworks */ = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (3203FE6D35EF1A5C3D21AF53, F981647DAB472A729278D61B, 1295DE144BCCF1C11F13E2FC, EEDB14636FF133975A0C7E28, 400145FEA41CA42EED12DFBC); runOnlyForDeploymentPostprocessing = 0;};
+		FEF8D579FBA94F3805A65C6C /* Frameworks */ = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0;};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		85D2CFD0F0F7CC4349BC7B84 /* Core */ = {isa = PBXGroup; children = (3C287A95708783D9CF7F5658, 91CA6CAAA9286C91F3CE4B18, 134969F6742A231120783E6A, D9E7863C86ECB0150D0EB903, 5EEBFA649DC63E97633225EA, 7606A860347D84419F9FABA7, E728CBF165F7E2AB044AA5DA, F6477F8B56F107B860A2B1E9, A084B02D218A1B362ED4C218); path = "Core"; sourceTree = "<group>";};
+		9E0A190E2EBEA47072A27954 /* UI */ = {isa = PBXGroup; children = (6EF19254B20F44A188C2F76E, 212F4E539BD1BC28547A498B, 05BBC34AE443887804824DC2, 47453716752BF9B2C8032309, EE5C93D8D44CEEB3F6A5253D); path = "UI"; sourceTree = "<group>";};
+		EF5F8CCD441FD7FF0F2D0AC7 /* Support */ = {isa = PBXGroup; children = (97937993FB292BDAC0AAAFCD, 15242959DB251F42138EB883, 02111435476C6B5984AB7922, CBF47B45C94E18F8E508F589, 73F5AB629CC15D0597E4B7B3); path = "Support"; sourceTree = "<group>";};
+		7B98812A3DAB90CBA56EB320 /* ZarpaFTP */ = {isa = PBXGroup; children = (85D2CFD0F0F7CC4349BC7B84, 9E0A190E2EBEA47072A27954, EF5F8CCD441FD7FF0F2D0AC7, 2A7A883A8B6CCCEC4D32A9B3, 1A45CACF9E077236955A1F61); path = "ZarpaFTP"; sourceTree = "<group>";};
+		C966937502590E16BBB9E7D5 /* ZarpaFTPTests */ = {isa = PBXGroup; children = (B385D980B948B8BE11BA60DE); path = ZarpaFTPTests; sourceTree = "<group>";};
+		A5DC16AFAAF7D256BDD9FB3C /* Products */ = {isa = PBXGroup; children = (9F175B98D7516620A7EFC3FA, 05D1552986052A677E718EEA); name = Products; sourceTree = "<group>";};
+		51708EAF012E03615C528BFD /* Frameworks */ = {isa = PBXGroup; children = (D5ACE0986BA0E13758941E99); name = Frameworks; sourceTree = "<group>";};
+		7CB4F5C86BC1495BE5275A82 /*  */ = {isa = PBXGroup; children = (7B98812A3DAB90CBA56EB320, C966937502590E16BBB9E7D5, 51708EAF012E03615C528BFD, A5DC16AFAAF7D256BDD9FB3C); sourceTree = "<group>";};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		C113BA6F79F9BC73AAF1DC4C /* ZarpaFTP */ = {isa = PBXNativeTarget; buildConfigurationList = A3916763AE9CB67624F00ECC; buildPhases = (8176D7678BAE4C46845358D3, 0CD125DB77DB5E95C85E0AE4, 6D0CD47520846793FA04C742); buildRules = (); dependencies = (); name = ZarpaFTP; packageProductDependencies = (57D22F645140B3DAB13E64E9, 56CCA1E3AA8DCEF21C5FBB18, 706AEA34107357CD95463CEB, 55AE81EDE4EE8075D065A57D); productName = ZarpaFTP; productReference = 9F175B98D7516620A7EFC3FA; productType = "com.apple.product-type.application";};
+		6A056F43616266FD873D6517 /* ZarpaFTPTests */ = {isa = PBXNativeTarget; buildConfigurationList = 259BF4564684EE09F4ACC229; buildPhases = (8A5478AFB023933B4611F16B, FEF8D579FBA94F3805A65C6C, B87C28600CCA8F021DB4197C); buildRules = (); dependencies = (2254342BECCEAFBD04538E0A); name = ZarpaFTPTests; productName = ZarpaFTPTests; productReference = 05D1552986052A677E718EEA; productType = "com.apple.product-type.bundle.unit-test";};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		46F86FAA6BBF9AC94A7E4595 /* Project object */ = {isa = PBXProject; attributes = { BuildIndependentTargetsInParallel = 1; LastSwiftUpdateCheck = 1500; LastUpgradeCheck = 1500; }; buildConfigurationList = 6274E0C0E588DD8101015FC3; compatibilityVersion = "Xcode 14.0"; developmentRegion = es; hasScannedForEncodings = 0; knownRegions = (es, en, Base); mainGroup = 7CB4F5C86BC1495BE5275A82; packageReferences = (D13602018376E57EC484DC00, 162E8FE81BD66B0BE821E679, 071C62D34EBF08E14DC7B6F7, 7178DD196618EBF22038F932); productRefGroup = A5DC16AFAAF7D256BDD9FB3C; projectDirPath = ""; projectRoot = ""; targets = (C113BA6F79F9BC73AAF1DC4C, 6A056F43616266FD873D6517);};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		6D0CD47520846793FA04C742 /* Resources */ = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (61AC5A6844C0330AEFFCAF74, 714FD154022C8975AF65BF68); runOnlyForDeploymentPostprocessing = 0;};
+		B87C28600CCA8F021DB4197C /* Resources */ = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0;};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		8176D7678BAE4C46845358D3 /* Sources */ = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (2DC1E1792543F32806957071, BED3BE738246B673BC072087, 74694AA1010AD1FA88BE0BC9, AA20E61DDAF620BE35F6B671, DBA277EAC069971CC8CB5F7D, 343162649231CF5D994FDD33, 1E264EA3EBBFF6B38AB51006, CF26AB9F9895A33C088A52B7, 1EC715220C72784101E8097F, 762F918226AD4320213AF267, CD430237DAE6DA642BC9F243, 88D0AF57610F0955F5DC1866, 3A4A0ED33F7490B65A5966CB, 8217A638F8882F430346627A, 319A0A0E5D5960BB8118D562); runOnlyForDeploymentPostprocessing = 0;};
+		8A5478AFB023933B4611F16B /* Sources */ = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (6B25D4A53DA90513E2047823); runOnlyForDeploymentPostprocessing = 0;};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		2254342BECCEAFBD04538E0A /* PBXTargetDependency */ = {isa = PBXTargetDependency; target = C113BA6F79F9BC73AAF1DC4C; targetProxy = 431387EB7262E1CFC79B125E;};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		C02C0D246B9DB7EDD7178588 /* Debug */ = {isa = XCBuildConfiguration; buildSettings = { ALWAYS_SEARCH_USER_PATHS = NO; CLANG_ENABLE_MODULES = YES; CLANG_ENABLE_OBJC_ARC = YES; MACOSX_DEPLOYMENT_TARGET = 14.0; SDKROOT = macosx; SWIFT_VERSION = 5.0; ENABLE_USER_SCRIPT_SANDBOXING = YES; GCC_C_LANGUAGE_STANDARD = gnu17; ENABLE_STRICT_OBJC_MSGSEND = YES; DEBUG_INFORMATION_FORMAT = dwarf; ENABLE_TESTABILITY = YES; GCC_OPTIMIZATION_LEVEL = 0; GCC_PREPROCESSOR_DEFINITIONS = ("DEBUG=1", "$(inherited)"); ONLY_ACTIVE_ARCH = YES; SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG; SWIFT_OPTIMIZATION_LEVEL = "-Onone"; }; name = Debug;};
+		7A11D79DD6558B1B4289D4C6 /* Release */ = {isa = XCBuildConfiguration; buildSettings = { ALWAYS_SEARCH_USER_PATHS = NO; CLANG_ENABLE_MODULES = YES; CLANG_ENABLE_OBJC_ARC = YES; MACOSX_DEPLOYMENT_TARGET = 14.0; SDKROOT = macosx; SWIFT_VERSION = 5.0; ENABLE_USER_SCRIPT_SANDBOXING = YES; GCC_C_LANGUAGE_STANDARD = gnu17; ENABLE_STRICT_OBJC_MSGSEND = YES; DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym"; ENABLE_NS_ASSERTIONS = NO; SWIFT_COMPILATION_MODE = wholemodule; SWIFT_OPTIMIZATION_LEVEL = "-O"; }; name = Release;};
+		8BCD2E9F73FE8892796EC23B /* Debug */ = {isa = XCBuildConfiguration; buildSettings = { PRODUCT_BUNDLE_IDENTIFIER = es.davidvazguijarro.zarpaftp; PRODUCT_NAME = "$(TARGET_NAME)"; INFOPLIST_FILE = ZarpaFTP/Support/Info.plist; GENERATE_INFOPLIST_FILE = NO; CODE_SIGN_ENTITLEMENTS = ZarpaFTP/Support/ZarpaFTP.entitlements; CODE_SIGN_STYLE = Automatic; SWIFT_OBJC_BRIDGING_HEADER = "ZarpaFTP/Support/ZarpaFTP-Bridging-Header.h"; ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon; ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor; ENABLE_HARDENED_RUNTIME = YES; MARKETING_VERSION = 1.0.0; CURRENT_PROJECT_VERSION = 1; LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/../Frameworks"); SWIFT_STRICT_CONCURRENCY = minimal; DEVELOPMENT_TEAM = ""; COMBINE_HIDPI_IMAGES = YES; ENABLE_APP_SANDBOX = YES; }; name = Debug;};
+		257923A544666465AA6EA207 /* Release */ = {isa = XCBuildConfiguration; buildSettings = { PRODUCT_BUNDLE_IDENTIFIER = es.davidvazguijarro.zarpaftp; PRODUCT_NAME = "$(TARGET_NAME)"; INFOPLIST_FILE = ZarpaFTP/Support/Info.plist; GENERATE_INFOPLIST_FILE = NO; CODE_SIGN_ENTITLEMENTS = ZarpaFTP/Support/ZarpaFTP.entitlements; CODE_SIGN_STYLE = Automatic; SWIFT_OBJC_BRIDGING_HEADER = "ZarpaFTP/Support/ZarpaFTP-Bridging-Header.h"; ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon; ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor; ENABLE_HARDENED_RUNTIME = YES; MARKETING_VERSION = 1.0.0; CURRENT_PROJECT_VERSION = 1; LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/../Frameworks"); SWIFT_STRICT_CONCURRENCY = minimal; DEVELOPMENT_TEAM = ""; COMBINE_HIDPI_IMAGES = YES; ENABLE_APP_SANDBOX = YES; }; name = Release;};
+		46638B80F74EA00FD7850FDD /* Debug */ = {isa = XCBuildConfiguration; buildSettings = { PRODUCT_BUNDLE_IDENTIFIER = es.davidvazguijarro.zarpaftp.tests; PRODUCT_NAME = "$(TARGET_NAME)"; GENERATE_INFOPLIST_FILE = YES; BUNDLE_LOADER = "$(TEST_HOST)"; TEST_HOST = "$(BUILT_PRODUCTS_DIR)/ZarpaFTP.app/Contents/MacOS/ZarpaFTP"; SWIFT_STRICT_CONCURRENCY = minimal; CODE_SIGN_STYLE = Automatic; DEVELOPMENT_TEAM = ""; LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/../Frameworks", "@loader_path/../Frameworks"); }; name = Debug;};
+		E4B0414F45F3744881DEF7EA /* Release */ = {isa = XCBuildConfiguration; buildSettings = { PRODUCT_BUNDLE_IDENTIFIER = es.davidvazguijarro.zarpaftp.tests; PRODUCT_NAME = "$(TARGET_NAME)"; GENERATE_INFOPLIST_FILE = YES; BUNDLE_LOADER = "$(TEST_HOST)"; TEST_HOST = "$(BUILT_PRODUCTS_DIR)/ZarpaFTP.app/Contents/MacOS/ZarpaFTP"; SWIFT_STRICT_CONCURRENCY = minimal; CODE_SIGN_STYLE = Automatic; DEVELOPMENT_TEAM = ""; LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/../Frameworks", "@loader_path/../Frameworks"); }; name = Release;};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		6274E0C0E588DD8101015FC3 /* Build configuration list for PBXProject "ZarpaFTP" */ = {isa = XCConfigurationList; buildConfigurations = (C02C0D246B9DB7EDD7178588, 7A11D79DD6558B1B4289D4C6); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release;};
+		A3916763AE9CB67624F00ECC /* Build configuration list for PBXNativeTarget "ZarpaFTP" */ = {isa = XCConfigurationList; buildConfigurations = (8BCD2E9F73FE8892796EC23B, 257923A544666465AA6EA207); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release;};
+		259BF4564684EE09F4ACC229 /* Build configuration list for PBXNativeTarget "ZarpaFTPTests" */ = {isa = XCConfigurationList; buildConfigurations = (46638B80F74EA00FD7850FDD, E4B0414F45F3744881DEF7EA); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release;};
+/* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		D13602018376E57EC484DC00 /* XCRemoteSwiftPackageReference "Citadel" */ = {isa = XCRemoteSwiftPackageReference; repositoryURL = "https://github.com/orlandos-nl/Citadel.git"; requirement = { kind = upToNextMajorVersion; minimumVersion = 0.12.1; };};
+		162E8FE81BD66B0BE821E679 /* XCRemoteSwiftPackageReference "swift-nio-ssh" */ = {isa = XCRemoteSwiftPackageReference; repositoryURL = "https://github.com/Wellz26/swift-nio-ssh.git"; requirement = { kind = upToNextMinorVersion; minimumVersion = 0.3.4; };};
+		071C62D34EBF08E14DC7B6F7 /* XCRemoteSwiftPackageReference "swift-nio" */ = {isa = XCRemoteSwiftPackageReference; repositoryURL = "https://github.com/apple/swift-nio.git"; requirement = { kind = upToNextMajorVersion; minimumVersion = 2.81.0; };};
+		7178DD196618EBF22038F932 /* XCRemoteSwiftPackageReference "swift-crypto" */ = {isa = XCRemoteSwiftPackageReference; repositoryURL = "https://github.com/apple/swift-crypto.git"; requirement = { kind = upToNextMajorVersion; minimumVersion = 3.12.3; };};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		57D22F645140B3DAB13E64E9 /* Citadel */ = {isa = XCSwiftPackageProductDependency; package = D13602018376E57EC484DC00; productName = Citadel;};
+		56CCA1E3AA8DCEF21C5FBB18 /* NIOSSH */ = {isa = XCSwiftPackageProductDependency; package = 162E8FE81BD66B0BE821E679; productName = NIOSSH;};
+		706AEA34107357CD95463CEB /* NIOCore */ = {isa = XCSwiftPackageProductDependency; package = 071C62D34EBF08E14DC7B6F7; productName = NIOCore;};
+		55AE81EDE4EE8075D065A57D /* Crypto */ = {isa = XCSwiftPackageProductDependency; package = 7178DD196618EBF22038F932; productName = Crypto;};
+/* End XCSwiftPackageProductDependency section */
+
+	};
+	rootObject = 46F86FAA6BBF9AC94A7E4595 /* Project object */;
+}

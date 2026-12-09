@@ -1,0 +1,285 @@
+import SwiftUI
+
+@MainActor
+struct MainView: View {
+    @EnvironmentObject private var sites: SiteStore
+    @EnvironmentObject private var settings: AppSettings
+    @StateObject private var session = ConnectionSession()
+
+    @State private var showSiteManager = false
+    @State private var passwordRequest: PasswordRequest?
+
+    var body: some View {
+        VStack(spacing: 0) {
+            QuickConnectBar(session: session, onOpenSites: { showSiteManager = true }, connectSite: connect)
+            Divider()
+            VSplitView {
+                HSplitView {
+                    FilePaneView(model: session.local, session: session, side: .local)
+                        .frame(minWidth: 380)
+                    FilePaneView(model: session.remote, session: session, side: .remote)
+                        .frame(minWidth: 380)
+                }
+                .frame(minHeight: 300)
+                TransferPanelView(queue: session.queue)
+                    .frame(minHeight: 110, idealHeight: 190)
+            }
+            StatusBarView(session: session)
+        }
+        .toolbar {
+            ToolbarItemGroup(placement: .primaryAction) {
+                Menu {
+                    if sites.sites.isEmpty {
+                        Text("Aún no tienes sitios guardados")
+                    }
+                    ForEach(sites.sites) { site in
+                        Button(site.displayName) { connect(site) }
+                    }
+                    Divider()
+                    Button("Gestor de sitios…") { showSiteManager = true }
+                } label: {
+                    Label("Sitios", systemImage: "server.rack")
+                }
+                .help("Conectar a un sitio guardado")
+
+                Button {
+                    Task { await session.disconnect() }
+                } label: {
+                    Label("Desconectar", systemImage: "eject")
+                }
+                .disabled(session.state == .disconnected)
+                .help("Cerrar la conexión")
+            }
+        }
+        .sheet(isPresented: $showSiteManager) {
+            SiteManagerView(onConnect: { site in
+                showSiteManager = false
+                connect(site)
+            })
+            .environmentObject(sites)
+        }
+        .sheet(item: $passwordRequest) { request in
+            PasswordPromptView(request: request) { password, passphrase in
+                passwordRequest = nil
+                guard let password else { return }
+                Task { await session.connect(request.site, password: password, passphrase: passphrase) }
+            }
+        }
+        .sheet(item: $session.hostKeyPrompt) { prompt in
+            HostKeyPromptView(prompt: prompt)
+        }
+        .navigationTitle(session.site.map { "ZarpaFTP — \($0.displayName)" } ?? "ZarpaFTP")
+    }
+
+    /// Conecta a un sitio guardado, pidiendo la contraseña si no está en el Llavero.
+    private func connect(_ site: Site) {
+        let needsSecret = site.auth == .password
+        let storedPassword = Keychain.password(for: site)
+        let storedPassphrase = Keychain.passphrase(for: site)
+
+        if needsSecret && (storedPassword == nil || !site.savePassword) && !(site.protocolType != .sftp && site.username.isEmpty) {
+            passwordRequest = PasswordRequest(site: site, askPassphrase: false)
+        } else {
+            Task { await session.connect(site, password: storedPassword, passphrase: storedPassphrase) }
+        }
+    }
+}
+
+struct PasswordRequest: Identifiable {
+    let id = UUID()
+    let site: Site
+    let askPassphrase: Bool
+}
+
+// MARK: - Barra de conexión rápida
+
+@MainActor
+struct QuickConnectBar: View {
+    @ObservedObject var session: ConnectionSession
+    var onOpenSites: () -> Void
+    var connectSite: (Site) -> Void
+
+    @State private var proto: SiteProtocol = .auto
+    @State private var host = ""
+    @State private var user = ""
+    @State private var password = ""
+    @State private var port = ""
+
+    var body: some View {
+        HStack(spacing: 8) {
+            Picker("Protocolo", selection: $proto) {
+                ForEach(SiteProtocol.allCases) { Text($0.title).tag($0) }
+            }
+            .labelsHidden()
+            .frame(width: 210)
+            .onChange(of: proto) { port = "" }
+
+            TextField("Servidor", text: $host).frame(minWidth: 160)
+            TextField("Usuario", text: $user).frame(width: 120)
+            SecureField("Contraseña", text: $password).frame(width: 130)
+            TextField(proto == .auto ? "Auto" : String(proto.defaultPort), text: $port).frame(width: 56)
+
+            Button {
+                quickConnect()
+            } label: {
+                Label(session.state == .connecting ? "Conectando…" : "Conectar", systemImage: "bolt.horizontal")
+            }
+            .keyboardShortcut(.return, modifiers: [])
+            .disabled(host.trimmingCharacters(in: .whitespaces).isEmpty || session.state == .connecting)
+
+            Button {
+                saveAsSite()
+            } label: {
+                Image(systemName: "plus.circle")
+            }
+            .help("Guardar como sitio")
+            .disabled(host.trimmingCharacters(in: .whitespaces).isEmpty)
+
+            Spacer(minLength: 0)
+        }
+        .textFieldStyle(.roundedBorder)
+        .padding(.horizontal, 12)
+        .padding(.vertical, 8)
+    }
+
+    private func makeSite() -> Site {
+        var site = Site()
+        site.protocolType = proto
+        site.host = host.trimmingCharacters(in: .whitespaces)
+        site.port = Int(port) ?? proto.defaultPort
+        site.username = user
+        site.name = host
+        return site
+    }
+
+    private func quickConnect() {
+        let site = makeSite()
+        Task { await session.connect(site, password: password, passphrase: nil) }
+    }
+
+    private func saveAsSite() {
+        let site = makeSite()
+        SiteStore.shared.upsert(site)
+        if !password.isEmpty { Keychain.setPassword(password, for: site) }
+    }
+}
+
+// MARK: - Barra de estado
+
+struct StatusBarView: View {
+    @ObservedObject var session: ConnectionSession
+
+    var body: some View {
+        HStack(spacing: 8) {
+            Image(systemName: icon).foregroundStyle(color)
+            Text(text).lineLimit(1)
+            if let note = session.securityNote {
+                Label(note, systemImage: "lock.open.trianglebadge.exclamationmark")
+                    .foregroundStyle(.orange)
+                    .lineLimit(1)
+                    .help(note)
+            }
+            Spacer()
+        }
+        .font(.caption)
+        .padding(.horizontal, 12)
+        .padding(.vertical, 5)
+        .background(.bar)
+    }
+
+    private var icon: String {
+        switch session.state {
+        case .connected: return "checkmark.circle.fill"
+        case .connecting: return "arrow.triangle.2.circlepath"
+        case .failed: return "exclamationmark.triangle.fill"
+        case .disconnected: return "circle"
+        }
+    }
+
+    private var color: Color {
+        switch session.state {
+        case .connected: return .green
+        case .failed: return .red
+        default: return .secondary
+        }
+    }
+
+    private var text: String {
+        switch session.state {
+        case .connected:
+            let host = session.site?.host ?? ""
+            let user = session.site?.username ?? ""
+            let proto = session.site?.protocolType.shortName ?? ""
+            return "Conectado por \(proto) a \(host) como \(user.isEmpty ? "anónimo" : user)"
+        case .connecting: return "Conectando…"
+        case .failed(let message): return message
+        case .disconnected: return "Sin conexión"
+        }
+    }
+}
+
+// MARK: - Contraseña bajo demanda
+
+struct PasswordPromptView: View {
+    let request: PasswordRequest
+    var onDone: (String?, String?) -> Void
+    @State private var password = ""
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            Label("Contraseña para \(request.site.displayName)", systemImage: "key")
+                .font(.headline)
+            Text("\(request.site.username)@\(request.site.host)")
+                .foregroundStyle(.secondary)
+            SecureField("Contraseña", text: $password)
+                .textFieldStyle(.roundedBorder)
+                .onSubmit { onDone(password, nil) }
+            HStack {
+                Spacer()
+                Button("Cancelar") { onDone(nil, nil) }.keyboardShortcut(.cancelAction)
+                Button("Conectar") { onDone(password, nil) }.keyboardShortcut(.defaultAction)
+            }
+        }
+        .padding(20)
+        .frame(width: 380)
+    }
+}
+
+// MARK: - Aviso de clave de servidor
+
+struct HostKeyPromptView: View {
+    let prompt: HostKeyPrompt
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            if prompt.changed {
+                Label("La clave del servidor ha cambiado", systemImage: "exclamationmark.triangle.fill")
+                    .font(.headline)
+                    .foregroundStyle(.red)
+                Text("Es distinta de la que guardaste para \(prompt.host). Puede ser una reinstalación legítima del servidor, o alguien suplantándolo. No continúes si no esperabas este cambio.")
+            } else {
+                Label("Servidor desconocido", systemImage: "lock.shield")
+                    .font(.headline)
+                Text("Es la primera vez que te conectas a \(prompt.host):\(prompt.port). Comprueba que la huella coincide con la que te dio el administrador del servidor.")
+            }
+            VStack(alignment: .leading, spacing: 4) {
+                Text(prompt.keyType).font(.caption).foregroundStyle(.secondary)
+                Text(prompt.fingerprint)
+                    .font(.system(.body, design: .monospaced))
+                    .textSelection(.enabled)
+            }
+            .padding(10)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(.quaternary, in: RoundedRectangle(cornerRadius: 6))
+            HStack {
+                Spacer()
+                Button("Cancelar") { prompt.resolve(false) }.keyboardShortcut(.cancelAction)
+                Button(prompt.changed ? "Confiar en la nueva clave" : "Confiar y conectar") { prompt.resolve(true) }
+                    .keyboardShortcut(.defaultAction)
+            }
+        }
+        .padding(20)
+        .frame(width: 460)
+        .interactiveDismissDisabled()
+    }
+}

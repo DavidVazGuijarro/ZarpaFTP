@@ -1,0 +1,470 @@
+import SwiftUI
+import UniformTypeIdentifiers
+
+struct NamePrompt: Identifiable {
+    let id = UUID()
+    let title: String
+    let message: String
+    let initial: String
+    let confirmTitle: String
+    let action: (String) -> Void
+}
+
+@MainActor
+struct FilePaneView: View {
+    @ObservedObject var model: BrowserModel
+    @ObservedObject var session: ConnectionSession
+    let side: BrowserModel.Side
+
+    @EnvironmentObject private var settings: AppSettings
+    @EnvironmentObject private var access: AccessManager
+
+    @State private var pathText = ""
+    @State private var namePrompt: NamePrompt?
+    @State private var deleteTargets: [FileItem] = []
+    @State private var showDeleteConfirm = false
+    @State private var dropTargeted = false
+
+    private var isRemote: Bool { side == .remote }
+    private var isUsable: Bool { !isRemote || session.isConnected }
+
+    var body: some View {
+        VStack(spacing: 0) {
+            header
+            Divider()
+            ZStack {
+                if !isUsable {
+                    placeholder
+                } else if model.accessDenied {
+                    accessView
+                } else {
+                    table
+                }
+                if model.isLoading {
+                    VStack {
+                        HStack { Spacer(); ProgressView().controlSize(.small).padding(8) }
+                        Spacer()
+                    }
+                }
+            }
+            if let message = model.errorMessage, !model.accessDenied {
+                errorBanner(message)
+            }
+            Divider()
+            footer
+        }
+        .onAppear { pathText = model.path }
+        .onChange(of: model.path) { pathText = model.path }
+        .sheet(item: $namePrompt) { prompt in NamePromptView(prompt: prompt) }
+        .confirmationDialog(deleteTitle, isPresented: $showDeleteConfirm, titleVisibility: .visible) {
+            Button(isRemote ? "Eliminar" : "Mover a la Papelera", role: .destructive) { model.delete(deleteTargets) }
+            Button("Cancelar", role: .cancel) {}
+        } message: {
+            Text(isRemote ? "Esta acción no se puede deshacer." : "Podrás recuperarlos desde la Papelera.")
+        }
+    }
+
+    // MARK: Cabecera
+
+    private var header: some View {
+        VStack(spacing: 6) {
+            HStack(spacing: 6) {
+                Image(systemName: isRemote ? "network" : "internaldrive")
+                Text(isRemote ? (session.site?.displayName ?? "Servidor remoto") : "Este Mac")
+                    .font(.headline)
+                Spacer()
+                if !isRemote { locationsMenu }
+            }
+            HStack(spacing: 4) {
+                Button { model.goBack() } label: { Image(systemName: "chevron.left") }
+                    .disabled(model.backStack.isEmpty || !isUsable)
+                    .help("Atrás")
+                Button { model.goForward() } label: { Image(systemName: "chevron.right") }
+                    .disabled(model.forwardStack.isEmpty || !isUsable)
+                    .help("Adelante")
+                Button { model.goUp() } label: { Image(systemName: "arrow.up") }
+                    .disabled(!isUsable)
+                    .help("Carpeta superior")
+                Button { model.reload() } label: { Image(systemName: "arrow.clockwise") }
+                    .disabled(!isUsable)
+                    .help("Actualizar")
+                TextField("Ruta", text: $pathText)
+                    .textFieldStyle(.roundedBorder)
+                    .font(.system(.body, design: .monospaced))
+                    .onSubmit(goToTypedPath)
+                    .disabled(!isUsable)
+                TextField("Filtrar", text: $model.filter)
+                    .textFieldStyle(.roundedBorder)
+                    .frame(width: 110)
+                Toggle(isOn: $settings.showHiddenFiles) {
+                    Image(systemName: settings.showHiddenFiles ? "eye" : "eye.slash")
+                }
+                .toggleStyle(.button)
+                .help("Mostrar archivos ocultos")
+            }
+            .buttonStyle(.borderless)
+        }
+        .padding(8)
+    }
+
+    private var locationsMenu: some View {
+        Menu {
+            let home = AccessManager.realHome
+            Button("Carpeta personal") { model.navigate(to: home.path) }
+            Button("Escritorio") { model.navigate(to: home.appendingPathComponent("Desktop").path) }
+            Button("Documentos") { model.navigate(to: home.appendingPathComponent("Documents").path) }
+            Button("Descargas") { model.navigate(to: home.appendingPathComponent("Downloads").path) }
+            Button("Volúmenes") { model.navigate(to: "/Volumes") }
+            if !access.grantedFolders.isEmpty {
+                Divider()
+                ForEach(access.grantedFolders, id: \.path) { url in
+                    Button(url.lastPathComponent) { model.navigate(to: url.path) }
+                }
+            }
+            Divider()
+            Button("Conceder acceso a otra carpeta…") {
+                if let url = access.requestAccess() { model.navigate(to: url.path) }
+            }
+        } label: {
+            Image(systemName: "folder.badge.gearshape")
+        }
+        .menuStyle(.borderlessButton)
+        .fixedSize()
+        .help("Ubicaciones")
+    }
+
+    private func goToTypedPath() {
+        if isRemote {
+            model.navigate(to: RPath.normalize(pathText))
+        } else {
+            var p = pathText.trimmingCharacters(in: .whitespaces)
+            if p.hasPrefix("~") { p = AccessManager.realHome.path + p.dropFirst() }
+            model.navigate(to: URL(fileURLWithPath: p).standardizedFileURL.path)
+        }
+    }
+
+    // MARK: Tabla
+
+    private var table: some View {
+        Table(of: FileItem.self, selection: $model.selection, sortOrder: $model.sortOrder) {
+            TableColumn("Nombre", value: \.name, comparator: .localizedStandard) { item in
+                HStack(spacing: 6) {
+                    Image(nsImage: FileIcons.icon(for: item))
+                    Text(item.name).lineLimit(1).truncationMode(.middle)
+                    if item.isSymlink {
+                        Image(systemName: "arrow.turn.up.right").font(.caption2).foregroundStyle(.secondary)
+                    }
+                }
+            }
+            TableColumn("Tamaño", value: \.size) { item in
+                Text(item.isDirectory ? "" : Format.bytes(item.size))
+                    .monospacedDigit()
+                    .foregroundStyle(.secondary)
+            }
+            .width(min: 60, ideal: 80)
+            TableColumn("Modificado", value: \.modifiedKey) { item in
+                Text(item.modified.map { Format.dateFormatter.string(from: $0) } ?? "")
+                    .foregroundStyle(.secondary)
+                    .lineLimit(1)
+            }
+            .width(min: 110, ideal: 140)
+            TableColumn("Permisos", value: \.permissionsKey) { item in
+                Text(item.permissions ?? "")
+                    .font(.system(.caption, design: .monospaced))
+                    .foregroundStyle(.secondary)
+            }
+            .width(min: 70, ideal: 80)
+        } rows: {
+            ForEach(model.visibleItems(showHidden: settings.showHiddenFiles)) { item in
+                TableRow(item)
+                    .itemProvider { dragProvider(for: item) }
+            }
+        }
+        .contextMenu(forSelectionType: FileItem.ID.self) { ids in
+            contextMenu(for: ids)
+        } primaryAction: { ids in
+            primaryAction(ids)
+        }
+        .onDeleteCommand { confirmDelete(model.selectedItems()) }
+        .onDrop(of: acceptedDropTypes, isTargeted: $dropTargeted, perform: handleDrop)
+        .overlay {
+            if dropTargeted {
+                RoundedRectangle(cornerRadius: 6)
+                    .strokeBorder(Color.accentColor, lineWidth: 2)
+                    .padding(2)
+                    .allowsHitTesting(false)
+            }
+        }
+    }
+
+    // MARK: Menú contextual y acciones
+
+    @ViewBuilder
+    private func contextMenu(for ids: Set<FileItem.ID>) -> some View {
+        let items = model.items.filter { ids.contains($0.id) }
+        if !items.isEmpty {
+            if isRemote {
+                Button("Descargar", systemImage: "arrow.down.circle") { session.download(items) }
+            } else {
+                Button("Subir", systemImage: "arrow.up.circle") {
+                    session.upload(items.map { URL(fileURLWithPath: $0.path) })
+                }
+                .disabled(!session.isConnected)
+            }
+            if items.count == 1, let item = items.first {
+                if item.isDirectory { Button("Abrir", systemImage: "folder") { model.open(item) } }
+                Button("Renombrar…", systemImage: "pencil") { promptRename(item) }
+            }
+            Button("Copiar ruta", systemImage: "doc.on.doc") {
+                NSPasteboard.general.clearContents()
+                NSPasteboard.general.setString(items.map(\.path).joined(separator: "\n"), forType: .string)
+            }
+            if !isRemote, let item = items.first {
+                Button("Mostrar en Finder", systemImage: "magnifyingglass") {
+                    NSWorkspace.shared.activateFileViewerSelecting([URL(fileURLWithPath: item.path)])
+                }
+            }
+            Divider()
+        }
+        Button("Nueva carpeta…", systemImage: "folder.badge.plus") { promptNewFolder() }
+        Button("Actualizar", systemImage: "arrow.clockwise") { model.reload() }
+        if !items.isEmpty {
+            Divider()
+            Button(isRemote ? "Eliminar…" : "Mover a la Papelera…", systemImage: "trash", role: .destructive) {
+                confirmDelete(items)
+            }
+        }
+    }
+
+    private func primaryAction(_ ids: Set<FileItem.ID>) {
+        let items = model.items.filter { ids.contains($0.id) }
+        guard let first = items.first else { return }
+        if items.count == 1 && (first.isDirectory || first.isSymlink) {
+            model.open(first)
+            return
+        }
+        let files = items.filter { !$0.isDirectory }
+        if isRemote {
+            session.download(items)
+        } else if session.isConnected {
+            session.upload(items.map { URL(fileURLWithPath: $0.path) })
+        } else if let f = files.first {
+            NSWorkspace.shared.open(URL(fileURLWithPath: f.path))
+        }
+    }
+
+    private func promptNewFolder() {
+        namePrompt = NamePrompt(title: "Nueva carpeta", message: "Nombre de la carpeta", initial: "",
+                                confirmTitle: "Crear") { model.makeFolder(named: $0) }
+    }
+
+    private func promptRename(_ item: FileItem) {
+        namePrompt = NamePrompt(title: "Renombrar", message: "Nuevo nombre para «\(item.name)»", initial: item.name,
+                                confirmTitle: "Renombrar") { model.rename(item, to: $0) }
+    }
+
+    private var deleteTitle: String {
+        let n = deleteTargets.count
+        if isRemote { return n == 1 ? "¿Eliminar «\(deleteTargets.first?.name ?? "")» del servidor?" : "¿Eliminar \(n) elementos del servidor?" }
+        return n == 1 ? "¿Mover «\(deleteTargets.first?.name ?? "")» a la Papelera?" : "¿Mover \(n) elementos a la Papelera?"
+    }
+
+    private func confirmDelete(_ items: [FileItem]) {
+        guard !items.isEmpty else { return }
+        deleteTargets = items
+        if settings.confirmDelete {
+            showDeleteConfirm = true
+        } else {
+            model.delete(items)
+        }
+    }
+
+    // MARK: Arrastrar y soltar
+
+    private var acceptedDropTypes: [UTType] {
+        isRemote
+            ? [.fileURL, UTType(exportedAs: DragState.localType)]
+            : [UTType(exportedAs: DragState.remoteType)]
+    }
+
+    private func dragProvider(for item: FileItem) -> NSItemProvider? {
+        // Si la fila arrastrada forma parte de la selección, se arrastra toda la selección.
+        let dragged = model.selection.contains(item.id) ? model.selectedItems() : [item]
+        let provider: NSItemProvider
+        let marker: String
+        if isRemote {
+            DragState.remoteItems = dragged
+            DragState.localURLs = []
+            provider = NSItemProvider()
+            marker = DragState.remoteType
+        } else {
+            DragState.localURLs = dragged.map { URL(fileURLWithPath: $0.path) }
+            DragState.remoteItems = []
+            provider = NSItemProvider(object: URL(fileURLWithPath: item.path) as NSURL)
+            marker = DragState.localType
+        }
+        provider.registerDataRepresentation(forTypeIdentifier: marker, visibility: .ownProcess) { completion in
+            completion(Data(), nil)
+            return nil
+        }
+        return provider
+    }
+
+    private func handleDrop(_ providers: [NSItemProvider]) -> Bool {
+        if isRemote {
+            guard session.isConnected else { return false }
+            if providers.contains(where: { $0.hasItemConformingToTypeIdentifier(DragState.localType) }),
+               !DragState.localURLs.isEmpty {
+                let urls = DragState.localURLs
+                DragState.clear()
+                session.upload(urls)
+                return true
+            }
+            // Arrastre desde Finder
+            let group = DispatchGroup()
+            let lock = NSLock()
+            var urls: [URL] = []
+            for provider in providers where provider.canLoadObject(ofClass: URL.self) {
+                group.enter()
+                _ = provider.loadObject(ofClass: URL.self) { url, _ in
+                    if let url { lock.lock(); urls.append(url); lock.unlock() }
+                    group.leave()
+                }
+            }
+            group.notify(queue: .main) {
+                if !urls.isEmpty { session.upload(urls) }
+            }
+            return true
+        } else {
+            guard providers.contains(where: { $0.hasItemConformingToTypeIdentifier(DragState.remoteType) }),
+                  !DragState.remoteItems.isEmpty else { return false }
+            let items = DragState.remoteItems
+            DragState.clear()
+            session.download(items)
+            return true
+        }
+    }
+
+    // MARK: Estados vacíos
+
+    private var placeholder: some View {
+        VStack(spacing: 10) {
+            Image(systemName: session.state == .connecting ? "arrow.triangle.2.circlepath" : "network.slash")
+                .font(.system(size: 34))
+                .foregroundStyle(.secondary)
+            switch session.state {
+            case .connecting:
+                Text("Conectando…")
+            case .failed(let message):
+                Text("No se pudo conectar").font(.headline)
+                Text(message).foregroundStyle(.secondary).multilineTextAlignment(.center).frame(maxWidth: 320)
+            default:
+                Text("Sin conexión").font(.headline)
+                Text("Rellena la barra superior o elige un sitio guardado.").foregroundStyle(.secondary)
+            }
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+    }
+
+    private var accessView: some View {
+        VStack(spacing: 12) {
+            Image(systemName: "lock.shield").font(.system(size: 34)).foregroundStyle(.secondary)
+            Text("ZarpaFTP necesita tu permiso para ver esta carpeta").font(.headline)
+            Text("macOS protege tus archivos. Concede acceso una vez y ZarpaFTP lo recordará.")
+                .foregroundStyle(.secondary)
+                .multilineTextAlignment(.center)
+                .frame(maxWidth: 340)
+            Button("Conceder acceso…") {
+                if let url = access.requestAccess(startingAt: URL(fileURLWithPath: model.path)) {
+                    model.navigate(to: url.path)
+                }
+            }
+            .buttonStyle(.borderedProminent)
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+    }
+
+    private func errorBanner(_ message: String) -> some View {
+        HStack(spacing: 6) {
+            Image(systemName: "exclamationmark.triangle.fill").foregroundStyle(.orange)
+            Text(message).lineLimit(2).font(.caption)
+            Spacer()
+            Button { model.errorMessage = nil } label: { Image(systemName: "xmark") }
+                .buttonStyle(.borderless)
+        }
+        .padding(.horizontal, 10)
+        .padding(.vertical, 5)
+        .background(.orange.opacity(0.12))
+    }
+
+    private var footer: some View {
+        let visible = model.visibleItems(showHidden: settings.showHiddenFiles)
+        let selected = model.selectedItems()
+        return HStack {
+            Text("\(visible.count) elementos")
+            if !selected.isEmpty {
+                let bytes = selected.filter { !$0.isDirectory }.reduce(Int64(0)) { $0 + $1.size }
+                Text("· \(selected.count) seleccionados" + (bytes > 0 ? " (\(Format.bytes(bytes)))" : ""))
+            }
+            Spacer()
+            if isUsable {
+                Button { promptNewFolder() } label: { Image(systemName: "folder.badge.plus") }
+                    .buttonStyle(.borderless)
+                    .help("Nueva carpeta")
+                if isRemote {
+                    Button { session.download(model.selectedItems()) } label: {
+                        Label("Descargar", systemImage: "arrow.down.circle")
+                    }
+                    .disabled(selected.isEmpty)
+                } else {
+                    Button { session.uploadSelected() } label: {
+                        Label("Subir", systemImage: "arrow.up.circle")
+                    }
+                    .disabled(selected.isEmpty || !session.isConnected)
+                }
+            }
+        }
+        .font(.caption)
+        .padding(.horizontal, 10)
+        .padding(.vertical, 5)
+    }
+}
+
+// MARK: - Diálogo de nombre
+
+struct NamePromptView: View {
+    let prompt: NamePrompt
+    @Environment(\.dismiss) private var dismiss
+    @State private var text = ""
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Text(prompt.title).font(.headline)
+            Text(prompt.message).foregroundStyle(.secondary)
+            TextField("Nombre", text: $text)
+                .textFieldStyle(.roundedBorder)
+                .onSubmit(confirm)
+            HStack {
+                Spacer()
+                Button("Cancelar") { dismiss() }.keyboardShortcut(.cancelAction)
+                Button(prompt.confirmTitle, action: confirm)
+                    .keyboardShortcut(.defaultAction)
+                    .disabled(invalid)
+            }
+        }
+        .padding(20)
+        .frame(width: 380)
+        .onAppear { text = prompt.initial }
+    }
+
+    private var invalid: Bool {
+        let t = text.trimmingCharacters(in: .whitespaces)
+        return t.isEmpty || t.contains("/") || t.contains("\n") || t.contains("\r")
+    }
+
+    private func confirm() {
+        guard !invalid else { return }
+        prompt.action(text.trimmingCharacters(in: .whitespaces))
+        dismiss()
+    }
+}
