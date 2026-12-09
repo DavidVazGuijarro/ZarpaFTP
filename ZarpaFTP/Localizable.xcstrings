@@ -5569,6 +5569,42 @@
             "state": "translated",
             "value": "Compatível com S3 (AWS, Backblaze B2, Cloudflare R2…)"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "S3-compatibel (AWS, Backblaze B2, Cloudflare R2…)"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zgodne z S3 (AWS, Backblaze B2, Cloudflare R2…)"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Совместимо с S3 (AWS, Backblaze B2, Cloudflare R2…)"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "S3 uyumlu (AWS, Backblaze B2, Cloudflare R2…)"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "S3 互換 (AWS、Backblaze B2、Cloudflare R2 など)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "兼容 S3（AWS、Backblaze B2、Cloudflare R2 等）"
+          }
         }
       }
     },
@@ -5621,6 +5657,42 @@
           "stringUnit": {
             "state": "translated",
             "value": "Não foi possível ler a cópia."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De back-up kon niet worden gelezen."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nie udało się odczytać kopii."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не удалось прочитать копию."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yedek okunamadı."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "バックアップを読み込めませんでした。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法读取备份。"
           }
         }
       }
@@ -5675,6 +5747,42 @@
             "state": "translated",
             "value": "O endereço do serviço não é válido."
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Het adres van de dienst is ongeldig."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adres usługi jest nieprawidłowy."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Адрес сервиса недействителен."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hizmet adresi geçerli değil."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "サービスのアドレスが正しくありません。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "服务地址无效。"
+          }
         }
       }
     },
@@ -5727,6 +5835,42 @@
           "stringUnit": {
             "state": "translated",
             "value": "A enviar para a nuvem…"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uploaden naar de cloud…"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wysyłanie do chmury…"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Отправка в облако…"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buluta yükleniyor…"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "クラウドにアップロード中…"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在上传到云端…"
           }
         }
       }
@@ -5781,6 +5925,42 @@
             "state": "translated",
             "value": "Erro ao enviar para a nuvem: %@"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fout bij uploaden naar de cloud: %@"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Błąd wysyłania do chmury: %@"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ошибка отправки в облако: %@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buluta yükleme hatası: %@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "クラウドへのアップロードエラー: %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "上传到云端出错：%@"
+          }
         }
       }
     },
@@ -5833,6 +6013,42 @@
           "stringUnit": {
             "state": "translated",
             "value": "A cópia na nuvem falhou"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De cloudback-up is mislukt"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopia w chmurze nie powiodła się"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Облачное копирование не удалось"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bulut yedeği başarısız oldu"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "クラウドバックアップに失敗しました"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "云备份失败"
           }
         }
       }
@@ -5887,6 +6103,42 @@
             "state": "translated",
             "value": "Cópia na nuvem concluída: %lld ficheiros."
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cloudback-up voltooid: %lld bestanden."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopia w chmurze zakończona: %lld plików."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Облачное копирование завершено: файлов %lld."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bulut yedeği tamamlandı: %lld dosya."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "クラウドバックアップが完了しました: %lld 個のファイル。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "云备份完成：%lld 个文件。"
+          }
         }
       }
     },
@@ -5939,6 +6191,42 @@
           "stringUnit": {
             "state": "translated",
             "value": "A testar a ligação…"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verbinding testen…"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Testowanie połączenia…"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Проверка соединения…"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bağlantı sınanıyor…"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "接続をテスト中…"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在测试连接…"
           }
         }
       }
@@ -5993,6 +6281,42 @@
             "state": "translated",
             "value": "Erro: %@"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fout: %@"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Błąd: %@"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ошибка: %@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hata: %@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "エラー: %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "错误：%@"
+          }
         }
       }
     },
@@ -6045,6 +6369,42 @@
           "stringUnit": {
             "state": "translated",
             "value": "A ligação funciona."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De verbinding werkt."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Połączenie działa."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Соединение работает."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bağlantı çalışıyor."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "接続は正常です。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "连接正常。"
           }
         }
       }
@@ -8324,6 +8684,42 @@
             "state": "translated",
             "value": "A porta %lld não responde."
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Poort %lld reageert niet."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Port %lld nie odpowiada."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Порт %lld не отвечает."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld numaralı bağlantı noktası yanıt vermiyor."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ポート %lld が応答しません。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "端口 %lld 无响应。"
+          }
         }
       }
     },
@@ -8376,6 +8772,42 @@
           "stringUnit": {
             "state": "translated",
             "value": "O domínio não tem registos MX (e-mail)."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Het domein heeft geen MX-records (e-mail)."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Domena nie ma rekordów MX (poczta)."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "У домена нет MX-записей (почта)."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alan adında MX (e-posta) kaydı yok."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ドメインに MX レコード (メール) がありません。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "该域名没有 MX 记录（邮件）。"
           }
         }
       }
@@ -8430,6 +8862,42 @@
             "state": "translated",
             "value": "Falta o registo SPF do domínio."
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Het SPF-record van het domein ontbreekt."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Brakuje rekordu SPF domeny."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Отсутствует SPF-запись домена."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alan adının SPF kaydı eksik."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ドメインの SPF レコードがありません。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "缺少该域名的 SPF 记录。"
+          }
         }
       }
     },
@@ -8482,6 +8950,42 @@
           "stringUnit": {
             "state": "translated",
             "value": "Falta o registo DMARC do domínio."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Het DMARC-record van het domein ontbreekt."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Brakuje rekordu DMARC domeny."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Отсутствует DMARC-запись домена."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alan adının DMARC kaydı eksik."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ドメインの DMARC レコードがありません。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "缺少该域名的 DMARC 记录。"
           }
         }
       }
@@ -18415,6 +18919,42 @@
             "state": "translated",
             "value": "Cópia na nuvem (opcional)"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cloudback-up (optioneel)"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopia w chmurze (opcjonalnie)"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Облачная копия (необязательно)"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bulut yedeği (isteğe bağlı)"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "クラウドバックアップ (任意)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "云备份（可选）"
+          }
         }
       }
     },
@@ -18467,6 +19007,42 @@
           "stringUnit": {
             "state": "translated",
             "value": "Enviar cada cópia também para a nuvem"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elke back-up ook naar de cloud uploaden"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wysyłaj każdą kopię także do chmury"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Отправлять каждую копию также в облако"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Her yedeği buluta da yükle"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "すべてのバックアップをクラウドにもアップロード"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "同时将每个备份上传到云端"
           }
         }
       }
@@ -18521,6 +19097,42 @@
             "state": "translated",
             "value": "Serviço"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dienst"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Usługa"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сервис"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hizmet"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "サービス"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "服务"
+          }
         }
       }
     },
@@ -18573,6 +19185,42 @@
           "stringUnit": {
             "state": "translated",
             "value": "Endereço do serviço"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adres van de dienst"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adres usługi"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Адрес сервиса"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hizmet adresi"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "サービスのアドレス"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "服务地址"
           }
         }
       }
@@ -18627,6 +19275,42 @@
             "state": "translated",
             "value": "Bucket"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bucket"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bucket"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Бакет"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bucket"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "バケット"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "存储桶"
+          }
         }
       }
     },
@@ -18679,6 +19363,42 @@
           "stringUnit": {
             "state": "translated",
             "value": "Região"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Regio"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Region"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Регион"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bölge"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "リージョン"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "区域"
           }
         }
       }
@@ -18733,6 +19453,42 @@
             "state": "translated",
             "value": "Pasta na nuvem (opcional)"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Map in de cloud (optioneel)"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Folder w chmurze (opcjonalnie)"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Папка в облаке (необязательно)"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buluttaki klasör (isteğe bağlı)"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "クラウド上のフォルダ (任意)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "云端文件夹（可选）"
+          }
         }
       }
     },
@@ -18786,6 +19542,42 @@
             "state": "translated",
             "value": "Testar ligação"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verbinding testen"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Testuj połączenie"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Проверить соединение"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bağlantıyı sına"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "接続をテスト"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "测试连接"
+          }
         }
       }
     },
@@ -18838,6 +19630,42 @@
           "stringUnit": {
             "state": "translated",
             "value": "É enviada uma cópia sem cifrar do último instantâneo. As chaves são guardadas na Chave."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Er wordt een onversleutelde kopie van de laatste momentopname geüpload. De sleutels worden in de Sleutelhanger bewaard."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wysyłana jest niezaszyfrowana kopia ostatniej migawki. Klucze są zapisywane w Pęku kluczy."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Отправляется незашифрованная копия последнего снимка. Ключи хранятся в связке ключей."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Son anlık görüntünün şifrelenmemiş bir kopyası yüklenir. Anahtarlar Anahtar Zinciri'nde saklanır."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "最新スナップショットの暗号化されていないコピーをアップロードします。鍵はキーチェーンに保存されます。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "将上传最新快照的未加密副本。密钥保存在钥匙串中。"
           }
         }
       }
@@ -40341,6 +41169,42 @@
             "state": "translated",
             "value": "Nuvem e relatórios"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cloud en rapporten"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chmura i raporty"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Облако и отчёты"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bulut ve raporlar"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "クラウドとレポート"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "云端和报告"
+          }
         }
       }
     },
@@ -40393,6 +41257,42 @@
           "stringUnit": {
             "state": "translated",
             "value": "Cópia na nuvem"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cloudback-up"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopia w chmurze"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Облачная копия"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bulut yedeği"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "クラウドバックアップ"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "云备份"
           }
         }
       }
@@ -40447,6 +41347,42 @@
             "state": "translated",
             "value": "Cada cópia de segurança pode também ser enviada para um serviço de armazenamento: Amazon S3, Backblaze B2, Cloudflare R2 ou qualquer serviço compatível com S3, e também WebDAV (Nextcloud, por exemplo). Ativa-se dentro de cada cópia, em **Cópia na nuvem**."
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elke back-up kan ook naar een opslagdienst worden geüpload: Amazon S3, Backblaze B2, Cloudflare R2 of elke S3-compatibele dienst, en ook WebDAV (bijvoorbeeld Nextcloud). Het wordt per back-up ingeschakeld, onder **Cloudback-up**."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Każdą kopię zapasową można dodatkowo wysłać do usługi przechowywania: Amazon S3, Backblaze B2, Cloudflare R2 lub dowolnej usługi zgodnej z S3, a także WebDAV (na przykład Nextcloud). Włącza się ją w każdej kopii, w sekcji **Kopia w chmurze**."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Каждую резервную копию можно дополнительно отправлять в сервис хранения: Amazon S3, Backblaze B2, Cloudflare R2 или любой S3-совместимый сервис, а также WebDAV (например, Nextcloud). Включается внутри каждой копии, в разделе **Облачная копия**."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Her yedek ayrıca bir depolama hizmetine yüklenebilir: Amazon S3, Backblaze B2, Cloudflare R2 veya S3 uyumlu herhangi bir hizmet, ayrıca WebDAV (örneğin Nextcloud). Her yedeğin içinde, **Bulut yedeği** bölümünde etkinleştirilir."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "各バックアップは、Amazon S3、Backblaze B2、Cloudflare R2、その他の S3 互換サービスのほか、WebDAV (たとえば Nextcloud) などのストレージサービスにもアップロードできます。バックアップごとに**クラウドバックアップ**で有効にします。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "每个备份还可以上传到存储服务：Amazon S3、Backblaze B2、Cloudflare R2 或任何兼容 S3 的服务，也支持 WebDAV（例如 Nextcloud）。在每个备份的**云备份**中启用。"
+          }
         }
       }
     },
@@ -40499,6 +41435,42 @@
           "stringUnit": {
             "state": "translated",
             "value": "Clique em **Testar ligação** para verificar os dados antes da primeira cópia."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Klik op **Verbinding testen** om de gegevens te controleren vóór de eerste back-up."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kliknij **Testuj połączenie**, aby sprawdzić dane przed pierwszą kopią."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Нажмите **Проверить соединение**, чтобы проверить данные перед первой копией."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İlk yedekten önce bilgileri denetlemek için **Bağlantıyı sına**'ya basın."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "最初のバックアップの前に、**接続をテスト**をクリックして設定を確認してください。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在首次备份之前，点按**测试连接**检查信息。"
           }
         }
       }
@@ -40553,6 +41525,42 @@
             "state": "translated",
             "value": "As chaves são guardadas na Chave."
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De sleutels worden in de Sleutelhanger bewaard."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Klucze są zapisywane w Pęku kluczy."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ключи хранятся в связке ключей."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anahtarlar Anahtar Zinciri'nde saklanır."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "鍵はキーチェーンに保存されます。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "密钥保存在钥匙串中。"
+          }
         }
       }
     },
@@ -40605,6 +41613,42 @@
           "stringUnit": {
             "state": "translated",
             "value": "É enviada uma cópia sem cifrar do último instantâneo: escolha um serviço de confiança."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Er wordt een onversleutelde kopie van de laatste momentopname geüpload: kies een dienst die je vertrouwt."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wysyłana jest niezaszyfrowana kopia ostatniej migawki: wybierz usługę, której ufasz."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Отправляется незашифрованная копия последнего снимка: выбирайте надёжный сервис."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Son anlık görüntünün şifrelenmemiş bir kopyası yüklenir: güvendiğiniz bir hizmeti seçin."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "最新スナップショットの暗号化されていないコピーがアップロードされます。信頼できるサービスを選んでください。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "将上传最新快照的未加密副本：请选择您信任的服务。"
           }
         }
       }
@@ -40659,6 +41703,42 @@
             "state": "translated",
             "value": "Mais verificações do monitor"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Meer controles van de monitor"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dodatkowe kontrole monitora"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Дополнительные проверки монитора"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İzleyicinin ek denetimleri"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "モニターの追加チェック"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "监控的更多检查"
+          }
         }
       }
     },
@@ -40711,6 +41791,42 @@
           "stringUnit": {
             "state": "translated",
             "value": "Em cada site pode vigiar portas TCP (por exemplo 22 ou 3306) e verificar se o domínio tem e-mail configurado: registos MX, SPF e DMARC."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Per website kun je TCP-poorten bewaken (bijvoorbeeld 22 of 3306) en controleren of het domein e-mail heeft ingesteld: MX-, SPF- en DMARC-records."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dla każdej strony możesz obserwować porty TCP (na przykład 22 lub 3306) i sprawdzać, czy domena ma skonfigurowaną pocztę: rekordy MX, SPF i DMARC."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Для каждого сайта можно следить за TCP-портами (например, 22 или 3306) и проверять, настроена ли у домена почта: записи MX, SPF и DMARC."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Her sitede TCP bağlantı noktalarını (örneğin 22 veya 3306) izleyebilir ve alan adının e-postasının yapılandırılıp yapılandırılmadığını denetleyebilirsiniz: MX, SPF ve DMARC kayıtları."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "各サイトで TCP ポート (例: 22 や 3306) を監視し、ドメインのメール設定 (MX、SPF、DMARC レコード) を確認できます。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "对每个网站，您可以监控 TCP 端口（例如 22 或 3306），并检查域名是否配置了邮件：MX、SPF 和 DMARC 记录。"
           }
         }
       }
@@ -40765,6 +41881,42 @@
             "state": "translated",
             "value": "Relatório PDF"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PDF-rapport"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Raport PDF"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PDF-отчёт"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PDF raporu"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PDF レポート"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PDF 报告"
+          }
         }
       }
     },
@@ -40817,6 +41969,42 @@
           "stringUnit": {
             "state": "translated",
             "value": "O botão **Relatório PDF** do monitor gera um resumo com a disponibilidade, o tempo de resposta e as validades de todos os seus sites, pronto a enviar a um cliente."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De knop **PDF-rapport** van de monitor maakt een overzicht met beschikbaarheid, responstijd en vervaldata van al je websites, klaar om naar een klant te sturen."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Przycisk **Raport PDF** monitora generuje podsumowanie z dostępnością, czasem odpowiedzi i terminami wygaśnięcia wszystkich twoich stron, gotowe do wysłania klientowi."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Кнопка **PDF-отчёт** в мониторе формирует сводку с доступностью, временем ответа и сроками истечения всех ваших сайтов, готовую к отправке клиенту."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İzleyicideki **PDF raporu** düğmesi, tüm sitelerinizin erişilebilirliğini, yanıt süresini ve bitiş tarihlerini içeren, bir müşteriye göndermeye hazır bir özet oluşturur."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "モニターの **PDF レポート**ボタンは、すべてのサイトの可用性、応答時間、期限をまとめた、顧客にそのまま送れるサマリーを作成します。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "监控中的 **PDF 报告**按钮会生成包含所有网站可用性、响应时间和到期时间的摘要，可直接发给客户。"
           }
         }
       }
@@ -45766,6 +46954,42 @@
             "state": "translated",
             "value": "A funcionar"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Werkt"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Działa"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Работает"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Çalışıyor"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "稼働中"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "运行中"
+          }
         }
       }
     },
@@ -45818,6 +47042,42 @@
           "stringUnit": {
             "state": "translated",
             "value": "Em baixo"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Offline"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nie działa"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не работает"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Çalışmıyor"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ダウン"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已宕机"
           }
         }
       }
@@ -45872,6 +47132,42 @@
             "state": "translated",
             "value": "Por verificar"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Niet gecontroleerd"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Niesprawdzone"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не проверялось"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Denetlenmedi"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未確認"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未检查"
+          }
         }
       }
     },
@@ -45924,6 +47220,42 @@
           "stringUnit": {
             "state": "translated",
             "value": "Disponibilidade"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Beschikbaarheid"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dostępność"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Доступность"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erişilebilirlik"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "可用性"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "可用性"
           }
         }
       }
@@ -45978,6 +47310,42 @@
             "state": "translated",
             "value": "Resposta média"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gemiddelde respons"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Średnia odpowiedź"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Средний отклик"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ortalama yanıt"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "平均応答時間"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "平均响应"
+          }
         }
       }
     },
@@ -46030,6 +47398,42 @@
           "stringUnit": {
             "state": "translated",
             "value": "Certificado SSL"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SSL-certificaat"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Certyfikat SSL"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SSL-сертификат"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SSL sertifikası"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SSL 証明書"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SSL 证书"
           }
         }
       }
@@ -46084,6 +47488,42 @@
             "state": "translated",
             "value": "Domínio"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Domein"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Domena"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Домен"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alan adı"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ドメイン"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "域名"
+          }
         }
       }
     },
@@ -46136,6 +47576,42 @@
           "stringUnit": {
             "state": "translated",
             "value": "Dados das últimas verificações guardadas neste Mac."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gegevens van de laatste controles, bewaard op deze Mac."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dane z ostatnich kontroli zapisane na tym Macu."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Данные последних проверок, сохранённые на этом Mac."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Son denetimlerin verileri bu Mac'te saklanır."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "直近のチェックのデータはこの Mac に保存されています。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "最近检查的数据保存在这台 Mac 上。"
           }
         }
       }
@@ -46902,6 +48378,42 @@
             "state": "translated",
             "value": "Relatório dos sites"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Websiterapport"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Raport o stronach"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Отчёт по сайтам"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Site raporu"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "サイトのレポート"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "网站报告"
+          }
         }
       }
     },
@@ -47582,37 +49094,37 @@
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Domein"
+            "value": "Serverwaarschuwingen"
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Domena"
+            "value": "Ostrzeżenia serwera"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Домен"
+            "value": "Предупреждения сервера"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Alan adı"
+            "value": "Sunucu uyarıları"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "ドメイン"
+            "value": "サーバーからの警告"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "域名"
+            "value": "服务器警告"
           }
         }
       }
@@ -48735,6 +50247,42 @@
             "state": "translated",
             "value": "Portas a verificar (opcional)"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Te controleren poorten (optioneel)"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Porty do sprawdzenia (opcjonalnie)"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Порты для проверки (необязательно)"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Denetlenecek bağlantı noktaları (isteğe bağlı)"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "確認するポート (任意)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "要检查的端口（可选）"
+          }
         }
       }
     },
@@ -48787,6 +50335,42 @@
           "stringUnit": {
             "state": "translated",
             "value": "Verificar o e-mail do domínio (MX, SPF e DMARC)"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "E-mail van het domein controleren (MX, SPF en DMARC)"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sprawdź pocztę domeny (MX, SPF i DMARC)"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Проверять почту домена (MX, SPF и DMARC)"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alan adının e-postasını denetle (MX, SPF ve DMARC)"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ドメインのメールを確認 (MX、SPF、DMARC)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "检查域名的邮件（MX、SPF 和 DMARC）"
           }
         }
       }
@@ -62992,6 +64576,42 @@
             "state": "translated",
             "value": "Proprietário"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eigenaar"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Właściciel"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Владелец"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sahip"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "所有者"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "所有者"
+          }
         }
       }
     },
@@ -63044,6 +64664,42 @@
           "stringUnit": {
             "state": "translated",
             "value": "Grupo"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Groep"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grupa"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Группа"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grup"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "グループ"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "群组"
           }
         }
       }
@@ -63098,6 +64754,42 @@
             "state": "translated",
             "value": "Outros"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anderen"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inni"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Остальные"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diğerleri"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "その他"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "其他"
+          }
         }
       }
     },
@@ -63150,6 +64842,42 @@
           "stringUnit": {
             "state": "translated",
             "value": "Não encontro nenhuma cópia com esse nome."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ik kan geen back-up met die naam vinden."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nie znajduję kopii o tej nazwie."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не нахожу копию с таким названием."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu adda bir yedek bulamıyorum."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "その名前のバックアップが見つかりません。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "找不到该名称的备份。"
           }
         }
       }
@@ -63204,6 +64932,42 @@
             "state": "translated",
             "value": "Cópia iniciada."
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Back-up gestart."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopia rozpoczęta."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Копирование начато."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yedekleme başlatıldı."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "バックアップを開始しました。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已开始备份。"
+          }
         }
       }
     },
@@ -63256,6 +65020,42 @@
           "stringUnit": {
             "state": "translated",
             "value": "Todos os sites funcionam."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alle websites werken."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wszystkie strony działają."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Все сайты работают."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tüm siteler çalışıyor."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "すべてのサイトが動作しています。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "所有网站运行正常。"
           }
         }
       }
@@ -63310,6 +65110,42 @@
             "state": "translated",
             "value": "%lld sites não respondem."
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld websites reageren niet."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Strony niedziałające: %lld."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сайтов не отвечает: %lld."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld site yanıt vermiyor."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld 件のサイトが応答しません。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld 个网站无响应。"
+          }
         }
       }
     },
@@ -63362,6 +65198,42 @@
           "stringUnit": {
             "state": "translated",
             "value": "Atalhos do macOS"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opdrachten van macOS"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skróty macOS"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Команды macOS"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS Kısayolları"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS のショートカット"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS 快捷指令"
           }
         }
       }
@@ -63416,6 +65288,42 @@
             "state": "translated",
             "value": "O ZarpaFTP adiciona ações à app **Atalhos** para automatizar tarefas sem abrir a janela."
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ZarpaFTP voegt acties toe aan de app **Opdrachten** zodat je taken kunt automatiseren zonder het venster te openen."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ZarpaFTP dodaje akcje do aplikacji **Skróty**, abyś mógł automatyzować zadania bez otwierania okna."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ZarpaFTP добавляет действия в приложение **Команды**, чтобы вы могли автоматизировать задачи, не открывая окно."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ZarpaFTP, pencereyi açmadan görevleri otomatikleştirebilmeniz için **Kısayollar** uygulamasına eylemler ekler."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ZarpaFTP は**ショートカット** App にアクションを追加し、ウインドウを開かずにタスクを自動化できます。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ZarpaFTP 会为**快捷指令** App 添加操作，让您无需打开窗口即可自动化任务。"
+          }
         }
       }
     },
@@ -63468,6 +65376,42 @@
           "stringUnit": {
             "state": "translated",
             "value": "**Executar uma cópia de segurança**: inicia agora a cópia que escolher pelo nome."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "**Een back-up uitvoeren**: start nu de back-up die je op naam kiest."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "**Wykonaj kopię zapasową**: uruchamia teraz kopię wybraną po nazwie."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "**Выполнить резервное копирование**: запускает сейчас копию, выбранную по названию."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "**Yedekleme çalıştır**: adıyla seçtiğiniz yedeği hemen başlatır."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "**バックアップを実行**: 名前で選んだバックアップをすぐに実行します。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "**运行备份**：立即运行您按名称选择的备份。"
           }
         }
       }
@@ -63522,6 +65466,42 @@
             "state": "translated",
             "value": "**Verificar os meus sites**: verifica todos os sites do monitor e diz-lhe quantos estão em baixo."
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "**Mijn websites controleren**: controleert alle websites van de monitor en zegt hoeveel er offline zijn."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "**Sprawdź moje strony**: sprawdza wszystkie strony w monitorze i mówi, ile nie działa."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "**Проверить мои сайты**: проверяет все сайты монитора и сообщает, сколько из них не работает."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "**Sitelerimi denetle**: izleyicideki tüm siteleri denetler ve kaçının çalışmadığını söyler."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "**サイトを確認**: モニター内のすべてのサイトを確認し、ダウンしている数をお知らせします。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "**检查我的网站**：检查监控中的所有网站，并告诉您有几个宕机。"
+          }
         }
       }
     },
@@ -63575,164 +65555,41 @@
             "state": "translated",
             "value": "Em Atalhos, procure o ZarpaFTP na lista de apps para ver as ações. Pode executá-las a uma hora fixa ou com um atalho de teclado."
           }
-        }
-      }
-    },
-    "Órbita, mi editor de código": {
-      "extractionState": "manual",
-      "localizations": {
-        "es": {
+        },
+        "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Órbita, mi editor de código"
+            "value": "Zoek in Opdrachten naar ZarpaFTP in de lijst met apps om de acties te zien. Je kunt ze op een vast tijdstip of met een sneltoets uitvoeren."
           }
         },
-        "en": {
+        "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Órbita, my code editor"
+            "value": "W Skrótach wyszukaj ZarpaFTP na liście aplikacji, aby zobaczyć akcje. Możesz uruchamiać je o stałej godzinie lub skrótem klawiszowym."
           }
         },
-        "ca": {
+        "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Órbita, el meu editor de codi"
+            "value": "В Командах найдите ZarpaFTP в списке приложений, чтобы увидеть действия. Их можно запускать в заданное время или сочетанием клавиш."
           }
         },
-        "de": {
+        "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Órbita, mein Code-Editor"
+            "value": "Eylemleri görmek için Kısayollar'da uygulama listesinde ZarpaFTP'yi arayın. Bunları belirli bir saatte veya klavye kısayoluyla çalıştırabilirsiniz."
           }
         },
-        "fr": {
+        "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Órbita, mon éditeur de code"
+            "value": "ショートカット App で、App の一覧から ZarpaFTP を探すとアクションが表示されます。決まった時刻やキーボードショートカットで実行できます。"
           }
         },
-        "it": {
+        "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Órbita, il mio editor di codice"
-          }
-        },
-        "gl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Órbita, o meu editor de código"
-          }
-        },
-        "pt-PT": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Órbita, o meu editor de código"
-          }
-        }
-      }
-    },
-    "También hago **Órbita**, un editor de código nativo para macOS, rápido y sin anuncios. Si programas las webs que subes con ZarpaFTP, puede que te guste.": {
-      "extractionState": "manual",
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "También hago **Órbita**, un editor de código nativo para macOS, rápido y sin anuncios. Si programas las webs que subes con ZarpaFTP, puede que te guste."
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "I also make **Órbita**, a native code editor for macOS: fast and ad-free. If you code the websites you upload with ZarpaFTP, you might like it."
-          }
-        },
-        "ca": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "També faig **Órbita**, un editor de codi natiu per a macOS, ràpid i sense anuncis. Si programes les webs que puges amb ZarpaFTP, potser t'agradarà."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ich entwickle auch **Órbita**, einen nativen Code-Editor für macOS: schnell und ohne Werbung. Wenn du die Websites programmierst, die du mit ZarpaFTP hochlädst, gefällt er dir vielleicht."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Je fais aussi **Órbita**, un éditeur de code natif pour macOS, rapide et sans publicité. Si tu programmes les sites que tu envoies avec ZarpaFTP, il pourrait te plaire."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Faccio anche **Órbita**, un editor di codice nativo per macOS, veloce e senza pubblicità. Se programmi i siti che carichi con ZarpaFTP, potrebbe piacerti."
-          }
-        },
-        "gl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tamén fago **Órbita**, un editor de código nativo para macOS, rápido e sen anuncios. Se programas as webs que subes con ZarpaFTP, quizais che guste."
-          }
-        },
-        "pt-PT": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Também faço o **Órbita**, um editor de código nativo para macOS, rápido e sem anúncios. Se programa os sites que envia com o ZarpaFTP, talvez goste."
-          }
-        }
-      }
-    },
-    "Conocer Órbita": {
-      "extractionState": "manual",
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Conocer Órbita"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Discover Órbita"
-          }
-        },
-        "ca": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Conèixer Órbita"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Órbita entdecken"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Découvrir Órbita"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Scopri Órbita"
-          }
-        },
-        "gl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Coñecer Órbita"
-          }
-        },
-        "pt-PT": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Conhecer o Órbita"
+            "value": "在快捷指令中，从 App 列表里查找 ZarpaFTP 即可看到这些操作。您可以在固定时间或通过键盘快捷键运行它们。"
           }
         }
       }
@@ -63787,6 +65644,42 @@
             "state": "translated",
             "value": "Executar uma cópia de segurança"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Een back-up uitvoeren"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wykonaj kopię zapasową"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Выполнить резервное копирование"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yedekleme çalıştır"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "バックアップを実行"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "运行备份"
+          }
         }
       }
     },
@@ -63839,6 +65732,42 @@
           "stringUnit": {
             "state": "translated",
             "value": "Inicia agora uma cópia de segurança do ZarpaFTP."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start nu een back-up van ZarpaFTP."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uruchamia teraz kopię zapasową ZarpaFTP."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Запускает сейчас резервное копирование ZarpaFTP."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ZarpaFTP'nin bir yedeğini hemen başlatır."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ZarpaFTP のバックアップをすぐに実行します。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "立即运行 ZarpaFTP 的一次备份。"
           }
         }
       }
@@ -63893,6 +65822,42 @@
             "state": "translated",
             "value": "Nome da cópia"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Naam van de back-up"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nazwa kopii"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Название копии"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yedeğin adı"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "バックアップ名"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "备份名称"
+          }
         }
       }
     },
@@ -63946,6 +65911,42 @@
             "state": "translated",
             "value": "Verificar os meus sites"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mijn websites controleren"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sprawdź moje strony"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Проверить мои сайты"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sitelerimi denetle"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "サイトを確認"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "检查我的网站"
+          }
         }
       }
     },
@@ -63998,6 +65999,42 @@
           "stringUnit": {
             "state": "translated",
             "value": "Verifica todos os sites do monitor e diz quantos estão em baixo."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Controleert alle websites van de monitor en zegt hoeveel er offline zijn."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sprawdza wszystkie strony w monitorze i mówi, ile nie działa."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Проверяет все сайты монитора и сообщает, сколько из них не работает."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İzleyicideki tüm siteleri denetler ve kaçının çalışmadığını söyler."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "モニター内のすべてのサイトを確認し、ダウンしている数をお知らせします。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "检查监控中的所有网站，并告诉您有几个宕机。"
           }
         }
       }
