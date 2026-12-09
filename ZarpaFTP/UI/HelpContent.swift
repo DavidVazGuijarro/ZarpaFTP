@@ -39,7 +39,7 @@ enum HelpContent {
     }
 
     static var articles: [HelpArticle] {
-        all.filter { FeatureFlags.proTools || !proOnly.contains($0.id) }
+        all.filter { FeatureFlags.orbitaPromo || $0.id != "orbita" }.filter { FeatureFlags.proTools || !proOnly.contains($0.id) }
     }
 
     private static let proOnly: Set<String> = ["backup", "monitor"]
@@ -191,6 +191,10 @@ enum HelpContent {
             .heading("Avisos"),
             .paragraph("Recibirás una notificación cuando una web deje de responder, cuando vuelva a funcionar, y cuando el certificado o el dominio estén a punto de caducar (14, 7, 3 y 1 días para SSL; 60, 30, 14 y 7 para el dominio)."),
             .tip("El icono de la barra de menús muestra un aviso si alguna web está caída o algo está por caducar. Puedes ocultarlo en Ajustes > Herramientas.")
+        ]),
+        HelpArticle(id: "orbita", title: "Órbita, mi editor de código", symbol: "chevron.left.forwardslash.chevron.right", blocks: [
+            .paragraph("También hago **Órbita**, un editor de código nativo para macOS, rápido y sin anuncios. Si programas las webs que subes con ZarpaFTP, puede que te guste."),
+            .link(title: String(localized: "Conocer Órbita"), url: AppInfo.orbitaURL, symbol: "arrow.up.right.square")
         ]),
         HelpArticle(id: "troubleshooting", title: "Solución de problemas", symbol: "wrench.and.screwdriver", blocks: [
             .heading("«El servidor ha cerrado la conexión»"),
