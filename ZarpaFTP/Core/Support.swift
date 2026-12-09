@@ -29,6 +29,19 @@ final class AppSettings: ObservableObject {
     @Published var showHiddenFiles: Bool { didSet { defaults.set(showHiddenFiles, forKey: "showHiddenFiles") } }
     @Published var confirmDelete: Bool { didSet { defaults.set(confirmDelete, forKey: "confirmDelete") } }
     @Published var preserveModificationDates: Bool { didSet { defaults.set(preserveModificationDates, forKey: "preserveDates") } }
+    @Published var appearance: AppAppearance {
+        didSet {
+            defaults.set(appearance.rawValue, forKey: "appearance")
+            applyAppearance()
+        }
+    }
+    @Published var theme: AppTheme { didSet { defaults.set(theme.rawValue, forKey: "theme") } }
+    @Published var hasSeenWelcome: Bool { didSet { defaults.set(hasSeenWelcome, forKey: "hasSeenWelcome") } }
+
+    /// Aplica claro/oscuro/automático a todas las ventanas (incluidos Ajustes y Ayuda).
+    func applyAppearance() {
+        NSApp?.appearance = appearance.nsAppearance
+    }
 
     private init() {
         let n = defaults.integer(forKey: "parallelTransfers")
@@ -37,6 +50,9 @@ final class AppSettings: ObservableObject {
         showHiddenFiles = defaults.bool(forKey: "showHiddenFiles")
         confirmDelete = defaults.object(forKey: "confirmDelete") as? Bool ?? true
         preserveModificationDates = defaults.object(forKey: "preserveDates") as? Bool ?? true
+        appearance = AppAppearance(rawValue: defaults.string(forKey: "appearance") ?? "") ?? .auto
+        theme = AppTheme(rawValue: defaults.string(forKey: "theme") ?? "") ?? .turquesa
+        hasSeenWelcome = defaults.bool(forKey: "hasSeenWelcome")
     }
 }
 

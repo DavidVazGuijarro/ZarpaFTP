@@ -26,6 +26,8 @@ final class ConnectionSession: ObservableObject {
     @Published private(set) var site: Site?
     @Published var hostKeyPrompt: HostKeyPrompt?
     @Published private(set) var securityNote: String?
+    @Published var showSiteManager = false
+    @Published var showWelcome = false
 
     let local: BrowserModel
     let remote = BrowserModel(side: .remote, startPath: "/")

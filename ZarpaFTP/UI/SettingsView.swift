@@ -3,15 +3,19 @@ import SwiftUI
 struct SettingsView: View {
     @EnvironmentObject private var settings: AppSettings
     @EnvironmentObject private var access: AccessManager
+    @Environment(\.openWindow) private var openWindow
     @State private var knownHosts = KnownHostsStore.shared.all
 
     var body: some View {
         TabView {
             general.tabItem { Label("General", systemImage: "gearshape") }
+            appearance.tabItem { Label("Apariencia", systemImage: "paintpalette") }
             transfers.tabItem { Label("Transferencias", systemImage: "arrow.up.arrow.down") }
             security.tabItem { Label("Seguridad", systemImage: "lock.shield") }
         }
-        .frame(width: 520, height: 360)
+        .frame(width: 540, height: 400)
+        .tint(settings.theme.color)
+        .preferredColorScheme(settings.appearance.colorScheme)
     }
 
     private var general: some View {
@@ -31,6 +35,30 @@ struct SettingsView: View {
                     }
                 }
                 Button("Añadir carpeta…") { access.requestAccess() }
+            }
+            Section("Ayuda") {
+                HStack {
+                    Button("Abrir la ayuda") { openWindow(id: "help") }
+                    Button("Ver la bienvenida") {
+                        settings.hasSeenWelcome = false
+                        NotificationCenter.default.post(name: .showWelcomeRequested, object: nil)
+                    }
+                }
+            }
+        }
+        .formStyle(.grouped)
+    }
+
+    private var appearance: some View {
+        Form {
+            Section {
+                AppearanceControls()
+                    .padding(.vertical, 6)
+            }
+            Section {
+                Text("El tema de color afecta a botones, interruptores, barras de progreso e iconos de la app. El color de selección de las listas sigue el color de acento de macOS (Ajustes del Sistema > Apariencia).")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
             }
         }
         .formStyle(.grouped)
@@ -76,4 +104,9 @@ struct SettingsView: View {
         .formStyle(.grouped)
         .onAppear { knownHosts = KnownHostsStore.shared.all }
     }
+}
+
+extension Notification.Name {
+    /// Los Ajustes piden a la ventana activa que muestre la bienvenida.
+    static let showWelcomeRequested = Notification.Name("es.davidvazguijarro.zarpaftp.showWelcome")
 }

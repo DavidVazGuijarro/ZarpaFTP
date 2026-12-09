@@ -6,12 +6,12 @@ struct MainView: View {
     @EnvironmentObject private var settings: AppSettings
     @StateObject private var session = ConnectionSession()
 
-    @State private var showSiteManager = false
+    @Environment(\.openWindow) private var openWindow
     @State private var passwordRequest: PasswordRequest?
 
     var body: some View {
         VStack(spacing: 0) {
-            QuickConnectBar(session: session, onOpenSites: { showSiteManager = true }, connectSite: connect)
+            QuickConnectBar(session: session, onOpenSites: { session.showSiteManager = true }, connectSite: connect)
             Divider()
             VSplitView {
                 HSplitView {
@@ -36,7 +36,7 @@ struct MainView: View {
                         Button(site.displayName) { connect(site) }
                     }
                     Divider()
-                    Button("Gestor de sitios…") { showSiteManager = true }
+                    Button("Gestor de sitios…") { session.showSiteManager = true }
                 } label: {
                     Label("Sitios", systemImage: "server.rack")
                 }
@@ -49,11 +49,18 @@ struct MainView: View {
                 }
                 .disabled(session.state == .disconnected)
                 .help("Cerrar la conexión")
+
+                Button {
+                    openWindow(id: "help")
+                } label: {
+                    Label("Ayuda", systemImage: "questionmark.circle")
+                }
+                .help("Abrir la ayuda")
             }
         }
-        .sheet(isPresented: $showSiteManager) {
+        .sheet(isPresented: $session.showSiteManager) {
             SiteManagerView(onConnect: { site in
-                showSiteManager = false
+                session.showSiteManager = false
                 connect(site)
             })
             .environmentObject(sites)
@@ -67,6 +74,22 @@ struct MainView: View {
         }
         .sheet(item: $session.hostKeyPrompt) { prompt in
             HostKeyPromptView(prompt: prompt)
+        }
+        .sheet(isPresented: $session.showWelcome) {
+            WelcomeView {
+                settings.hasSeenWelcome = true
+                session.showWelcome = false
+            }
+        }
+        .focusedSceneObject(session)
+        .tint(settings.theme.color)
+        .preferredColorScheme(settings.appearance.colorScheme)
+        .onAppear {
+            settings.applyAppearance()
+            if !settings.hasSeenWelcome { session.showWelcome = true }
+        }
+        .onReceive(NotificationCenter.default.publisher(for: .showWelcomeRequested)) { _ in
+            if !session.showWelcome { session.showWelcome = true }
         }
         .navigationTitle(session.site.map { "ZarpaFTP — \($0.displayName)" } ?? "ZarpaFTP")
     }
