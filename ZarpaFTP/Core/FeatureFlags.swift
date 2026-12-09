@@ -10,6 +10,17 @@ enum FeatureFlags {
     /// Copias de seguridad programadas + monitor de webs, en la versión de la App Store.
     static let proToolsInRelease = true
 
+    /// Recomendación de Órbita en la Ayuda (activa desde la 1.0.0).
+    static let orbitaPromoInRelease = true
+
+    static var orbitaPromo: Bool {
+        #if DEBUG
+        return true
+        #else
+        return orbitaPromoInRelease
+        #endif
+    }
+
     static var proTools: Bool {
         #if DEBUG
         return true
