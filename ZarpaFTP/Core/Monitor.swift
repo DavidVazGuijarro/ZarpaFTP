@@ -393,9 +393,11 @@ final class MonitorManager: ObservableObject {
         // Comprobaciones extra (1.5)
         if FeatureFlags.integrationTools {
             var issues: [String] = []
-            for port in site.portList, let host = site.host {
-                if !(await ExtraChecks.portOpen(host: host, port: port)) {
-                    issues.append(String(localized: "El puerto \(port) no responde."))
+            if let host = site.host {
+                for port in site.portList {
+                    if !(await ExtraChecks.portOpen(host: host, port: port)) {
+                        issues.append(String(localized: "El puerto \(port) no responde."))
+                    }
                 }
             }
             if site.checkEmailDNS, let domain = site.registrableDomain {
