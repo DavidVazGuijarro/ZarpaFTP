@@ -39,7 +39,7 @@ enum HelpContent {
     }
 
     static var articles: [HelpArticle] {
-        all.filter {
+        all.filter { FeatureFlags.orbitaPromo || $0.id != "orbita" }.filter {
             (FeatureFlags.proTools || !proOnly.contains($0.id)) &&
             (FeatureFlags.workflowTools || !workflowOnly.contains($0.id))
         }
@@ -220,6 +220,10 @@ enum HelpContent {
             .paragraph("Si editas un archivo del servidor y alguien lo cambia mientras tanto, ZarpaFTP no lo sobrescribe: te avisa y te deja **ver las diferencias**, **sobrescribir** con tu versión o **usar la del servidor**."),
             .heading("Horario de límites"),
             .paragraph("En Ajustes puedes definir otros límites de velocidad para una franja horaria, por ejemplo para no saturar la conexión en horas de trabajo.")
+        ]),
+        HelpArticle(id: "orbita", title: "Órbita, mi editor de código", symbol: "chevron.left.forwardslash.chevron.right", blocks: [
+            .paragraph("También hago **Órbita**, un editor de código nativo para macOS, rápido y sin anuncios. Si programas las webs que subes con ZarpaFTP, puede que te guste."),
+            .link(title: String(localized: "Conocer Órbita"), url: AppInfo.orbitaURL, symbol: "arrow.up.right.square")
         ]),
         HelpArticle(id: "troubleshooting", title: "Solución de problemas", symbol: "wrench.and.screwdriver", blocks: [
             .heading("«El servidor ha cerrado la conexión»"),
