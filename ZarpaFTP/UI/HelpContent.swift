@@ -41,12 +41,14 @@ enum HelpContent {
     static var articles: [HelpArticle] {
         all.filter {
             (FeatureFlags.proTools || !proOnly.contains($0.id)) &&
-            (FeatureFlags.workflowTools || !workflowOnly.contains($0.id))
+            (FeatureFlags.workflowTools || !workflowOnly.contains($0.id)) &&
+            (FeatureFlags.deployTools || !deployOnly.contains($0.id))
         }
     }
 
     private static let proOnly: Set<String> = ["backup", "monitor"]
     private static let workflowOnly: Set<String> = ["watch", "workflow"]
+    private static let deployOnly: Set<String> = ["deploy"]
 
     private static let all: [HelpArticle] = [
         HelpArticle(id: "start", title: "Primeros pasos", symbol: "flag", blocks: [
@@ -220,6 +222,24 @@ enum HelpContent {
             .paragraph("Si editas un archivo del servidor y alguien lo cambia mientras tanto, ZarpaFTP no lo sobrescribe: te avisa y te deja **ver las diferencias**, **sobrescribir** con tu versión o **usar la del servidor**."),
             .heading("Horario de límites"),
             .paragraph("En Ajustes puedes definir otros límites de velocidad para una franja horaria, por ejemplo para no saturar la conexión en horas de trabajo.")
+        ]),
+        HelpArticle(id: "deploy", title: "Desplegar y terminal SSH", symbol: "paperplane", blocks: [
+            .paragraph("Publica los cambios de tu web con un clic y con red de seguridad: ves qué se va a subir antes de hacerlo y puedes deshacerlo después."),
+            .steps([
+                "Abre **Servidor > Despliegues** (**⌥⌘P**) y pulsa **+**.",
+                "Elige la carpeta de tu Mac, el sitio y la carpeta del servidor.",
+                "Pulsa **Ver cambios** para comparar con el servidor.",
+                "Si todo es correcto, pulsa **Desplegar**."
+            ]),
+            .list([
+                "Antes de subir se guarda una copia de los archivos que se van a reemplazar.",
+                "**Deshacer el último** restaura esos archivos y elimina los nuevos.",
+                "Los **comandos tras subir** se ejecutan por SSH en la carpeta del servidor (por ejemplo, vaciar una caché).",
+                "Solo se compara por tamaño y fecha; no se borra nada del servidor."
+            ]),
+            .heading("Terminal SSH"),
+            .paragraph("Con **Servidor > Terminal SSH** (**⌥⌘T**) lanzas comandos en la carpeta actual del servidor. Cada comando es independiente: sirve para tareas rápidas, no para programas interactivos."),
+            .tip("Los despliegues y la terminal necesitan SFTP. Para guardar la contraseña, actívalo en el gestor de sitios.")
         ]),
         HelpArticle(id: "troubleshooting", title: "Solución de problemas", symbol: "wrench.and.screwdriver", blocks: [
             .heading("«El servidor ha cerrado la conexión»"),

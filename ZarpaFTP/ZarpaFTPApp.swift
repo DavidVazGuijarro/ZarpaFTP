@@ -49,6 +49,13 @@ struct ZarpaFTPApp: App {
         .defaultSize(width: 920, height: 640)
         .commandsRemoved()
 
+        Window("Despliegues", id: "deploy") {
+            DeployView()
+                .environmentObject(settings)
+        }
+        .defaultSize(width: 940, height: 660)
+        .commandsRemoved()
+
         Window("Carpetas vigiladas", id: "watch") {
             WatchView()
                 .environmentObject(settings)
@@ -122,6 +129,16 @@ struct AppCommands: Commands {
                 Divider()
                 Button("Carpetas vigiladas…") { openWindow(id: "watch") }
                     .keyboardShortcut("w", modifiers: [.command, .option])
+            }
+        }
+
+        if FeatureFlags.deployTools {
+            CommandMenu("Servidor") {
+                Button("Despliegues…") { openWindow(id: "deploy") }
+                    .keyboardShortcut("p", modifiers: [.command, .option])
+                Button("Terminal SSH…") { session?.showTerminal = true }
+                    .keyboardShortcut("t", modifiers: [.command, .option])
+                    .disabled(session?.isConnected != true)
             }
         }
 

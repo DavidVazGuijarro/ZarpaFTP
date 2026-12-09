@@ -30,7 +30,7 @@ struct WatchStatus {
     var error: String?
 }
 
-private struct FileSig: Equatable {
+struct FileSig: Equatable {
     var size: Int64
     var mtime: TimeInterval
 }
@@ -40,7 +40,7 @@ private struct FileSig: Equatable {
 enum WatchEngine {
     typealias Log = @Sendable (_ text: String, _ ok: Bool, _ isUpload: Bool) -> Void
 
-    private static func scan(_ root: URL, patterns: [String]) -> [String: FileSig] {
+    static func scan(_ root: URL, patterns: [String]) -> [String: FileSig] {
         var out: [String: FileSig] = [:]
         let keys: [URLResourceKey] = [.isDirectoryKey, .fileSizeKey, .contentModificationDateKey, .isSymbolicLinkKey]
         guard let en = FileManager.default.enumerator(at: root, includingPropertiesForKeys: keys, options: []) else { return out }

@@ -21,6 +21,17 @@ enum FeatureFlags {
         #endif
     }
 
+    /// 1.4.0: desplegar con un clic (con deshacer), comandos tras subir y terminal SSH.
+    static let deployToolsInRelease = true
+
+    static var deployTools: Bool {
+        #if DEBUG
+        return true
+        #else
+        return deployToolsInRelease
+        #endif
+    }
+
     static var proTools: Bool {
         #if DEBUG
         return true

@@ -98,6 +98,9 @@ struct MainView: View {
         .sheet(isPresented: $session.showSearch) {
             SearchSheet(session: session)
         }
+        .sheet(isPresented: $session.showTerminal) {
+            TerminalSheet(session: session)
+        }
         .sheet(isPresented: $session.showWelcome) {
             WelcomeView {
                 settings.hasSeenWelcome = true
