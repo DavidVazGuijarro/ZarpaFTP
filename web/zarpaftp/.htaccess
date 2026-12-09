@@ -1,5 +1,12 @@
-Options -MultiViews
+# ZarpaFTP — web única
+Options -Indexes
 RewriteEngine On
-RewriteCond %{REQUEST_FILENAME} !-d
-RewriteCond %{REQUEST_FILENAME}.html -f
-RewriteRule ^(.+?)/?$ $1.html [L]
+
+# /, /soporte, /privacidad  y  /<idioma>/, /<idioma>/soporte, /<idioma>/privacidad
+RewriteRule ^(soporte|privacidad)/?$ index.php?page=$1 [L,QSA]
+RewriteRule ^([a-z]{2})/?$ index.php?lang=$1 [L,QSA]
+RewriteRule ^([a-z]{2})/(soporte|privacidad)/?$ index.php?lang=$1&page=$2 [L,QSA]
+
+<FilesMatch "^(lib\.php|\.htaccess)$">
+  Require all denied
+</FilesMatch>

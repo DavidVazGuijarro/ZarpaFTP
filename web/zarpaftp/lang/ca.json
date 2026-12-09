@@ -1,0 +1,222 @@
+{
+ "name": "Català",
+ "t": "ZarpaFTP — Client SFTP, FTPS i FTP per a macOS",
+ "d_free": "ZarpaFTP és un client SFTP, FTPS i FTP natiu per a macOS. Dos panells, cua persistent, sincronització, edició remota i {n} idiomes. {price} a la Mac App Store.",
+ "d_pro": "ZarpaFTP és un client SFTP, FTPS i FTP natiu per a macOS. Dos panells, cua persistent, sincronització, edició remota, còpies de seguretat programades, monitor de webs i {n} idiomes. {price} a la Mac App Store.",
+ "nav": [
+  "Funcions",
+  "Protocols",
+  "Idiomes",
+  "Preguntes"
+ ],
+ "h1": "Els teus fitxers, a un arrossegament del servidor.",
+ "sub": "Client SFTP, FTPS i FTP natiu per a macOS. Ràpid, clar i pensat per usar-lo cada dia.",
+ "cta": "Baixa'l a la Mac App Store",
+ "price": "{price} · Pagament únic · Sense subscripcions ni anuncis",
+ "fh": "Tot el que necessites, sense soroll",
+ "features": {
+  "panels": [
+   "Dos panells",
+   "El teu Mac a l'esquerra, el servidor a la dreta. Arrossega, deixa anar i ja està."
+  ],
+  "protocols": [
+   "SFTP, FTPS i FTP",
+   "Mode automàtic que prova des de la connexió més segura a la menys segura."
+  ],
+  "sync": [
+   "Sincronitzar carpetes",
+   "Compara tots dos costats i transfereix només el que ha canviat, en una o dues direccions."
+  ],
+  "edit": [
+   "Edició remota",
+   "Obre un fitxer del servidor al teu editor i es puja sol en desar."
+  ],
+  "preview": [
+   "Previsualització",
+   "Prem la barra espaciadora i mira imatges, PDF, vídeo i text amb Quick Look."
+  ],
+  "queue": [
+   "Cua persistent",
+   "Si tanques a mitges, reprèn les transferències on es van quedar."
+  ],
+  "bookmarks": [
+   "Marcadors de ruta",
+   "Desa les teves carpetes preferides, per servidor o comunes del Mac."
+  ],
+  "limits": [
+   "Límits de velocitat",
+   "Limita pujada i baixada en KB/s per no saturar la teva connexió."
+  ],
+  "perms": [
+   "Permisos del servidor",
+   "Edita permisos amb caselles o valor octal, fins i tot de manera recursiva."
+  ],
+  "themes": [
+   "Clar, fosc i temes",
+   "Mode automàtic i set colors d'accent per fer-la teva."
+  ],
+  "privacy": [
+   "Privadesa real",
+   "Contrasenyes al Clauer. Sense analítiques, sense publicitat, sense comptes."
+  ],
+  "languages": [
+   "{n} idiomes",
+   "{langlist}"
+  ],
+  "backup": [
+   "Còpies de seguretat",
+   "Còpies programades d'arxius i base de dades al teu Mac o a iCloud Drive, amb historial i restauració amb un clic."
+  ],
+  "monitor": [
+   "Monitor de webs",
+   "Des de la barra de menús: si les teves webs cauen, quan caduca l'SSL i el domini. Amb avisos."
+  ],
+  "watch": [
+   "Carpeta vigilada",
+   "Deses un fitxer al teu Mac i es puja sol al servidor. Sense arrossegar res."
+  ],
+  "search": [
+   "Cerca i edita sense por",
+   "Cerca per nom o dins dels fitxers, obre pestanyes i rep un avís si algú canvia el que edites."
+  ],
+  "schedule": [
+   "Límits per horari",
+   "Altres límits de velocitat en el teu horari de feina."
+  ],
+  "deploy": [
+   "Desplegament amb un clic",
+   "Veus què es pujarà, executes ordres després de pujar i ho pots desfer. Inclou terminal SSH."
+  ],
+  "cloud": [
+   "Còpies al núvol",
+   "Puja les teves còpies a S3, Backblaze B2, Cloudflare R2 o WebDAV."
+  ],
+  "reports": [
+   "Informes i més comprovacions",
+   "Ports, correu del domini (MX, SPF, DMARC) i informe PDF per als teus clients."
+  ],
+  "shortcuts": [
+   "Dreceres de macOS",
+   "Llança còpies i comprova les teves webs des de l'app Dreceres, a l'hora que vulguis."
+  ]
+ },
+ "ph": "Protocols",
+ "pp": "El mode automàtic els prova en aquest ordre i es queda amb el primer que funciona.",
+ "protos": [
+  [
+   "SFTP",
+   "Port 22 · Contrasenya o clau SSH (ed25519, RSA)"
+  ],
+  [
+   "FTPS explícit",
+   "Port 21 · TLS"
+  ],
+  [
+   "FTPS implícit",
+   "Port 990 · TLS"
+  ],
+  [
+   "FTP",
+   "Port 21 · Sense xifrar, amb avís visible"
+  ]
+ ],
+ "lh": "Disponible en el teu idioma",
+ "lp": "ZarpaFTP es mostra en l'idioma del teu Mac.",
+ "qh": "Preguntes freqüents",
+ "faq": {
+  "need": [
+   "Què necessito per fer-la servir?",
+   "Un Mac amb macOS 14 Sonoma o posterior."
+  ],
+  "passwords": [
+   "Desa les meves contrasenyes?",
+   "Només si tu ho tries, i sempre al Clauer de macOS. Mai en fitxers."
+  ],
+  "data": [
+   "Recull dades?",
+   "No. No hi ha analítiques, publicitat ni comptes. Tot es queda al teu Mac."
+  ],
+  "folders": [
+   "Per què em demana permís per a les meves carpetes?",
+   "macOS protegeix els teus fitxers. Concedeixes accés una vegada i ZarpaFTP ho recorda."
+  ],
+  "price": [
+   "Quant costa?",
+   "{price} a la Mac App Store, un únic pagament."
+  ],
+  "backups": [
+   "Les còpies i el monitor envien dades a algun lloc?",
+   "No. Les còpies van del teu servidor al teu Mac o al teu iCloud Drive, i el monitor consulta directament les teves webs des del teu Mac. No hi ha comptes ni servidors meus pel mig."
+  ],
+  "help": [
+   "On demano ajuda?",
+   "A la pàgina de suport o escrivint-me a X."
+  ]
+ },
+ "foot": "Fet per David Vaz Guijarro",
+ "pr": "Privadesa",
+ "su": "Suport",
+ "sup_t": "Suport de ZarpaFTP",
+ "sup_p": "Alguna cosa no funciona o tens una idea? Escriu-me i ho mirem.",
+ "sup_items": [
+  [
+   "Missatge directe a X",
+   "@davidvaz1999"
+  ],
+  [
+   "Ajuda a l'app",
+   "Menú Ajuda > Ajuda de ZarpaFTP (⌘?)"
+  ]
+ ],
+ "sup_tips": [
+  [
+   "El servidor tanca la connexió",
+   "Prova el mode Automàtic o tria FTPS explícit: molts hostings compartits no ofereixen SFTP."
+  ],
+  [
+   "No es veuen les meves carpetes",
+   "Prem «Concedir accés» i tria la carpeta. És una protecció de macOS."
+  ],
+  [
+   "Error de certificat a FTPS",
+   "Activa «Acceptar certificats no vàlids» al lloc, només amb servidors de confiança."
+  ],
+  [
+   "No puc canviar permisos",
+   "Alguns servidors FTP no admeten SITE CHMOD. Per SFTP gairebé sempre funciona."
+  ]
+ ],
+ "pv_t": "Política de privadesa",
+ "pv_upd": "Última actualització: desembre de 2026",
+ "pv": [
+  [
+   "Resum",
+   "ZarpaFTP no recull, emmagatzema ni comparteix dades personals. No conté analítiques, publicitat ni serveis de seguiment de tercers."
+  ],
+  [
+   "Què es desa al teu Mac",
+   "Els teus llocs, empremtes de servidors de confiança, marcadors i ajustos es desen localment. Les contrasenyes i frases de pas es desen al Clauer de macOS, només si ho tries."
+  ],
+  [
+   "Què s'envia i on",
+   "Els teus fitxers i credencials s'envien únicament al servidor al qual decideixes connectar-te. No passen per cap servidor meu."
+  ],
+  [
+   "Accés a carpetes",
+   "ZarpaFTP només accedeix a les carpetes que li concedeixes mitjançant el quadre de diàleg de macOS."
+  ],
+  [
+   "Edició remota",
+   "En editar un fitxer del servidor es desa una còpia temporal a la carpeta Baixades, que s'esborra en acabar."
+  ],
+  [
+   "Contacte",
+   "Per a qualsevol pregunta, escriu-me a X: @davidvaz1999."
+  ]
+ ],
+ "proj_h": "Coneix els meus altres projectes",
+ "proj_p": "Un editor de codi natiu per a macOS, ràpid i sense anuncis. Ideal per programar les webs que puges amb ZarpaFTP.",
+ "proj_cta": "Conèixer Órbita",
+ "cur": "{n} €",
+ "dec": ","
+}

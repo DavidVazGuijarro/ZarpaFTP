@@ -1,0 +1,58 @@
+[
+ {
+  "code": "es",
+  "since": "1.0.0"
+ },
+ {
+  "code": "en",
+  "since": "1.0.0"
+ },
+ {
+  "code": "ca",
+  "since": "1.0.0"
+ },
+ {
+  "code": "de",
+  "since": "1.0.0"
+ },
+ {
+  "code": "fr",
+  "since": "1.0.0"
+ },
+ {
+  "code": "it",
+  "since": "1.0.0"
+ },
+ {
+  "code": "gl",
+  "since": "1.0.0"
+ },
+ {
+  "code": "pt",
+  "since": "1.0.0"
+ },
+ {
+  "code": "nl",
+  "since": "1.1.0"
+ },
+ {
+  "code": "pl",
+  "since": "1.1.0"
+ },
+ {
+  "code": "ru",
+  "since": "1.1.0"
+ },
+ {
+  "code": "tr",
+  "since": "1.1.0"
+ },
+ {
+  "code": "ja",
+  "since": "1.1.0"
+ },
+ {
+  "code": "zh",
+  "since": "1.1.0"
+ }
+]

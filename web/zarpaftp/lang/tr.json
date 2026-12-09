@@ -1,0 +1,222 @@
+{
+ "name": "Türkçe",
+ "t": "ZarpaFTP — macOS için SFTP, FTPS ve FTP istemcisi",
+ "d_free": "ZarpaFTP, macOS için yerel bir SFTP, FTPS ve FTP istemcisidir. İki panel, kalıcı kuyruk, eşitleme, uzaktan düzenleme ve {n} dil. Mac App Store'da {price}.",
+ "d_pro": "ZarpaFTP, macOS için yerel bir SFTP, FTPS ve FTP istemcisidir. İki panel, kalıcı kuyruk, eşitleme, uzaktan düzenleme, zamanlanmış yedekler, site izleyici ve {n} dil. Mac App Store'da {price}.",
+ "nav": [
+  "Özellikler",
+  "Protokoller",
+  "Diller",
+  "Sorular"
+ ],
+ "h1": "Dosyalarınız, sunucudan bir sürükleme uzaklıkta.",
+ "sub": "macOS için yerel SFTP, FTPS ve FTP istemcisi. Hızlı, anlaşılır ve her gün kullanılmak üzere tasarlandı.",
+ "cta": "Mac App Store'dan indir",
+ "price": "{price} · Tek seferlik ödeme · Abonelik veya reklam yok",
+ "fh": "İhtiyacınız olan her şey, gürültü olmadan",
+ "features": {
+  "panels": [
+   "İki panel",
+   "Mac'iniz solda, sunucu sağda. Sürükleyin, bırakın, bitti."
+  ],
+  "protocols": [
+   "SFTP, FTPS ve FTP",
+   "Otomatik mod bağlantıları en güvenliden en az güvenliye doğru dener."
+  ],
+  "sync": [
+   "Klasör eşitleme",
+   "İki tarafı karşılaştırır ve yalnızca değişeni aktarır, tek veya iki yönlü."
+  ],
+  "edit": [
+   "Uzaktan düzenleme",
+   "Sunucudaki bir dosyayı düzenleyicinizde açın, kaydedince kendiliğinden yüklenir."
+  ],
+  "preview": [
+   "Önizleme",
+   "Quick Look ile görselleri, PDF'leri, videoları ve metni görmek için boşluk çubuğuna basın."
+  ],
+  "queue": [
+   "Kalıcı kuyruk",
+   "Yarıda kapatın ve aktarımları tam kaldıkları yerden sürdürün."
+  ],
+  "bookmarks": [
+   "Yol yer imleri",
+   "Sık kullandığınız klasörleri sunucuya özel veya Mac'te ortak olarak kaydedin."
+  ],
+  "limits": [
+   "Hız sınırları",
+   "Bağlantınızı serbest tutmak için yüklemeyi ve indirmeyi KB/sn olarak sınırlayın."
+  ],
+  "perms": [
+   "Sunucu izinleri",
+   "İzinleri onay kutularıyla veya sekizlik değerle, hatta özyinelemeli olarak düzenleyin."
+  ],
+  "themes": [
+   "Açık, koyu ve temalar",
+   "Otomatik mod ve size göre ayarlamak için yedi vurgu rengi."
+  ],
+  "privacy": [
+   "Gerçek gizlilik",
+   "Parolalar Anahtar Zinciri'nde. Analiz yok, reklam yok, hesap yok."
+  ],
+  "languages": [
+   "{n} dil",
+   "{langlist}"
+  ],
+  "backup": [
+   "Site yedekleri",
+   "Dosyaların ve veritabanının Mac'inize veya iCloud Drive'a zamanlanmış yedekleri; geçmiş ve tek tıkla geri yükleme ile."
+  ],
+  "monitor": [
+   "Site izleyici",
+   "Menü çubuğundan: siteniz çalışıyor mu, SSL ve alan adı ne zaman bitiyor. Uyarılarla."
+  ],
+  "watch": [
+   "İzlenen klasör",
+   "Mac'inizde bir dosyayı kaydedin, kendiliğinden sunucuya yüklensin. Sürüklemeden."
+  ],
+  "search": [
+   "Güvenle arayın ve düzenleyin",
+   "Ada veya dosya içine göre arayın, sekme açın ve biri düzenlediğinizi değiştirirse uyarılın."
+  ],
+  "schedule": [
+   "Zamanlamaya bağlı sınırlar",
+   "Çalışma saatlerinizde farklı hız sınırları."
+  ],
+  "deploy": [
+   "Tek tıkla dağıtım",
+   "Nelerin yükleneceğini görün, sonra komut çalıştırın ve geri alın. SSH terminali dahil."
+  ],
+  "cloud": [
+   "Bulut yedekleri",
+   "Yedeklerinizi S3, Backblaze B2, Cloudflare R2 veya WebDAV'a gönderin."
+  ],
+  "reports": [
+   "Raporlar ve daha fazla denetim",
+   "Bağlantı noktaları, alan adının e-postası (MX, SPF, DMARC) ve müşterileriniz için PDF raporu."
+  ],
+  "shortcuts": [
+   "macOS Kısayolları",
+   "Yedekleri çalıştırın ve sitelerinizi Kısayollar uygulamasından, istediğiniz zaman denetleyin."
+  ]
+ },
+ "ph": "Protokoller",
+ "pp": "Otomatik mod bunları bu sırayla dener ve çalışan ilkinde kalır.",
+ "protos": [
+  [
+   "SFTP",
+   "22. bağlantı noktası · Parola veya SSH anahtarı (ed25519, RSA)"
+  ],
+  [
+   "Açık FTPS",
+   "21. bağlantı noktası · TLS"
+  ],
+  [
+   "Örtük FTPS",
+   "990. bağlantı noktası · TLS"
+  ],
+  [
+   "FTP",
+   "21. bağlantı noktası · Şifresiz, görünür bir uyarıyla"
+  ]
+ ],
+ "lh": "Kendi dilinizde kullanılabilir",
+ "lp": "ZarpaFTP, Mac'inizin dilini izler.",
+ "qh": "Sık sorulan sorular",
+ "faq": {
+  "need": [
+   "Çalıştırmak için neye ihtiyacım var?",
+   "macOS 14 Sonoma veya daha yenisini çalıştıran bir Mac."
+  ],
+  "passwords": [
+   "Parolalarımı saklıyor mu?",
+   "Yalnızca siz seçerseniz ve her zaman macOS Anahtar Zinciri'nde. Asla dosyalarda değil."
+  ],
+  "data": [
+   "Veri topluyor mu?",
+   "Hayır. Analiz, reklam veya hesap yok. Her şey Mac'inizde kalır."
+  ],
+  "folders": [
+   "Klasörlerim için neden izin istiyor?",
+   "macOS dosyalarınızı korur. Bir kez erişim verirsiniz, ZarpaFTP hatırlar."
+  ],
+  "price": [
+   "Ne kadar tutuyor?",
+   "Mac App Store'da {price}, tek seferlik ödeme."
+  ],
+  "backups": [
+   "Yedekler ve izleyici verileri bir yere gönderiyor mu?",
+   "Hayır. Yedekler sunucunuzdan Mac'inize veya iCloud Drive'a gider, izleyici sitelerinizi doğrudan Mac'inizden sorgular. Hesap yok ve arada benim sunucularım yok."
+  ],
+  "help": [
+   "Yardımı nereden alırım?",
+   "Destek sayfasında veya bana X'ten yazarak."
+  ]
+ },
+ "foot": "David Vaz Guijarro tarafından yapıldı",
+ "pr": "Gizlilik",
+ "su": "Destek",
+ "sup_t": "ZarpaFTP Destek",
+ "sup_p": "Bir şey çalışmıyor mu, bir fikriniz mi var? Bana yazın, birlikte bakalım.",
+ "sup_items": [
+  [
+   "X'te doğrudan mesaj",
+   "@davidvaz1999"
+  ],
+  [
+   "Uygulama içi yardım",
+   "Yardım menüsü > ZarpaFTP Yardım (⌘?)"
+  ]
+ ],
+ "sup_tips": [
+  [
+   "Sunucu bağlantıyı kapatıyor",
+   "Otomatik modu deneyin veya Açık FTPS'yi seçin: birçok paylaşımlı hosting SFTP sunmaz."
+  ],
+  [
+   "Klasörlerim görünmüyor",
+   "«Erişim ver»e tıklayıp klasörü seçin. Bu bir macOS korumasıdır."
+  ],
+  [
+   "FTPS sertifika hatası",
+   "Sitede «Geçersiz sertifikaları kabul et» seçeneğini yalnızca güvendiğiniz sunucularda açın."
+  ],
+  [
+   "İzinleri değiştiremiyorum",
+   "Bazı FTP sunucuları SITE CHMOD'u desteklemez. SFTP ile neredeyse her zaman çalışır."
+  ]
+ ],
+ "pv_t": "Gizlilik Politikası",
+ "pv_upd": "Son güncelleme: Aralık 2026",
+ "pv": [
+  [
+   "Özet",
+   "ZarpaFTP kişisel veri toplamaz, saklamaz veya paylaşmaz. Analiz, reklam veya üçüncü taraf izleme hizmeti içermez."
+  ],
+  [
+   "Mac'inizde nelerin saklandığı",
+   "Siteleriniz, güvenilen sunucu parmak izleri, yer imleri ve ayarlarınız yerel olarak saklanır. Parolalar ve parola ifadeleri yalnızca siz seçerseniz macOS Anahtar Zinciri'nde saklanır."
+  ],
+  [
+   "Neler nereye gönderilir",
+   "Dosyalarınız ve kimlik bilgileriniz yalnızca bağlanmayı seçtiğiniz sunucuya gönderilir. Hiçbir zaman benim herhangi bir sunucumdan geçmez."
+  ],
+  [
+   "Klasör erişimi",
+   "ZarpaFTP yalnızca macOS penceresinden izin verdiğiniz klasörlere erişir."
+  ],
+  [
+   "Uzaktan düzenleme",
+   "Bir sunucu dosyasını düzenlemek, İndirilenler klasörünüzde geçici bir kopya bırakır; işiniz bitince silinir."
+  ],
+  [
+   "İletişim",
+   "Her soru için bana X'ten yazın: @davidvaz1999."
+  ]
+ ],
+ "proj_h": "Diğer projelerimi keşfedin",
+ "proj_p": "macOS için yerel, hızlı ve reklamsız bir kod düzenleyici. ZarpaFTP ile yüklediğiniz siteleri kodlamak için ideal.",
+ "proj_cta": "Órbita'yı keşfedin",
+ "cur": "€{n}",
+ "dec": ","
+}

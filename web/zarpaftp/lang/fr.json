@@ -1,0 +1,222 @@
+{
+ "name": "Français",
+ "t": "ZarpaFTP — Client SFTP, FTPS et FTP pour macOS",
+ "d_free": "ZarpaFTP est un client SFTP, FTPS et FTP natif pour macOS. Deux panneaux, file persistante, synchronisation, édition à distance et {n} langues. {price} sur le Mac App Store.",
+ "d_pro": "ZarpaFTP est un client SFTP, FTPS et FTP natif pour macOS. Deux panneaux, file persistante, synchronisation, édition à distance, sauvegardes programmées, moniteur de sites et {n} langues. {price} sur le Mac App Store.",
+ "nav": [
+  "Fonctions",
+  "Protocoles",
+  "Langues",
+  "Questions"
+ ],
+ "h1": "Tes fichiers, à un glisser du serveur.",
+ "sub": "Client SFTP, FTPS et FTP natif pour macOS. Rapide, clair et pensé pour un usage quotidien.",
+ "cta": "Télécharger sur le Mac App Store",
+ "price": "{price} · Paiement unique · Sans abonnement ni publicité",
+ "fh": "Tout ce qu'il te faut, sans superflu",
+ "features": {
+  "panels": [
+   "Deux panneaux",
+   "Ton Mac à gauche, le serveur à droite. Glisse, dépose, c'est fait."
+  ],
+  "protocols": [
+   "SFTP, FTPS et FTP",
+   "Mode automatique qui essaie de la connexion la plus sûre à la moins sûre."
+  ],
+  "sync": [
+   "Synchroniser les dossiers",
+   "Compare les deux côtés et ne transfère que ce qui a changé, dans un ou deux sens."
+  ],
+  "edit": [
+   "Édition à distance",
+   "Ouvre un fichier du serveur dans ton éditeur et il est envoyé tout seul à l'enregistrement."
+  ],
+  "preview": [
+   "Aperçu",
+   "Appuie sur la barre d'espace et regarde images, PDF, vidéos et texte avec Coup d'œil."
+  ],
+  "queue": [
+   "File persistante",
+   "Si tu fermes en cours de route, les transferts reprennent là où ils s'étaient arrêtés."
+  ],
+  "bookmarks": [
+   "Signets de chemin",
+   "Garde tes dossiers favoris, par serveur ou communs au Mac."
+  ],
+  "limits": [
+   "Limites de vitesse",
+   "Limite l'envoi et le téléchargement en Ko/s pour ne pas saturer ta connexion."
+  ],
+  "perms": [
+   "Permissions du serveur",
+   "Modifie les permissions avec des cases ou en octal, même de façon récursive."
+  ],
+  "themes": [
+   "Clair, sombre et thèmes",
+   "Mode automatique et sept couleurs d'accent pour la personnaliser."
+  ],
+  "privacy": [
+   "Vraie confidentialité",
+   "Mots de passe dans le Trousseau. Sans statistiques, sans publicité, sans compte."
+  ],
+  "languages": [
+   "{n} langues",
+   "{langlist}"
+  ],
+  "backup": [
+   "Sauvegardes",
+   "Sauvegardes programmées des fichiers et de la base de données vers ton Mac ou iCloud Drive, avec historique et restauration en un clic."
+  ],
+  "monitor": [
+   "Moniteur de sites",
+   "Depuis la barre des menus : si tes sites tombent, quand expirent le SSL et le domaine. Avec alertes."
+  ],
+  "watch": [
+   "Dossier surveillé",
+   "Tu enregistres un fichier sur ton Mac et il part tout seul vers le serveur. Sans rien glisser."
+  ],
+  "search": [
+   "Chercher et modifier sereinement",
+   "Cherche par nom ou dans les fichiers, ouvre des onglets et sois prévenu si quelqu'un change ce que tu modifies."
+  ],
+  "schedule": [
+   "Limites par horaire",
+   "D'autres limites de vitesse pendant tes heures de travail."
+  ],
+  "deploy": [
+   "Déploiement en un clic",
+   "Tu vois ce qui sera envoyé, tu lances des commandes ensuite et tu peux annuler. Terminal SSH inclus."
+  ],
+  "cloud": [
+   "Sauvegardes dans le cloud",
+   "Envoie tes sauvegardes vers S3, Backblaze B2, Cloudflare R2 ou WebDAV."
+  ],
+  "reports": [
+   "Rapports et plus de vérifications",
+   "Ports, messagerie du domaine (MX, SPF, DMARC) et rapport PDF pour tes clients."
+  ],
+  "shortcuts": [
+   "Raccourcis macOS",
+   "Lance des sauvegardes et vérifie tes sites depuis l'app Raccourcis, quand tu veux."
+  ]
+ },
+ "ph": "Protocoles",
+ "pp": "Le mode automatique les essaie dans cet ordre et garde le premier qui fonctionne.",
+ "protos": [
+  [
+   "SFTP",
+   "Port 22 · Mot de passe ou clé SSH (ed25519, RSA)"
+  ],
+  [
+   "FTPS explicite",
+   "Port 21 · TLS"
+  ],
+  [
+   "FTPS implicite",
+   "Port 990 · TLS"
+  ],
+  [
+   "FTP",
+   "Port 21 · Non chiffré, avec avertissement visible"
+  ]
+ ],
+ "lh": "Disponible dans ta langue",
+ "lp": "ZarpaFTP s'affiche dans la langue de ton Mac.",
+ "qh": "Questions fréquentes",
+ "faq": {
+  "need": [
+   "De quoi ai-je besoin ?",
+   "Un Mac avec macOS 14 Sonoma ou version ultérieure."
+  ],
+  "passwords": [
+   "Enregistre-t-elle mes mots de passe ?",
+   "Seulement si tu le choisis, et toujours dans le Trousseau macOS. Jamais dans des fichiers."
+  ],
+  "data": [
+   "Collecte-t-elle des données ?",
+   "Non. Pas de statistiques, de publicité ni de comptes. Tout reste sur ton Mac."
+  ],
+  "folders": [
+   "Pourquoi demande-t-elle l'accès à mes dossiers ?",
+   "macOS protège tes fichiers. Tu accordes l'accès une fois et ZarpaFTP s'en souvient."
+  ],
+  "price": [
+   "Combien ça coûte ?",
+   "{price} sur le Mac App Store, un paiement unique."
+  ],
+  "backups": [
+   "Les sauvegardes et le moniteur envoient-ils des données quelque part ?",
+   "Non. Les sauvegardes vont de ton serveur vers ton Mac ou ton iCloud Drive, et le moniteur interroge directement tes sites depuis ton Mac. Pas de compte ni de serveur à moi entre les deux."
+  ],
+  "help": [
+   "Où demander de l'aide ?",
+   "Sur la page d'assistance, ou en m'écrivant sur X."
+  ]
+ },
+ "foot": "Créé par David Vaz Guijarro",
+ "pr": "Confidentialité",
+ "su": "Assistance",
+ "sup_t": "Assistance ZarpaFTP",
+ "sup_p": "Quelque chose ne marche pas, ou tu as une idée ? Écris-moi et on regarde ça.",
+ "sup_items": [
+  [
+   "Message direct sur X",
+   "@davidvaz1999"
+  ],
+  [
+   "Aide dans l'app",
+   "Menu Aide > Aide de ZarpaFTP (⌘?)"
+  ]
+ ],
+ "sup_tips": [
+  [
+   "Le serveur ferme la connexion",
+   "Essaie le mode Automatique ou choisis FTPS explicite : de nombreux hébergements mutualisés ne proposent pas SFTP."
+  ],
+  [
+   "Mes dossiers n'apparaissent pas",
+   "Clique sur « Accorder l'accès » et choisis le dossier. C'est une protection de macOS."
+  ],
+  [
+   "Erreur de certificat en FTPS",
+   "Active « Accepter les certificats non valides » dans le site, uniquement avec des serveurs de confiance."
+  ],
+  [
+   "Je ne peux pas modifier les permissions",
+   "Certains serveurs FTP ne gèrent pas SITE CHMOD. En SFTP, ça marche presque toujours."
+  ]
+ ],
+ "pv_t": "Politique de confidentialité",
+ "pv_upd": "Dernière mise à jour : décembre 2026",
+ "pv": [
+  [
+   "Résumé",
+   "ZarpaFTP ne collecte, ne stocke ni ne partage aucune donnée personnelle. Il ne contient ni statistiques, ni publicité, ni service de suivi tiers."
+  ],
+  [
+   "Ce qui est enregistré sur ton Mac",
+   "Tes sites, empreintes de serveurs de confiance, signets et réglages sont stockés localement. Les mots de passe et phrases secrètes sont stockés dans le Trousseau macOS, seulement si tu le choisis."
+  ],
+  [
+   "Ce qui est envoyé et où",
+   "Tes fichiers et identifiants sont envoyés uniquement au serveur auquel tu décides de te connecter. Ils ne passent par aucun serveur à moi."
+  ],
+  [
+   "Accès aux dossiers",
+   "ZarpaFTP n'accède qu'aux dossiers que tu autorises via la boîte de dialogue de macOS."
+  ],
+  [
+   "Édition à distance",
+   "Lorsque tu modifies un fichier du serveur, une copie temporaire est conservée dans ton dossier Téléchargements et supprimée à la fin."
+  ],
+  [
+   "Contact",
+   "Pour toute question, écris-moi sur X : @davidvaz1999."
+  ]
+ ],
+ "proj_h": "Découvre mes autres projets",
+ "proj_p": "Un éditeur de code natif pour macOS, rapide et sans publicité. Idéal pour coder les sites que tu envoies avec ZarpaFTP.",
+ "proj_cta": "Découvrir Órbita",
+ "cur": "{n} €",
+ "dec": ","
+}
