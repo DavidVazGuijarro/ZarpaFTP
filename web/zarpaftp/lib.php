@@ -15,7 +15,7 @@ function cfg(): array {
     if ($c === null) {
         $c = read_json(DATA . (is_file(DATA . '/config.json') ? '/config.json' : '/config.example.json'), []);
         $c += ['version' => '1.0.0', 'versions' => ['1.0.0'], 'launch_date' => '',
-               'appstore' => '', 'orbita' => '', 'site_url' => 'https://davidvazguijarro.es/zarpaftp', 'admin_hash' => ''];
+               'appstore' => '', 'orbita' => '', 'site_url' => 'https://zarpaftp.davidvazguijarro.es', 'admin_hash' => ''];
     }
     return $c;
 }

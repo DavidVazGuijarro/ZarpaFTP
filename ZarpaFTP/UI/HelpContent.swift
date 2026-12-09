@@ -225,7 +225,7 @@ enum HelpContent {
             .paragraph("Cliente SFTP, FTPS y FTP nativo para macOS."),
             .paragraph(String(format: String(localized: "Creado por %@"), AppInfo.author)),
             .link(title: "X: \(AppInfo.xHandle)", url: AppInfo.xURL, symbol: "at"),
-            .link(title: "davidvazguijarro.es/zarpaftp", url: AppInfo.webURL, symbol: "globe"),
+            .link(title: "zarpaftp.davidvazguijarro.es", url: AppInfo.webURL, symbol: "globe"),
             .link(title: String(localized: "Política de privacidad"), url: AppInfo.privacyURL, symbol: "hand.raised"),
             .heading("Software de terceros"),
             .list([
