@@ -6726,6 +6726,42 @@
             "state": "translated",
             "value": "O ficheiro mudou no servidor enquanto o editava."
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Het bestand is op de server gewijzigd terwijl je het bewerkte."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plik zmienił się na serwerze podczas edycji."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Файл изменился на сервере, пока вы его редактировали."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dosya, siz düzenlerken sunucuda değişti."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "編集中にサーバー上でファイルが変更されました。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "您编辑时，文件在服务器上已更改。"
+          }
         }
       }
     },
@@ -6779,6 +6815,42 @@
             "state": "translated",
             "value": "Só é possível comparar ficheiros de texto."
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alleen tekstbestanden kunnen worden vergeleken."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Można porównywać tylko pliki tekstowe."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сравнивать можно только текстовые файлы."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yalnızca metin dosyaları karşılaştırılabilir."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "比較できるのはテキストファイルのみです。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "只能比较文本文件。"
+          }
         }
       }
     },
@@ -6831,6 +6903,42 @@
           "stringUnit": {
             "state": "translated",
             "value": "Os ficheiros são demasiado grandes para comparar."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De bestanden zijn te groot om te vergelijken."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pliki są za duże, aby je porównać."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Файлы слишком велики для сравнения."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dosyalar karşılaştırmak için çok büyük."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ファイルが大きすぎて比較できません。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "文件太大，无法比较。"
           }
         }
       }
@@ -7330,6 +7438,42 @@
             "state": "translated",
             "value": "Pesquisa limitada: foram verificados demasiados elementos."
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zoekopdracht beperkt: er zijn te veel items gecontroleerd."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wyszukiwanie ograniczone: sprawdzono zbyt wiele elementów."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Поиск ограничен: проверено слишком много элементов."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arama sınırlandı: çok fazla öğe incelendi."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "検索を制限しました: 調べた項目が多すぎます。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "搜索受限：检查的项目过多。"
+          }
         }
       }
     },
@@ -7382,6 +7526,42 @@
           "stringUnit": {
             "state": "translated",
             "value": "São apresentados os primeiros %lld resultados."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De eerste %lld resultaten worden getoond."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wyświetlono pierwsze wyniki: %lld."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Показаны первые результаты: %lld."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İlk %lld sonuç gösteriliyor."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "最初の %lld 件の結果を表示しています。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "显示前 %lld 个结果。"
           }
         }
       }
@@ -7436,6 +7616,42 @@
             "state": "translated",
             "value": "A pesquisa dentro dos ficheiros só funciona com SFTP (SSH)."
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zoeken in bestanden werkt alleen met SFTP (SSH)."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wyszukiwanie w plikach działa tylko przez SFTP (SSH)."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Поиск внутри файлов работает только по SFTP (SSH)."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dosyaların içinde arama yalnızca SFTP (SSH) ile çalışır."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ファイル内の検索は SFTP (SSH) でのみ使えます。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在文件内部搜索仅适用于 SFTP (SSH)。"
+          }
         }
       }
     },
@@ -7488,6 +7704,42 @@
           "stringUnit": {
             "state": "translated",
             "value": "Não foi encontrado nada."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Niets gevonden."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nic nie znaleziono."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ничего не найдено."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hiçbir şey bulunamadı."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "何も見つかりませんでした。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "没有找到任何内容。"
           }
         }
       }
@@ -11191,6 +11443,42 @@
             "state": "translated",
             "value": "Pasta sem nome"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Map zonder naam"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Folder bez nazwy"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Папка без названия"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adsız klasör"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "名称未設定のフォルダ"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未命名文件夹"
+          }
         }
       }
     },
@@ -11243,6 +11531,42 @@
           "stringUnit": {
             "state": "translated",
             "value": "Não há acesso à pasta local. Escolha-a novamente."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geen toegang tot de lokale map. Kies hem opnieuw."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Brak dostępu do folderu lokalnego. Wybierz go ponownie."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Нет доступа к локальной папке. Выберите её заново."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yerel klasöre erişim yok. Yeniden seçin."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ローカルフォルダにアクセスできません。選び直してください。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法访问本地文件夹。请重新选择。"
           }
         }
       }
@@ -11297,6 +11621,42 @@
             "state": "translated",
             "value": "A vigiar a pasta"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Map wordt bewaakt"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Obserwowanie folderu"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Наблюдение за папкой"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Klasör izleniyor"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "フォルダを監視中"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在监视文件夹"
+          }
         }
       }
     },
@@ -11349,6 +11709,42 @@
           "stringUnit": {
             "state": "translated",
             "value": "Vigilância parada"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bewaking gestopt"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Obserwowanie zatrzymane"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Наблюдение остановлено"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İzleme durduruldu"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "監視を停止しました"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "监视已停止"
           }
         }
       }
@@ -11403,6 +11799,42 @@
             "state": "translated",
             "value": "Escolha um site para esta pasta."
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kies een site voor deze map."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wybierz witrynę dla tego folderu."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Выберите сайт для этой папки."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu klasör için bir site seçin."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "このフォルダのサイトを選んでください。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请为此文件夹选择一个站点。"
+          }
         }
       }
     },
@@ -11455,6 +11887,42 @@
           "stringUnit": {
             "state": "translated",
             "value": "Escolha a pasta local."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kies de lokale map."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wybierz folder lokalny."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Выберите локальную папку."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yerel klasörü seçin."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ローカルフォルダを選んでください。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请选择本地文件夹。"
           }
         }
       }
@@ -16404,6 +16872,42 @@
             "state": "translated",
             "value": "Ver diferenças"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verschillen bekijken"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zobacz różnice"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Посмотреть различия"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Farkları gör"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "差分を表示"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "查看差异"
+          }
         }
       }
     },
@@ -16456,6 +16960,42 @@
           "stringUnit": {
             "state": "translated",
             "value": "Envia a sua versão e substitui a do servidor"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uploadt jouw versie en vervangt die van de server"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wysyła twoją wersję i zastępuje tę z serwera"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Отправить вашу версию и заменить версию на сервере"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sizin sürümünüzü yükler ve sunucudakinin yerine koyar"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "あなたのバージョンをアップロードし、サーバー上のものを置き換えます"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "上传您的版本并替换服务器上的版本"
           }
         }
       }
@@ -16510,6 +17050,42 @@
             "state": "translated",
             "value": "Usar a do servidor"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Versie van de server gebruiken"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Użyj wersji z serwera"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Использовать версию сервера"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sunucudakini kullan"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "サーバー版を使う"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "使用服务器的版本"
+          }
         }
       }
     },
@@ -16562,6 +17138,42 @@
           "stringUnit": {
             "state": "translated",
             "value": "Descarta as suas alterações e recupera a versão do servidor"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verwerpt je wijzigingen en haalt de versie van de server terug"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odrzuca twoje zmiany i przywraca wersję z serwera"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Отбросить ваши изменения и вернуть версию с сервера"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Değişikliklerinizi atar ve sunucudaki sürümü geri getirir"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "あなたの変更を破棄し、サーバー上のバージョンを取り戻します"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "放弃您的更改并恢复服务器上的版本"
           }
         }
       }
@@ -17239,6 +17851,42 @@
             "state": "translated",
             "value": "Conflito: o servidor mudou"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conflict: de server is gewijzigd"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Konflikt: serwer się zmienił"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Конфликт: сервер изменился"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Çakışma: sunucu değişti"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "競合: サーバー側が変更されました"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "冲突：服务器已更改"
+          }
         }
       }
     },
@@ -17291,6 +17939,42 @@
           "stringUnit": {
             "state": "translated",
             "value": "Diferenças em %@"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verschillen in %@"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Różnice w %@"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Различия в %@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ içindeki farklar"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ の差分"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ 中的差异"
           }
         }
       }
@@ -17345,6 +18029,42 @@
             "state": "translated",
             "value": "Apenas no servidor"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alleen op de server"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tylko na serwerze"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Только на сервере"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yalnızca sunucuda"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "サーバーのみ"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "仅在服务器上"
+          }
         }
       }
     },
@@ -17398,6 +18118,42 @@
             "state": "translated",
             "value": "Apenas na sua cópia"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alleen in jouw kopie"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tylko w twojej kopii"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Только в вашей копии"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yalnızca sizin kopyanızda"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "あなたのコピーのみ"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "仅在您的副本中"
+          }
         }
       }
     },
@@ -17450,6 +18206,42 @@
           "stringUnit": {
             "state": "translated",
             "value": "Fechar"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sluiten"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zamknij"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Закрыть"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kapat"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "閉じる"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "关闭"
           }
         }
       }
@@ -32901,6 +33693,42 @@
             "state": "translated",
             "value": "Pasta vigiada"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bewaakte map"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Obserwowany folder"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Наблюдаемая папка"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İzlenen klasör"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "監視フォルダ"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "监视文件夹"
+          }
         }
       }
     },
@@ -32953,6 +33781,42 @@
           "stringUnit": {
             "state": "translated",
             "value": "Envia automaticamente para o seu servidor cada ficheiro que guardar numa pasta do Mac. Ideal para trabalhar localmente e ver as alterações no servidor sem arrastar nada."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uploadt automatisch elk bestand dat je opslaat in een map op je Mac naar je server. Ideaal om lokaal te werken en de wijzigingen op de server te zien zonder iets te slepen."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Automatycznie wysyła na serwer każdy plik zapisany w folderze na Macu. Idealne do pracy lokalnej i oglądania zmian na serwerze bez przeciągania czegokolwiek."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Автоматически отправляет на сервер каждый файл, сохранённый в папке на вашем Mac. Идеально, чтобы работать локально и видеть изменения на сервере, ничего не перетаскивая."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mac'inizdeki bir klasöre kaydettiğiniz her dosyayı sunucunuza otomatik yükler. Yerelde çalışıp hiçbir şey sürüklemeden değişiklikleri sunucuda görmek için idealdir."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mac のフォルダに保存したファイルを、サーバーに自動でアップロードします。ローカルで作業して、ドラッグなしでサーバー上の変更を確認するのに最適です。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "自动将您保存在 Mac 文件夹中的每个文件上传到服务器。非常适合在本地工作，并无需拖移即可在服务器上看到更改。"
           }
         }
       }
@@ -33007,6 +33871,42 @@
             "state": "translated",
             "value": "Abra **Fluxo de trabalho > Pastas vigiadas** (**⌥⌘W**) e clique em **+**."
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open **Workflow > Bewaakte mappen** (**⌥⌘W**) en klik op **+**."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Otwórz **Przepływ pracy > Obserwowane foldery** (**⌥⌘W**) i kliknij **+**."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Откройте **Рабочий процесс > Наблюдаемые папки** (**⌥⌘W**) и нажмите **+**."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "**İş akışı > İzlenen klasörler**'i (**⌥⌘W**) açın ve **+**'ya basın."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "**ワークフロー > 監視フォルダ** (**⌥⌘W**) を開き、**+** をクリックします。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "打开**工作流程 > 监视文件夹** (**⌥⌘W**)，点按 **+**。"
+          }
         }
       }
     },
@@ -33059,6 +33959,42 @@
           "stringUnit": {
             "state": "translated",
             "value": "Escolha a pasta do Mac, o site e a pasta do servidor."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kies de map op je Mac, de site en de servermap."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wybierz folder na Macu, witrynę i folder serwera."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Выберите папку на Mac, сайт и папку на сервере."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mac'inizdeki klasörü, siteyi ve sunucu klasörünü seçin."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mac のフォルダ、サイト、サーバーのフォルダを選びます。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "选择 Mac 上的文件夹、站点和服务器文件夹。"
           }
         }
       }
@@ -33113,6 +34049,42 @@
             "state": "translated",
             "value": "Clique em **Iniciar**."
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Klik op **Starten**."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kliknij **Start**."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Нажмите **Запустить**."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "**Başlat**'a basın."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "**開始**をクリックします。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "点按**开始**。"
+          }
         }
       }
     },
@@ -33165,6 +34137,42 @@
           "stringUnit": {
             "state": "translated",
             "value": "Os ficheiros são enviados quando deixam de ser modificados, por isso nunca seguem a meio."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bestanden worden geüpload zodra ze niet meer veranderen, zodat ze niet half worden verzonden."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pliki są wysyłane, gdy przestają się zmieniać, dzięki czemu nie trafiają na serwer w połowie."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Файлы отправляются, когда перестают изменяться, поэтому не уходят наполовину."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dosyalar değişmeyi bıraktığında yüklenir, böylece yarım gönderilmezler."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ファイルは変更が止まってからアップロードされるので、途中の状態で送られることはありません。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "文件在停止修改后才会上传，因此不会发送不完整的内容。"
           }
         }
       }
@@ -33219,6 +34227,42 @@
             "state": "translated",
             "value": "Pode excluir pastas e ficheiros (por exemplo .git ou node_modules)."
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je kunt mappen en bestanden uitsluiten (bijvoorbeeld .git of node_modules)."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Możesz wykluczać foldery i pliki (na przykład .git lub node_modules)."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Можно исключать папки и файлы (например, .git или node_modules)."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Klasörleri ve dosyaları hariç tutabilirsiniz (örneğin .git veya node_modules)."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "フォルダやファイルを除外できます (例: .git や node_modules)。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "您可以排除文件夹和文件（例如 .git 或 node_modules）。"
+          }
         }
       }
     },
@@ -33271,6 +34315,42 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nada é apagado no servidor."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Er wordt niets verwijderd op de server."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Na serwerze nic nie jest usuwane."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "На сервере ничего не удаляется."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sunucuda hiçbir şey silinmez."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "サーバー上では何も削除されません。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "不会删除服务器上的任何内容。"
           }
         }
       }
@@ -33325,6 +34405,42 @@
             "state": "translated",
             "value": "Só funciona enquanto o ZarpaFTP estiver aberto."
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Werkt alleen zolang ZarpaFTP open is."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Działa tylko, gdy ZarpaFTP jest otwarty."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Работает только пока ZarpaFTP открыт."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yalnızca ZarpaFTP açıkken çalışır."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ZarpaFTP が開いている間のみ動作します。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "仅在 ZarpaFTP 打开时有效。"
+          }
         }
       }
     },
@@ -33377,6 +34493,42 @@
           "stringUnit": {
             "state": "translated",
             "value": "Para sites com palavra-passe, guarde-a no gestor de sites: a pasta vigiada lê-a da chave."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bewaar bij sites met een wachtwoord het wachtwoord in het sitebeheer: de bewaakte map leest het uit de Sleutelhanger."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "W przypadku witryn z hasłem zapisz je w menedżerze witryn: obserwowany folder odczytuje je z Pęku kluczy."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Для сайтов с паролем сохраните его в менеджере сайтов: наблюдаемая папка читает его из связки ключей."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Parolalı siteler için parolayı site yöneticisine kaydedin: izlenen klasör onu Anahtar Zinciri'nden okur."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "パスワードが必要なサイトは、サイトマネージャに保存してください。監視フォルダはキーチェーンから読み取ります。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "对于有密码的站点，请将密码保存到站点管理器：监视文件夹会从钥匙串读取。"
           }
         }
       }
@@ -33431,6 +34583,42 @@
             "state": "translated",
             "value": "Separadores, pesquisa e conflitos"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tabbladen, zoeken en conflicten"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Karty, wyszukiwanie i konflikty"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Вкладки, поиск и конфликты"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sekmeler, arama ve çakışmalar"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "タブ、検索、競合"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "标签页、搜索和冲突"
+          }
         }
       }
     },
@@ -33483,6 +34671,42 @@
           "stringUnit": {
             "state": "translated",
             "value": "Separadores"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tabbladen"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Karty"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Вкладки"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sekmeler"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "タブ"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "标签页"
           }
         }
       }
@@ -33537,6 +34761,42 @@
             "state": "translated",
             "value": "Prima **⌘T** para abrir outra ligação num novo separador. Cada separador tem o seu próprio servidor e as suas próprias transferências."
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Druk op **⌘T** om een andere verbinding in een nieuw tabblad te openen. Elk tabblad heeft zijn eigen server en eigen overdrachten."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Naciśnij **⌘T**, aby otworzyć kolejne połączenie w nowej karcie. Każda karta ma własny serwer i własne transfery."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Нажмите **⌘T**, чтобы открыть ещё одно подключение в новой вкладке. У каждой вкладки свой сервер и свои передачи."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Başka bir bağlantıyı yeni sekmede açmak için **⌘T**'ye basın. Her sekmenin kendi sunucusu ve kendi aktarımları vardır."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "**⌘T** を押すと、別の接続を新しいタブで開きます。各タブに専用のサーバーと転送があります。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "按 **⌘T** 在新标签页中打开另一个连接。每个标签页都有自己的服务器和传输。"
+          }
         }
       }
     },
@@ -33589,6 +34849,42 @@
           "stringUnit": {
             "state": "translated",
             "value": "Pesquisar no servidor"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zoeken op de server"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wyszukiwanie na serwerze"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Поиск на сервере"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sunucuda arama"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "サーバー内を検索"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在服务器上搜索"
           }
         }
       }
@@ -33643,6 +34939,42 @@
             "state": "translated",
             "value": "Com **⌥⌘F** pesquisa ficheiros por nome (aceita * e ?) na pasta atual e nas subpastas. Com SFTP também pode pesquisar texto dentro dos ficheiros."
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Met **⌥⌘F** zoek je bestanden op naam (ondersteunt * en ?) in de huidige map en de submappen. Met SFTP kun je ook tekst in bestanden zoeken."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Przez **⌥⌘F** szukasz plików po nazwie (obsługuje * i ?) w bieżącym folderze i podfolderach. Przez SFTP możesz też szukać tekstu wewnątrz plików."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "С **⌥⌘F** вы ищете файлы по имени (поддерживаются * и ?) в текущей папке и её подпапках. По SFTP можно также искать текст внутри файлов."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "**⌥⌘F** ile geçerli klasörde ve alt klasörlerinde dosyaları adıyla ararsınız (* ve ? desteklenir). SFTP ile dosyaların içindeki metni de arayabilirsiniz."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "**⌥⌘F** で、現在のフォルダとそのサブフォルダ内のファイルを名前で検索できます (* と ? に対応)。SFTP ではファイル内のテキストも検索できます。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "使用 **⌥⌘F** 可在当前文件夹及其子文件夹中按名称搜索文件（支持 * 和 ?）。使用 SFTP 时，还可以搜索文件内的文本。"
+          }
         }
       }
     },
@@ -33695,6 +35027,42 @@
           "stringUnit": {
             "state": "translated",
             "value": "Conflitos ao editar"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conflicten bij bewerken"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Konflikty przy edycji"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Конфликты при редактировании"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Düzenlerken çakışmalar"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "編集時の競合"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "编辑时的冲突"
           }
         }
       }
@@ -33749,6 +35117,42 @@
             "state": "translated",
             "value": "Se editar um ficheiro do servidor e alguém o alterar entretanto, o ZarpaFTP não o substitui: avisa-o e deixa-o **ver as diferenças**, **substituir** pela sua versão ou **usar a do servidor**."
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Als je een serverbestand bewerkt en iemand wijzigt het ondertussen, overschrijft ZarpaFTP het niet: het waarschuwt je en laat je **de verschillen bekijken**, **overschrijven** met jouw versie of **de versie van de server gebruiken**."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jeśli edytujesz plik z serwera, a ktoś w międzyczasie go zmieni, ZarpaFTP go nie nadpisze: ostrzeże cię i pozwoli **zobaczyć różnice**, **nadpisać** twoją wersją lub **użyć wersji z serwera**."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Если вы редактируете файл на сервере, а кто-то меняет его в это время, ZarpaFTP его не перезаписывает: он предупреждает вас и позволяет **посмотреть различия**, **перезаписать** вашей версией или **использовать версию сервера**."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sunucudaki bir dosyayı düzenlerken biri onu değiştirirse ZarpaFTP üzerine yazmaz: sizi uyarır ve **farkları görmenize**, kendi sürümünüzle **üzerine yazmanıza** veya **sunucudakini kullanmanıza** izin verir."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "サーバーのファイルを編集している間に他の誰かが変更した場合、ZarpaFTP は上書きせず、警告したうえで、**差分を表示**、あなたのバージョンで**上書き**、または**サーバー版を使う**から選べます。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "如果您编辑服务器上的文件时有人同时更改了它，ZarpaFTP 不会覆盖：它会提醒您，并让您**查看差异**、用您的版本**覆盖**，或**使用服务器的版本**。"
+          }
         }
       }
     },
@@ -33802,6 +35206,42 @@
             "state": "translated",
             "value": "Horário de limites"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schema voor limieten"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Harmonogram limitów"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Расписание ограничений"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sınır zamanlaması"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "制限のスケジュール"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "限速计划"
+          }
         }
       }
     },
@@ -33854,6 +35294,42 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nas Definições pode definir outros limites de velocidade para uma faixa horária, por exemplo para não saturar a ligação durante o horário de trabalho."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In Instellingen kun je andere snelheidslimieten voor een tijdvak instellen, bijvoorbeeld om je verbinding tijdens werkuren niet te overbelasten."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "W Ustawieniach możesz zdefiniować inne limity prędkości dla przedziału czasu, na przykład aby nie przeciążać połączenia w godzinach pracy."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "В Настройках можно задать другие ограничения скорости для временного интервала, например чтобы не перегружать соединение в рабочие часы."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ayarlar'da bir zaman aralığı için başka hız sınırları tanımlayabilirsiniz; örneğin iş saatlerinde bağlantıyı doldurmamak için."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "設定で、特定の時間帯に別の速度制限を指定できます。たとえば勤務時間中に回線を圧迫しないようにできます。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在设置中，您可以为某个时间段设定不同的速度限制，例如避免在工作时间占满网络。"
           }
         }
       }
@@ -43520,6 +44996,42 @@
             "state": "translated",
             "value": "Em %@ e nas suas subpastas"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In %@ en de submappen"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "W %@ i podfolderach"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "В %@ и подпапках"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ içinde ve alt klasörlerinde"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ とそのサブフォルダ内"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在 %@ 及其子文件夹中"
+          }
         }
       }
     },
@@ -43572,6 +45084,42 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nome (aceita * e ?)"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Naam (ondersteunt * en ?)"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nazwa (obsługuje * i ?)"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Имя (поддерживаются * и ?)"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ad (* ve ? desteklenir)"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "名前 (* と ? に対応)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "名称（支持 * 和 ?）"
           }
         }
       }
@@ -43626,6 +45174,42 @@
             "state": "translated",
             "value": "Parar"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stoppen"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zatrzymaj"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Остановить"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Durdur"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "停止"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "停止"
+          }
         }
       }
     },
@@ -43678,6 +45262,42 @@
           "stringUnit": {
             "state": "translated",
             "value": "Pesquisar"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zoeken"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Szukaj"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Искать"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ara"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "検索"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "搜索"
           }
         }
       }
@@ -43732,6 +45352,42 @@
             "state": "translated",
             "value": "Pesquisar dentro dos ficheiros (só SFTP)"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zoeken in bestanden (alleen SFTP)"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Szukaj wewnątrz plików (tylko SFTP)"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Искать внутри файлов (только SFTP)"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dosyaların içinde ara (yalnızca SFTP)"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ファイル内を検索 (SFTP のみ)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在文件内部搜索（仅 SFTP）"
+          }
         }
       }
     },
@@ -43785,6 +45441,42 @@
             "state": "translated",
             "value": "%lld elementos verificados · %lld resultados"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld items gecontroleerd · %lld resultaten"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sprawdzone elementy: %lld · wyniki: %lld"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Проверено элементов: %lld · результатов: %lld"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld öğe incelendi · %lld sonuç"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld 個の項目を確認 · %lld 件の結果"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已检查 %lld 个项目 · %lld 个结果"
+          }
         }
       }
     },
@@ -43837,6 +45529,42 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ir para a pasta"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ga naar de map"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Przejdź do folderu"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Перейти в папку"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Klasöre git"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "フォルダへ移動"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "前往文件夹"
           }
         }
       }
@@ -45671,6 +47399,42 @@
             "state": "translated",
             "value": "Usar outros limites numa faixa horária"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Andere limieten gebruiken in een tijdvak"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Użyj innych limitów w przedziale czasu"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Использовать другие ограничения в интервале времени"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir zaman aralığında başka sınırlar kullan"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "時間帯によって別の制限を使う"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在某个时间段使用其他限制"
+          }
         }
       }
     },
@@ -45723,6 +47487,42 @@
           "stringUnit": {
             "state": "translated",
             "value": "Das"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Van"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Od"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "С"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Başlangıç"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "開始"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "从"
           }
         }
       }
@@ -45777,6 +47577,42 @@
             "state": "translated",
             "value": "Até às"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tot"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Do"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "До"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bitiş"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "終了"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "到"
+          }
         }
       }
     },
@@ -45829,6 +47665,42 @@
           "stringUnit": {
             "state": "translated",
             "value": "Dentro da faixa usam-se estes limites; fora dela, os de cima. Útil para não saturar a ligação durante o horário de trabalho."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Binnen het tijdvak gelden deze limieten; erbuiten die hierboven. Handig om je verbinding tijdens werkuren niet te overbelasten."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "W tym przedziale obowiązują te limity; poza nim te powyżej. Przydatne, aby nie przeciążać połączenia w godzinach pracy."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "В интервале действуют эти ограничения; вне его — указанные выше. Полезно, чтобы не перегружать соединение в рабочие часы."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aralık içinde bu sınırlar, dışında yukarıdakiler kullanılır. İş saatlerinde bağlantıyı doldurmamak için yararlıdır."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "この時間帯の中ではこれらの制限を、外では上の制限を使います。勤務時間中に回線を圧迫しないのに便利です。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在该时间段内使用这些限制；之外使用上面的限制。适合避免在工作时间占满网络。"
           }
         }
       }
@@ -50867,6 +52739,42 @@
             "state": "translated",
             "value": "%lld ficheiros enviados"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld bestanden geüpload"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wysłane pliki: %lld"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Отправлено файлов: %lld"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld dosya yüklendi"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld 個のファイルをアップロードしました"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已上传 %lld 个文件"
+          }
         }
       }
     },
@@ -50919,6 +52827,42 @@
           "stringUnit": {
             "state": "translated",
             "value": "Parada"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gestopt"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zatrzymano"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Остановлено"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Durduruldu"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "停止しました"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已停止"
           }
         }
       }
@@ -50973,6 +52917,42 @@
             "state": "translated",
             "value": "Ainda não vigia nenhuma pasta"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je bewaakt nog geen map"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nie obserwujesz jeszcze żadnego folderu"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Вы пока не наблюдаете ни за одной папкой"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Henüz hiçbir klasörü izlemiyorsunuz"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "監視しているフォルダはまだありません"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "您还没有监视任何文件夹"
+          }
         }
       }
     },
@@ -51025,6 +53005,42 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nova pasta vigiada"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nieuwe bewaakte map"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nowy obserwowany folder"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Новая наблюдаемая папка"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yeni izlenen klasör"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "新規監視フォルダ"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "新建监视文件夹"
           }
         }
       }
@@ -51079,6 +53095,42 @@
             "state": "translated",
             "value": "Escolha uma pasta ou crie uma nova"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kies een map of maak een nieuwe"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wybierz folder lub utwórz nowy"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Выберите папку или создайте новую"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir klasör seçin veya yeni bir tane oluşturun"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "フォルダを選ぶか、新しく作成してください"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "选择一个文件夹或新建一个"
+          }
         }
       }
     },
@@ -51131,6 +53183,42 @@
           "stringUnit": {
             "state": "translated",
             "value": "A vigiar"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bewaken"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Obserwowanie"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Наблюдение"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İzleniyor"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "監視中"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "监视中"
           }
         }
       }
@@ -51185,6 +53273,42 @@
             "state": "translated",
             "value": "Cada ficheiro que guardar é enviado automaticamente para o servidor."
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elk bestand dat je opslaat, wordt automatisch naar de server geüpload."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Każdy zapisany plik jest automatycznie wysyłany na serwer."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Каждый сохранённый файл автоматически отправляется на сервер."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kaydettiğiniz her dosya sunucuya kendiliğinden yüklenir."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "保存したファイルは自動的にサーバーへアップロードされます。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "您保存的每个文件都会自动上传到服务器。"
+          }
         }
       }
     },
@@ -51237,6 +53361,42 @@
           "stringUnit": {
             "state": "translated",
             "value": "Clique em Iniciar para começar a enviar as alterações."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Klik op Starten om wijzigingen te gaan uploaden."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kliknij Start, aby zacząć wysyłać zmiany."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Нажмите Запустить, чтобы начать отправку изменений."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Değişiklikleri yüklemeye başlamak için Başlat'a basın."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "開始を押すと、変更のアップロードが始まります。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "点按“开始”以开始上传更改。"
           }
         }
       }
@@ -51291,6 +53451,42 @@
             "state": "translated",
             "value": "Parar"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stoppen"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zatrzymaj"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Остановить"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Durdur"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "停止"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "停止"
+          }
         }
       }
     },
@@ -51343,6 +53539,42 @@
           "stringUnit": {
             "state": "translated",
             "value": "Iniciar"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Starten"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Запустить"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Başlat"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "開始"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "开始"
           }
         }
       }
@@ -51397,6 +53629,42 @@
             "state": "translated",
             "value": "O que vigiar"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wat te bewaken"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Co obserwować"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "За чем наблюдать"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neler izlenecek"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "監視する内容"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "监视内容"
+          }
         }
       }
     },
@@ -51449,6 +53717,42 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sem pasta local"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geen lokale map"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Brak folderu lokalnego"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Нет локальной папки"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yerel klasör yok"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ローカルフォルダなし"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "没有本地文件夹"
           }
         }
       }
@@ -51503,6 +53807,42 @@
             "state": "translated",
             "value": "Enviar também o que já existe ao iniciar"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ook uploaden wat al bestaat bij het starten"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wyślij też to, co już istnieje, na początku"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Также отправить при запуске то, что уже существует"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Başlangıçta zaten var olanları da yükle"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "開始時にすでにあるものもアップロード"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "开始时也上传已存在的内容"
+          }
         }
       }
     },
@@ -51555,6 +53895,42 @@
           "stringUnit": {
             "state": "translated",
             "value": "As alterações são enviadas quando o ficheiro deixa de mudar. Nada é apagado no servidor. Altere a configuração e clique de novo em Iniciar para a aplicar."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wijzigingen worden geüpload zodra het bestand niet meer verandert. Er wordt niets verwijderd op de server. Wijzig je de instellingen, klik dan opnieuw op Starten om ze toe te passen."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zmiany są wysyłane, gdy plik przestaje się zmieniać. Na serwerze nic nie jest usuwane. Zmień ustawienia i kliknij Start ponownie, aby je zastosować."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Изменения отправляются, когда файл перестаёт изменяться. На сервере ничего не удаляется. Измените настройки и снова нажмите Запустить, чтобы применить их."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Değişiklikler dosya değişmeyi bıraktığında yüklenir. Sunucuda hiçbir şey silinmez. Ayarları değiştirin ve uygulamak için Başlat'a yeniden basın."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "変更はファイルの更新が止まってからアップロードされます。サーバー上では何も削除されません。設定を変更したら、もう一度開始を押して反映してください。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "文件停止修改后才会上传更改。不会删除服务器上的任何内容。更改设置后，请再次点按“开始”以应用。"
           }
         }
       }
@@ -51609,6 +53985,42 @@
             "state": "translated",
             "value": "Atividade"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Activiteit"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aktywność"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Активность"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Etkinlik"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "アクティビティ"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "活动"
+          }
         }
       }
     },
@@ -51662,6 +54074,42 @@
             "state": "translated",
             "value": "Ainda sem atividade."
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nog geen activiteit."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Brak jeszcze aktywności."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Пока нет активности."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Henüz etkinlik yok."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "まだアクティビティはありません。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "暂无活动。"
+          }
         }
       }
     },
@@ -51714,6 +54162,42 @@
           "stringUnit": {
             "state": "translated",
             "value": "Escolha a pasta que quer vigiar"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kies de map die je wilt bewaken"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wybierz folder, który chcesz obserwować"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Выберите папку, за которой хотите наблюдать"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İzlemek istediğiniz klasörü seçin"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "監視するフォルダを選んでください"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "选择要监视的文件夹"
           }
         }
       }
@@ -53281,6 +55765,42 @@
             "state": "translated",
             "value": "Pastas vigiadas"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bewaakte mappen"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Obserwowane foldery"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Наблюдаемые папки"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İzlenen klasörler"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "監視フォルダ"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "监视文件夹"
+          }
         }
       }
     },
@@ -53601,6 +56121,42 @@
             "state": "translated",
             "value": "Fluxo de trabalho"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Workflow"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Przepływ pracy"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Рабочий процесс"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İş akışı"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ワークフロー"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "工作流程"
+          }
         }
       }
     },
@@ -53653,6 +56209,42 @@
           "stringUnit": {
             "state": "translated",
             "value": "Novo separador"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nieuw tabblad"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nowa karta"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Новая вкладка"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yeni sekme"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "新規タブ"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "新建标签页"
           }
         }
       }
@@ -53707,6 +56299,42 @@
             "state": "translated",
             "value": "Pesquisar no servidor…"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zoeken op de server…"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Szukaj na serwerze…"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Искать на сервере…"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sunucuda ara…"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "サーバー内を検索…"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在服务器上搜索…"
+          }
         }
       }
     },
@@ -53759,6 +56387,42 @@
           "stringUnit": {
             "state": "translated",
             "value": "Pastas vigiadas…"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bewaakte mappen…"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Obserwowane foldery…"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Наблюдаемые папки…"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İzlenen klasörler…"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "監視フォルダ…"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "监视文件夹…"
           }
         }
       }
@@ -54293,165 +56957,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "了解 Órbita"
-          }
-        }
-      }
-    },
-    "Órbita, mi editor de código": {
-      "extractionState": "manual",
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Órbita, mi editor de código"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Órbita, my code editor"
-          }
-        },
-        "ca": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Órbita, el meu editor de codi"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Órbita, mein Code-Editor"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Órbita, mon éditeur de code"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Órbita, il mio editor di codice"
-          }
-        },
-        "gl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Órbita, o meu editor de código"
-          }
-        },
-        "pt-PT": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Órbita, o meu editor de código"
-          }
-        }
-      }
-    },
-    "También hago **Órbita**, un editor de código nativo para macOS, rápido y sin anuncios. Si programas las webs que subes con ZarpaFTP, puede que te guste.": {
-      "extractionState": "manual",
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "También hago **Órbita**, un editor de código nativo para macOS, rápido y sin anuncios. Si programas las webs que subes con ZarpaFTP, puede que te guste."
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "I also make **Órbita**, a native code editor for macOS: fast and ad-free. If you code the websites you upload with ZarpaFTP, you might like it."
-          }
-        },
-        "ca": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "També faig **Órbita**, un editor de codi natiu per a macOS, ràpid i sense anuncis. Si programes les webs que puges amb ZarpaFTP, potser t'agradarà."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ich entwickle auch **Órbita**, einen nativen Code-Editor für macOS: schnell und ohne Werbung. Wenn du die Websites programmierst, die du mit ZarpaFTP hochlädst, gefällt er dir vielleicht."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Je fais aussi **Órbita**, un éditeur de code natif pour macOS, rapide et sans publicité. Si tu programmes les sites que tu envoies avec ZarpaFTP, il pourrait te plaire."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Faccio anche **Órbita**, un editor di codice nativo per macOS, veloce e senza pubblicità. Se programmi i siti che carichi con ZarpaFTP, potrebbe piacerti."
-          }
-        },
-        "gl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tamén fago **Órbita**, un editor de código nativo para macOS, rápido e sen anuncios. Se programas as webs que subes con ZarpaFTP, quizais che guste."
-          }
-        },
-        "pt-PT": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Também faço o **Órbita**, um editor de código nativo para macOS, rápido e sem anúncios. Se programa os sites que envia com o ZarpaFTP, talvez goste."
-          }
-        }
-      }
-    },
-    "Conocer Órbita": {
-      "extractionState": "manual",
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Conocer Órbita"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Discover Órbita"
-          }
-        },
-        "ca": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Conèixer Órbita"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Órbita entdecken"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Découvrir Órbita"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Scopri Órbita"
-          }
-        },
-        "gl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Coñecer Órbita"
-          }
-        },
-        "pt-PT": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Conhecer o Órbita"
           }
         }
       }
