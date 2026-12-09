@@ -135,6 +135,7 @@ private struct BackupDetail: View {
                     }
                     .padding(8)
                 }
+                if FeatureFlags.integrationTools { MirrorBox(jobID: job.id) }
                 GroupBox("Base de datos (opcional)") {
                     VStack(alignment: .leading, spacing: 10) {
                         Toggle("Incluir una copia de la base de datos", isOn: b.includeDatabase)
@@ -316,5 +317,49 @@ private struct RestoreSheet: View {
         .padding(20)
         .frame(width: 480)
         .onAppear { target = job.remotePath; database = false }
+    }
+}
+
+
+// MARK: - Copia en la nube (1.5)
+
+private struct MirrorBox: View {
+    let jobID: UUID
+    @ObservedObject private var store = MirrorStore.shared
+    @State private var secret = ""
+    @State private var loaded = false
+
+    var body: some View {
+        let cfg = Binding(get: { store.config(jobID) }, set: { store.configs[jobID] = $0 })
+        GroupBox("Copia en la nube (opcional)") {
+            VStack(alignment: .leading, spacing: 10) {
+                Toggle("Subir cada copia también a la nube", isOn: cfg.enabled)
+                if cfg.wrappedValue.enabled {
+                    Picker("Servicio", selection: cfg.kind) {
+                        ForEach(MirrorConfig.Kind.allCases) { Text($0.title).tag($0) }
+                    }
+                    TextField("Dirección del servicio", text: cfg.endpoint, prompt: Text(cfg.wrappedValue.kind == .s3 ? "https://s3.eu-west-1.amazonaws.com" : "https://nube.ejemplo.com/remote.php/dav/files/usuario"))
+                    if cfg.wrappedValue.kind == .s3 {
+                        HStack {
+                            TextField("Bucket", text: cfg.bucket)
+                            TextField("Región", text: cfg.region, prompt: Text("auto"))
+                        }
+                    }
+                    TextField("Carpeta en la nube (opcional)", text: cfg.prefix, prompt: Text("zarpaftp"))
+                    TextField(cfg.wrappedValue.kind == .s3 ? "Clave de acceso" : "Usuario", text: cfg.accessKey)
+                    SecureField(cfg.wrappedValue.kind == .s3 ? "Clave secreta" : "Contraseña", text: $secret)
+                        .onChange(of: secret) { _, v in if loaded { store.setSecret(v, jobID) } }
+                    HStack {
+                        Button("Probar conexión") { store.test(jobID) }.disabled(store.running.contains(jobID))
+                        if store.running.contains(jobID) { ProgressView().controlSize(.small) }
+                        if let s = store.status[jobID] { Text(s).font(.caption).foregroundStyle(.secondary).lineLimit(2) }
+                    }
+                    Text("Se sube una copia sin cifrar de la última instantánea. Las claves se guardan en el Llavero.")
+                        .font(.caption).foregroundStyle(.secondary)
+                }
+            }
+            .padding(8)
+        }
+        .onAppear { secret = store.secret(jobID); loaded = true }
     }
 }

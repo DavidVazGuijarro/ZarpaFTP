@@ -13,6 +13,10 @@ struct ZarpaFTPApp: App {
                 MonitorManager.shared.start()
             }
         }
+        if FeatureFlags.workflowTools {
+            NSWindow.allowsAutomaticWindowTabbing = true
+            DispatchQueue.main.async { WatchManager.shared.startEnabled() }
+        }
     }
 
     var body: some Scene {
@@ -43,6 +47,20 @@ struct ZarpaFTPApp: App {
                 .environmentObject(settings)
         }
         .defaultSize(width: 920, height: 640)
+        .commandsRemoved()
+
+        Window("Despliegues", id: "deploy") {
+            DeployView()
+                .environmentObject(settings)
+        }
+        .defaultSize(width: 940, height: 660)
+        .commandsRemoved()
+
+        Window("Carpetas vigiladas", id: "watch") {
+            WatchView()
+                .environmentObject(settings)
+        }
+        .defaultSize(width: 900, height: 640)
         .commandsRemoved()
 
         MenuBarExtra(isInserted: Binding(get: { FeatureFlags.proTools && settings.showMenuBar },
@@ -98,6 +116,29 @@ struct AppCommands: Commands {
                     .keyboardShortcut("b", modifiers: [.command, .option])
                 Button("Monitor de webs…") { openWindow(id: "monitor") }
                     .keyboardShortcut("m", modifiers: [.command, .option])
+            }
+        }
+
+        if FeatureFlags.workflowTools {
+            CommandMenu("Flujo de trabajo") {
+                Button("Nueva pestaña") { NSApp.sendAction(Selector(("newWindowForTab:")), to: nil, from: nil) }
+                    .keyboardShortcut("t", modifiers: .command)
+                Button("Buscar en el servidor…") { session?.showSearch = true }
+                    .keyboardShortcut("f", modifiers: [.command, .option])
+                    .disabled(session?.isConnected != true)
+                Divider()
+                Button("Carpetas vigiladas…") { openWindow(id: "watch") }
+                    .keyboardShortcut("w", modifiers: [.command, .option])
+            }
+        }
+
+        if FeatureFlags.deployTools {
+            CommandMenu("Servidor") {
+                Button("Despliegues…") { openWindow(id: "deploy") }
+                    .keyboardShortcut("p", modifiers: [.command, .option])
+                Button("Terminal SSH…") { session?.showTerminal = true }
+                    .keyboardShortcut("t", modifiers: [.command, .option])
+                    .disabled(session?.isConnected != true)
             }
         }
 

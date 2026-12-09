@@ -30,6 +30,8 @@ final class ConnectionSession: ObservableObject {
     @Published var showSiteManager = false
     @Published var showWelcome = false
     @Published var showSync = false
+    @Published var showSearch = false
+    @Published var showTerminal = false
     @Published var previewModel: PreviewModel?
     @Published var permissionsRequest: PermissionsRequest?
 

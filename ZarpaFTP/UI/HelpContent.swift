@@ -43,6 +43,10 @@ enum HelpContent {
     }
 
     private static let proOnly: Set<String> = ["backup", "monitor"]
+    private static let workflowOnly: Set<String> = ["watch", "workflow"]
+    private static let deployOnly: Set<String> = ["deploy"]
+    private static let integrationOnly: Set<String> = ["cloud"]
+    private static let shortcutOnly: Set<String> = ["shortcuts"]
 
     private static let all: [HelpArticle] = [
         HelpArticle(id: "start", title: "Primeros pasos", symbol: "flag", blocks: [

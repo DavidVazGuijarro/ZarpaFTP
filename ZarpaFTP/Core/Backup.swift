@@ -491,6 +491,9 @@ final class BackupManager: ObservableObject {
         jobs[i].lastMessage = message
         save()
         refreshSnapshots(for: jobs[i])
+        if let latest = snapshotsByJob[id]?.max(by: { $0.date < $1.date }), Date().timeIntervalSince(latest.date) < 600 {
+            MirrorStore.shared.mirror(job: jobs[i], snapshot: latest)
+        }
         if message != String(localized: "Cancelada") {
             let title = ok ? String(localized: "Copia completada") : String(localized: "La copia necesita atención")
             Notifier.post(title: title, body: "\(jobs[i].displayName): \(message)", id: "backup-\(id)")

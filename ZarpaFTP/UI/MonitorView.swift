@@ -69,6 +69,10 @@ struct MonitorView: View {
                 ToolbarItemGroup {
                     Button { monitor.checkAll() } label: { Label("Comprobar todo", systemImage: "arrow.clockwise") }
                         .help("Comprobar todo")
+                    if FeatureFlags.integrationTools {
+                        Button { MonitorReport.export(title: String(localized: "Informe de las webs"), sites: monitor.sites) } label: { Label("Informe PDF", systemImage: "doc.richtext") }
+                            .help("Informe PDF")
+                    }
                     Button {
                         var s = MonitoredSite()
                         s.name = String(localized: "Nueva web")
@@ -140,6 +144,15 @@ private struct MonitorDetail: View {
                          detail: st.domainExpiry.map { Format.dateFormatter.string(from: $0) })
                 }
 
+                if let issues = monitor.extras[siteID], !issues.isEmpty {
+                    GroupBox("Avisos del servidor") {
+                        VStack(alignment: .leading, spacing: 4) {
+                            ForEach(issues, id: \.self) { Label($0, systemImage: "exclamationmark.triangle.fill").foregroundStyle(.orange).font(.callout) }
+                        }
+                        .frame(maxWidth: .infinity, alignment: .leading).padding(8)
+                    }
+                }
+
                 // Gráfica sencilla de las últimas comprobaciones
                 GroupBox("Últimas comprobaciones") {
                     if st.samples.isEmpty {
@@ -177,6 +190,10 @@ private struct MonitorDetail: View {
                         Toggle("Vigilar la caducidad del dominio", isOn: b.checkDomain)
                         if site.checkDomain {
                             TextField("Dominio", text: b.domainOverride, prompt: Text(site.registrableDomain ?? "ejemplo.com"))
+                        }
+                        if FeatureFlags.integrationTools {
+                            TextField("Puertos a comprobar (opcional)", text: b.ports, prompt: Text("22, 25, 3306"))
+                            Toggle("Comprobar correo del dominio (MX, SPF y DMARC)", isOn: b.checkEmailDNS)
                         }
                         Toggle("Avisarme con una notificación", isOn: b.notify)
                         Toggle("En pausa", isOn: b.paused)
