@@ -5480,6 +5480,42 @@
             "state": "translated",
             "value": "O nome contém caracteres inválidos."
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De naam bevat ongeldige tekens."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nazwa zawiera niedozwolone znaki."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Имя содержит недопустимые символы."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ad geçersiz karakterler içeriyor."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "名前に使用できない文字が含まれています。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "名称包含无效字符。"
+          }
         }
       }
     },
@@ -10250,6 +10286,42 @@
             "state": "translated",
             "value": "Não encontro nenhuma cópia com esse nome."
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ik kan geen back-up met die naam vinden."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nie znajduję kopii o tej nazwie."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не нахожу копию с таким названием."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu adda bir yedek bulamıyorum."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "その名前のバックアップが見つかりません。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "找不到该名称的备份。"
+          }
         }
       }
     },
@@ -10302,6 +10374,42 @@
           "stringUnit": {
             "state": "translated",
             "value": "Cópia iniciada."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Back-up gestart."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopia rozpoczęta."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Копирование начато."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yedekleme başlatıldı."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "バックアップを開始しました。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已开始备份。"
           }
         }
       }
@@ -10356,6 +10464,42 @@
             "state": "translated",
             "value": "Todos os sites funcionam."
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alle websites werken."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wszystkie strony działają."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Все сайты работают."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tüm siteler çalışıyor."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "すべてのサイトが動作しています。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "所有网站运行正常。"
+          }
         }
       }
     },
@@ -10408,6 +10552,42 @@
           "stringUnit": {
             "state": "translated",
             "value": "%lld sites não respondem."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld websites reageren niet."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Strony niedziałające: %lld."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сайтов не отвечает: %lld."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld site yanıt vermiyor."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld 件のサイトが応答しません。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld 个网站无响应。"
           }
         }
       }
@@ -41345,6 +41525,42 @@
             "state": "translated",
             "value": "Nuvem e relatórios"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cloud en rapporten"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chmura i raporty"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Облако и отчёты"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bulut ve raporlar"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "クラウドとレポート"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "云端和报告"
+          }
         }
       }
     },
@@ -41753,6 +41969,42 @@
           "stringUnit": {
             "state": "translated",
             "value": "É enviada uma cópia sem cifrar do último instantâneo: escolha um serviço de confiança."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Er wordt een onversleutelde kopie van de laatste momentopname geüpload: kies een dienst die je vertrouwt."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wysyłana jest niezaszyfrowana kopia ostatniej migawki: wybierz usługę, której ufasz."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Отправляется незашифрованная копия последнего снимка: выбирайте надёжный сервис."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Son anlık görüntünün şifrelenmemiş bir kopyası yüklenir: güvendiğiniz bir hizmeti seçin."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "最新スナップショットの暗号化されていないコピーがアップロードされます。信頼できるサービスを選んでください。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "将上传最新快照的未加密副本：请选择您信任的服务。"
           }
         }
       }
@@ -42163,6 +42415,42 @@
             "state": "translated",
             "value": "Atalhos do macOS"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opdrachten van macOS"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skróty macOS"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Команды macOS"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS Kısayolları"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS のショートカット"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS 快捷指令"
+          }
         }
       }
     },
@@ -42215,6 +42503,42 @@
           "stringUnit": {
             "state": "translated",
             "value": "O ZarpaFTP adiciona ações à app **Atalhos** para automatizar tarefas sem abrir a janela."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ZarpaFTP voegt acties toe aan de app **Opdrachten** zodat je taken kunt automatiseren zonder het venster te openen."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ZarpaFTP dodaje akcje do aplikacji **Skróty**, abyś mógł automatyzować zadania bez otwierania okna."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ZarpaFTP добавляет действия в приложение **Команды**, чтобы вы могли автоматизировать задачи, не открывая окно."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ZarpaFTP, pencereyi açmadan görevleri otomatikleştirebilmeniz için **Kısayollar** uygulamasına eylemler ekler."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ZarpaFTP は**ショートカット** App にアクションを追加し、ウインドウを開かずにタスクを自動化できます。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ZarpaFTP 会为**快捷指令** App 添加操作，让您无需打开窗口即可自动化任务。"
           }
         }
       }
@@ -42269,6 +42593,42 @@
             "state": "translated",
             "value": "**Executar uma cópia de segurança**: inicia agora a cópia que escolher pelo nome."
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "**Een back-up uitvoeren**: start nu de back-up die je op naam kiest."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "**Wykonaj kopię zapasową**: uruchamia teraz kopię wybraną po nazwie."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "**Выполнить резервное копирование**: запускает сейчас копию, выбранную по названию."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "**Yedekleme çalıştır**: adıyla seçtiğiniz yedeği hemen başlatır."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "**バックアップを実行**: 名前で選んだバックアップをすぐに実行します。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "**运行备份**：立即运行您按名称选择的备份。"
+          }
         }
       }
     },
@@ -42321,6 +42681,42 @@
           "stringUnit": {
             "state": "translated",
             "value": "**Verificar os meus sites**: verifica todos os sites do monitor e diz-lhe quantos estão em baixo."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "**Mijn websites controleren**: controleert alle websites van de monitor en zegt hoeveel er offline zijn."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "**Sprawdź moje strony**: sprawdza wszystkie strony w monitorze i mówi, ile nie działa."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "**Проверить мои сайты**: проверяет все сайты монитора и сообщает, сколько из них не работает."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "**Sitelerimi denetle**: izleyicideki tüm siteleri denetler ve kaçının çalışmadığını söyler."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "**サイトを確認**: モニター内のすべてのサイトを確認し、ダウンしている数をお知らせします。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "**检查我的网站**：检查监控中的所有网站，并告诉您有几个宕机。"
           }
         }
       }
@@ -42375,6 +42771,42 @@
             "state": "translated",
             "value": "Em Atalhos, procure o ZarpaFTP na lista de apps para ver as ações. Pode executá-las a uma hora fixa ou com um atalho de teclado."
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zoek in Opdrachten naar ZarpaFTP in de lijst met apps om de acties te zien. Je kunt ze op een vast tijdstip of met een sneltoets uitvoeren."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "W Skrótach wyszukaj ZarpaFTP na liście aplikacji, aby zobaczyć akcje. Możesz uruchamiać je o stałej godzinie lub skrótem klawiszowym."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "В Командах найдите ZarpaFTP в списке приложений, чтобы увидеть действия. Их можно запускать в заданное время или сочетанием клавиш."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eylemleri görmek için Kısayollar'da uygulama listesinde ZarpaFTP'yi arayın. Bunları belirli bir saatte veya klavye kısayoluyla çalıştırabilirsiniz."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ショートカット App で、App の一覧から ZarpaFTP を探すとアクションが表示されます。決まった時刻やキーボードショートカットで実行できます。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在快捷指令中，从 App 列表里查找 ZarpaFTP 即可看到这些操作。您可以在固定时间或通过键盘快捷键运行它们。"
+          }
         }
       }
     },
@@ -42427,6 +42859,42 @@
           "stringUnit": {
             "state": "translated",
             "value": "Órbita, o meu editor de código"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Órbita, mijn code-editor"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Órbita, mój edytor kodu"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Órbita, мой редактор кода"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Órbita, kod düzenleyicim"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Órbita、私のコードエディタ"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Órbita，我的代码编辑器"
           }
         }
       }
@@ -42481,6 +42949,42 @@
             "state": "translated",
             "value": "Também faço o **Órbita**, um editor de código nativo para macOS, rápido e sem anúncios. Se programa os sites que envia com o ZarpaFTP, talvez goste."
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ik maak ook **Órbita**, een native code-editor voor macOS, snel en zonder advertenties. Als je de websites programmeert die je met ZarpaFTP uploadt, vind je hem misschien leuk."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tworzę też **Órbitę**, natywny edytor kodu dla macOS, szybki i bez reklam. Jeśli programujesz strony, które wysyłasz przez ZarpaFTP, może ci się spodobać."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Я также делаю **Órbita**, нативный редактор кода для macOS, быстрый и без рекламы. Если вы программируете сайты, которые загружаете через ZarpaFTP, он может вам понравиться."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ayrıca macOS için yerel, hızlı ve reklamsız bir kod düzenleyici olan **Órbita**'yı da yapıyorum. ZarpaFTP ile yüklediğiniz siteleri kodluyorsanız hoşunuza gidebilir."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "私は macOS 向けのネイティブなコードエディタ **Órbita** も作っています。高速で広告もありません。ZarpaFTP でアップロードするサイトをプログラミングするなら、きっと気に入るはずです。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "我还开发了 **Órbita**，一款原生 macOS 代码编辑器，速度快且没有广告。如果您为通过 ZarpaFTP 上传的网站编写代码，也许会喜欢它。"
+          }
         }
       }
     },
@@ -42533,6 +43037,42 @@
           "stringUnit": {
             "state": "translated",
             "value": "Conhecer o Órbita"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Órbita ontdekken"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Poznaj Órbitę"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Узнать об Órbita"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Órbita'yı tanıyın"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Órbita を見る"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "了解 Órbita"
           }
         }
       }
@@ -55759,6 +56299,42 @@
             "state": "translated",
             "value": "Esquecer"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vergeten"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zapomnij"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Забыть"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unut"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "削除"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "忘记"
+          }
         }
       }
     },
@@ -64751,273 +65327,6 @@
         }
       }
     },
-    "Órbita, mi editor de código": {
-      "extractionState": "manual",
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Órbita, mi editor de código"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Órbita, my code editor"
-          }
-        },
-        "ca": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Órbita, el meu editor de codi"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Órbita, mein Code-Editor"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Órbita, mon éditeur de code"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Órbita, il mio editor di codice"
-          }
-        },
-        "gl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Órbita, o meu editor de código"
-          }
-        },
-        "pt-PT": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Órbita, o meu editor de código"
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Órbita, mijn code-editor"
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Órbita, mój edytor kodu"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Órbita, мой редактор кода"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Órbita, kod düzenleyicim"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Órbita、私のコードエディタ"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Órbita，我的代码编辑器"
-          }
-        }
-      }
-    },
-    "También hago **Órbita**, un editor de código nativo para macOS, rápido y sin anuncios. Si programas las webs que subes con ZarpaFTP, puede que te guste.": {
-      "extractionState": "manual",
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "También hago **Órbita**, un editor de código nativo para macOS, rápido y sin anuncios. Si programas las webs que subes con ZarpaFTP, puede que te guste."
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "I also make **Órbita**, a native code editor for macOS: fast and ad-free. If you code the websites you upload with ZarpaFTP, you might like it."
-          }
-        },
-        "ca": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "També faig **Órbita**, un editor de codi natiu per a macOS, ràpid i sense anuncis. Si programes les webs que puges amb ZarpaFTP, potser t'agradarà."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ich entwickle auch **Órbita**, einen nativen Code-Editor für macOS: schnell und ohne Werbung. Wenn du die Websites programmierst, die du mit ZarpaFTP hochlädst, gefällt er dir vielleicht."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Je fais aussi **Órbita**, un éditeur de code natif pour macOS, rapide et sans publicité. Si tu programmes les sites que tu envoies avec ZarpaFTP, il pourrait te plaire."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Faccio anche **Órbita**, un editor di codice nativo per macOS, veloce e senza pubblicità. Se programmi i siti che carichi con ZarpaFTP, potrebbe piacerti."
-          }
-        },
-        "gl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tamén fago **Órbita**, un editor de código nativo para macOS, rápido e sen anuncios. Se programas as webs que subes con ZarpaFTP, quizais che guste."
-          }
-        },
-        "pt-PT": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Também faço o **Órbita**, um editor de código nativo para macOS, rápido e sem anúncios. Se programa os sites que envia com o ZarpaFTP, talvez goste."
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ik maak ook **Órbita**, een native code-editor voor macOS, snel en zonder advertenties. Als je de websites programmeert die je met ZarpaFTP uploadt, vind je hem misschien leuk."
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tworzę też **Órbitę**, natywny edytor kodu dla macOS, szybki i bez reklam. Jeśli programujesz strony, które wysyłasz przez ZarpaFTP, może ci się spodobać."
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Я также делаю **Órbita**, нативный редактор кода для macOS, быстрый и без рекламы. Если вы программируете сайты, которые загружаете через ZarpaFTP, он может вам понравиться."
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ayrıca macOS için yerel, hızlı ve reklamsız bir kod düzenleyici olan **Órbita**'yı da yapıyorum. ZarpaFTP ile yüklediğiniz siteleri kodluyorsanız hoşunuza gidebilir."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "私は macOS 向けのネイティブなコードエディタ **Órbita** も作っています。高速で広告もありません。ZarpaFTP でアップロードするサイトをプログラミングするなら、きっと気に入るはずです。"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "我还开发了 **Órbita**，一款原生 macOS 代码编辑器，速度快且没有广告。如果您为通过 ZarpaFTP 上传的网站编写代码，也许会喜欢它。"
-          }
-        }
-      }
-    },
-    "Conocer Órbita": {
-      "extractionState": "manual",
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Conocer Órbita"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Discover Órbita"
-          }
-        },
-        "ca": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Conèixer Órbita"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Órbita entdecken"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Découvrir Órbita"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Scopri Órbita"
-          }
-        },
-        "gl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Coñecer Órbita"
-          }
-        },
-        "pt-PT": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Conhecer o Órbita"
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Órbita ontdekken"
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Poznaj Órbitę"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Узнать об Órbita"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Órbita'yı tanıyın"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Órbita を見る"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "了解 Órbita"
-          }
-        }
-      }
-    },
     "Propietario": {
       "extractionState": "manual",
       "localizations": {
@@ -65281,807 +65590,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "其他"
-          }
-        }
-      }
-    },
-    "No encuentro ninguna copia con ese nombre.": {
-      "extractionState": "manual",
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No encuentro ninguna copia con ese nombre."
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "I can't find a backup with that name."
-          }
-        },
-        "ca": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No trobo cap còpia amb aquest nom."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ich finde keine Sicherung mit diesem Namen."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Je ne trouve aucune sauvegarde portant ce nom."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Non trovo nessun backup con quel nome."
-          }
-        },
-        "gl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Non atopo ningunha copia con ese nome."
-          }
-        },
-        "pt-PT": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Não encontro nenhuma cópia com esse nome."
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ik kan geen back-up met die naam vinden."
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nie znajduję kopii o tej nazwie."
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Не нахожу копию с таким названием."
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bu adda bir yedek bulamıyorum."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "その名前のバックアップが見つかりません。"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "找不到该名称的备份。"
-          }
-        }
-      }
-    },
-    "Copia iniciada.": {
-      "extractionState": "manual",
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Copia iniciada."
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Backup started."
-          }
-        },
-        "ca": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Còpia iniciada."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sicherung gestartet."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sauvegarde lancée."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Backup avviato."
-          }
-        },
-        "gl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Copia iniciada."
-          }
-        },
-        "pt-PT": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Cópia iniciada."
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Back-up gestart."
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kopia rozpoczęta."
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Копирование начато."
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Yedekleme başlatıldı."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "バックアップを開始しました。"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "已开始备份。"
-          }
-        }
-      }
-    },
-    "Todas las webs funcionan.": {
-      "extractionState": "manual",
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Todas las webs funcionan."
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "All websites are working."
-          }
-        },
-        "ca": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Totes les webs funcionen."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Alle Websites funktionieren."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tous les sites fonctionnent."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tutti i siti funzionano."
-          }
-        },
-        "gl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Todas as webs funcionan."
-          }
-        },
-        "pt-PT": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Todos os sites funcionam."
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Alle websites werken."
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Wszystkie strony działają."
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Все сайты работают."
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tüm siteler çalışıyor."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "すべてのサイトが動作しています。"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "所有网站运行正常。"
-          }
-        }
-      }
-    },
-    "%lld webs no responden.": {
-      "extractionState": "manual",
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld webs no responden."
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld websites are not responding."
-          }
-        },
-        "ca": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld webs no responen."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld Websites antworten nicht."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld sites ne répondent pas."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld siti non rispondono."
-          }
-        },
-        "gl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld webs non responden."
-          }
-        },
-        "pt-PT": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld sites não respondem."
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld websites reageren niet."
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Strony niedziałające: %lld."
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Сайтов не отвечает: %lld."
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld site yanıt vermiyor."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld 件のサイトが応答しません。"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld 个网站无响应。"
-          }
-        }
-      }
-    },
-    "Atajos de macOS": {
-      "extractionState": "manual",
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Atajos de macOS"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "macOS Shortcuts"
-          }
-        },
-        "ca": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Dreceres de macOS"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "macOS-Kurzbefehle"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Raccourcis macOS"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Comandi rapidi di macOS"
-          }
-        },
-        "gl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Atallos de macOS"
-          }
-        },
-        "pt-PT": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Atalhos do macOS"
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Opdrachten van macOS"
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Skróty macOS"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Команды macOS"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "macOS Kısayolları"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "macOS のショートカット"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "macOS 快捷指令"
-          }
-        }
-      }
-    },
-    "ZarpaFTP añade acciones a la app **Atajos** para que automatices tareas sin abrir la ventana.": {
-      "extractionState": "manual",
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ZarpaFTP añade acciones a la app **Atajos** para que automatices tareas sin abrir la ventana."
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ZarpaFTP adds actions to the **Shortcuts** app so you can automate tasks without opening the window."
-          }
-        },
-        "ca": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ZarpaFTP afegeix accions a l'app **Dreceres** perquè automatitzis tasques sense obrir la finestra."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ZarpaFTP fügt der App **Kurzbefehle** Aktionen hinzu, damit du Aufgaben automatisieren kannst, ohne das Fenster zu öffnen."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ZarpaFTP ajoute des actions à l'app **Raccourcis** pour automatiser des tâches sans ouvrir la fenêtre."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ZarpaFTP aggiunge azioni all'app **Comandi rapidi** per automatizzare le attività senza aprire la finestra."
-          }
-        },
-        "gl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ZarpaFTP engade accións á app **Atallos** para que automatices tarefas sen abrir a xanela."
-          }
-        },
-        "pt-PT": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "O ZarpaFTP adiciona ações à app **Atalhos** para automatizar tarefas sem abrir a janela."
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ZarpaFTP voegt acties toe aan de app **Opdrachten** zodat je taken kunt automatiseren zonder het venster te openen."
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ZarpaFTP dodaje akcje do aplikacji **Skróty**, abyś mógł automatyzować zadania bez otwierania okna."
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ZarpaFTP добавляет действия в приложение **Команды**, чтобы вы могли автоматизировать задачи, не открывая окно."
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ZarpaFTP, pencereyi açmadan görevleri otomatikleştirebilmeniz için **Kısayollar** uygulamasına eylemler ekler."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ZarpaFTP は**ショートカット** App にアクションを追加し、ウインドウを開かずにタスクを自動化できます。"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ZarpaFTP 会为**快捷指令** App 添加操作，让您无需打开窗口即可自动化任务。"
-          }
-        }
-      }
-    },
-    "**Ejecutar una copia de seguridad**: lanza ahora la copia que elijas por su nombre.": {
-      "extractionState": "manual",
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "**Ejecutar una copia de seguridad**: lanza ahora la copia que elijas por su nombre."
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "**Run a backup**: starts the backup you choose by name right now."
-          }
-        },
-        "ca": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "**Executar una còpia de seguretat**: llança ara la còpia que triïs pel nom."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "**Sicherung ausführen**: startet sofort die Sicherung, die du über ihren Namen wählst."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "**Lancer une sauvegarde** : démarre maintenant la sauvegarde que tu choisis par son nom."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "**Esegui un backup**: avvia subito il backup che scegli per nome."
-          }
-        },
-        "gl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "**Executar unha copia de seguridade**: lanza agora a copia que elixas polo nome."
-          }
-        },
-        "pt-PT": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "**Executar uma cópia de segurança**: inicia agora a cópia que escolher pelo nome."
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "**Een back-up uitvoeren**: start nu de back-up die je op naam kiest."
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "**Wykonaj kopię zapasową**: uruchamia teraz kopię wybraną po nazwie."
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "**Выполнить резервное копирование**: запускает сейчас копию, выбранную по названию."
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "**Yedekleme çalıştır**: adıyla seçtiğiniz yedeği hemen başlatır."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "**バックアップを実行**: 名前で選んだバックアップをすぐに実行します。"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "**运行备份**：立即运行您按名称选择的备份。"
-          }
-        }
-      }
-    },
-    "**Comprobar mis webs**: comprueba todas las webs del monitor y te dice cuántas están caídas.": {
-      "extractionState": "manual",
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "**Comprobar mis webs**: comprueba todas las webs del monitor y te dice cuántas están caídas."
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "**Check my websites**: checks all the monitor's websites and tells you how many are down."
-          }
-        },
-        "ca": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "**Comprovar les meves webs**: comprova totes les webs del monitor i et diu quantes estan caigudes."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "**Meine Websites prüfen**: prüft alle Websites des Monitors und sagt dir, wie viele nicht erreichbar sind."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "**Vérifier mes sites** : vérifie tous les sites du moniteur et te dit combien sont en panne."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "**Controlla i miei siti**: controlla tutti i siti del monitor e ti dice quanti sono non raggiungibili."
-          }
-        },
-        "gl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "**Comprobar as miñas webs**: comproba todas as webs do monitor e díche cantas están caídas."
-          }
-        },
-        "pt-PT": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "**Verificar os meus sites**: verifica todos os sites do monitor e diz-lhe quantos estão em baixo."
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "**Mijn websites controleren**: controleert alle websites van de monitor en zegt hoeveel er offline zijn."
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "**Sprawdź moje strony**: sprawdza wszystkie strony w monitorze i mówi, ile nie działa."
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "**Проверить мои сайты**: проверяет все сайты монитора и сообщает, сколько из них не работает."
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "**Sitelerimi denetle**: izleyicideki tüm siteleri denetler ve kaçının çalışmadığını söyler."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "**サイトを確認**: モニター内のすべてのサイトを確認し、ダウンしている数をお知らせします。"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "**检查我的网站**：检查监控中的所有网站，并告诉您有几个宕机。"
-          }
-        }
-      }
-    },
-    "En Atajos, busca ZarpaFTP en la lista de apps para ver las acciones. Puedes ejecutarlas a una hora fija o con un atajo de teclado.": {
-      "extractionState": "manual",
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "En Atajos, busca ZarpaFTP en la lista de apps para ver las acciones. Puedes ejecutarlas a una hora fija o con un atajo de teclado."
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "In Shortcuts, look for ZarpaFTP in the list of apps to see the actions. You can run them at a set time or with a keyboard shortcut."
-          }
-        },
-        "ca": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "A Dreceres, cerca ZarpaFTP a la llista d'apps per veure les accions. Pots executar-les a una hora fixa o amb una drecera de teclat."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Suche in Kurzbefehle in der App-Liste nach ZarpaFTP, um die Aktionen zu sehen. Du kannst sie zu einer festen Uhrzeit oder per Tastenkürzel ausführen."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Dans Raccourcis, cherche ZarpaFTP dans la liste des apps pour voir les actions. Tu peux les lancer à heure fixe ou avec un raccourci clavier."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "In Comandi rapidi, cerca ZarpaFTP nell'elenco delle app per vedere le azioni. Puoi eseguirle a un'ora fissa o con una scorciatoia da tastiera."
-          }
-        },
-        "gl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "En Atallos, busca ZarpaFTP na lista de apps para ver as accións. Podes executalas a unha hora fixa ou cun atallo de teclado."
-          }
-        },
-        "pt-PT": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Em Atalhos, procure o ZarpaFTP na lista de apps para ver as ações. Pode executá-las a uma hora fixa ou com um atalho de teclado."
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Zoek in Opdrachten naar ZarpaFTP in de lijst met apps om de acties te zien. Je kunt ze op een vast tijdstip of met een sneltoets uitvoeren."
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "W Skrótach wyszukaj ZarpaFTP na liście aplikacji, aby zobaczyć akcje. Możesz uruchamiać je o stałej godzinie lub skrótem klawiszowym."
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "В Командах найдите ZarpaFTP в списке приложений, чтобы увидеть действия. Их можно запускать в заданное время или сочетанием клавиш."
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Eylemleri görmek için Kısayollar'da uygulama listesinde ZarpaFTP'yi arayın. Bunları belirli bir saatte veya klavye kısayoluyla çalıştırabilirsiniz."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ショートカット App で、App の一覧から ZarpaFTP を探すとアクションが表示されます。決まった時刻やキーボードショートカットで実行できます。"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "在快捷指令中，从 App 列表里查找 ZarpaFTP 即可看到这些操作。您可以在固定时间或通过键盘快捷键运行它们。"
           }
         }
       }
@@ -66527,430 +66035,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "检查监控中的所有网站，并告诉您有几个宕机。"
-          }
-        }
-      }
-    },
-    "Propietario": {
-      "extractionState": "manual",
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Propietario"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Owner"
-          }
-        },
-        "ca": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Propietari"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Besitzer"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Propriétaire"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Proprietario"
-          }
-        },
-        "gl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Propietario"
-          }
-        },
-        "pt-PT": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Proprietário"
-          }
-        }
-      }
-    },
-    "Grupo": {
-      "extractionState": "manual",
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Grupo"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Group"
-          }
-        },
-        "ca": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Grup"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Gruppe"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Groupe"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Gruppo"
-          }
-        },
-        "gl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Grupo"
-          }
-        },
-        "pt-PT": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Grupo"
-          }
-        }
-      }
-    },
-    "Otros": {
-      "extractionState": "manual",
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Otros"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Others"
-          }
-        },
-        "ca": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Altres"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Andere"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Autres"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Altri"
-          }
-        },
-        "gl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Outros"
-          }
-        },
-        "pt-PT": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Outros"
-          }
-        }
-      }
-    },
-    "Ejecutar una copia de seguridad": {
-      "extractionState": "manual",
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ejecutar una copia de seguridad"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Run a backup"
-          }
-        },
-        "ca": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Executar una còpia de seguretat"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sicherung ausführen"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Lancer une sauvegarde"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Esegui un backup"
-          }
-        },
-        "gl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Executar unha copia de seguridade"
-          }
-        },
-        "pt-PT": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Executar uma cópia de segurança"
-          }
-        }
-      }
-    },
-    "Lanza ahora una copia de seguridad de ZarpaFTP.": {
-      "extractionState": "manual",
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Lanza ahora una copia de seguridad de ZarpaFTP."
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Starts a ZarpaFTP backup right now."
-          }
-        },
-        "ca": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Llança ara una còpia de seguretat de ZarpaFTP."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Startet sofort eine ZarpaFTP-Sicherung."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Lance maintenant une sauvegarde ZarpaFTP."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Avvia subito un backup di ZarpaFTP."
-          }
-        },
-        "gl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Lanza agora unha copia de seguridade de ZarpaFTP."
-          }
-        },
-        "pt-PT": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Inicia agora uma cópia de segurança do ZarpaFTP."
-          }
-        }
-      }
-    },
-    "Nombre de la copia": {
-      "extractionState": "manual",
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nombre de la copia"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Backup name"
-          }
-        },
-        "ca": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nom de la còpia"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Name der Sicherung"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nom de la sauvegarde"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nome del backup"
-          }
-        },
-        "gl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nome da copia"
-          }
-        },
-        "pt-PT": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nome da cópia"
-          }
-        }
-      }
-    },
-    "Comprobar mis webs": {
-      "extractionState": "manual",
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Comprobar mis webs"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Check my websites"
-          }
-        },
-        "ca": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Comprovar les meves webs"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Meine Websites prüfen"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Vérifier mes sites"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Controlla i miei siti"
-          }
-        },
-        "gl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Comprobar as miñas webs"
-          }
-        },
-        "pt-PT": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Verificar os meus sites"
-          }
-        }
-      }
-    },
-    "Comprueba todas las webs del monitor y dice cuántas están caídas.": {
-      "extractionState": "manual",
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Comprueba todas las webs del monitor y dice cuántas están caídas."
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Checks all the monitor's websites and says how many are down."
-          }
-        },
-        "ca": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Comprova totes les webs del monitor i diu quantes estan caigudes."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Prüft alle Websites des Monitors und sagt, wie viele nicht erreichbar sind."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Vérifie tous les sites du moniteur et indique combien sont en panne."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Controlla tutti i siti del monitor e dice quanti non sono raggiungibili."
-          }
-        },
-        "gl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Comproba todas as webs do monitor e di cantas están caídas."
-          }
-        },
-        "pt-PT": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Verifica todos os sites do monitor e diz quantos estão em baixo."
           }
         }
       }
