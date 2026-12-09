@@ -10,9 +10,9 @@ enum AppAppearance: String, CaseIterable, Identifiable {
 
     var title: String {
         switch self {
-        case .auto: return "Automático"
-        case .light: return "Claro"
-        case .dark: return "Oscuro"
+        case .auto: return String(localized: "Automático")
+        case .light: return String(localized: "Claro")
+        case .dark: return String(localized: "Oscuro")
         }
     }
 
@@ -50,13 +50,13 @@ enum AppTheme: String, CaseIterable, Identifiable {
 
     var title: String {
         switch self {
-        case .turquesa: return "Turquesa"
-        case .azul: return "Azul"
-        case .violeta: return "Violeta"
-        case .rosa: return "Rosa"
-        case .naranja: return "Naranja"
-        case .verde: return "Verde"
-        case .grafito: return "Grafito"
+        case .turquesa: return String(localized: "Turquesa")
+        case .azul: return String(localized: "Azul")
+        case .violeta: return String(localized: "Violeta")
+        case .rosa: return String(localized: "Rosa")
+        case .naranja: return String(localized: "Naranja")
+        case .verde: return String(localized: "Verde")
+        case .grafito: return String(localized: "Grafito")
         }
     }
 

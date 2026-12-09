@@ -165,12 +165,12 @@ struct QuickConnectBar: View {
             TextField("Servidor", text: $host).frame(minWidth: 160)
             TextField("Usuario", text: $user).frame(width: 120)
             SecureField("Contraseña", text: $password).frame(width: 130)
-            TextField(proto == .auto ? "Auto" : String(proto.defaultPort), text: $port).frame(width: 56)
+            TextField(proto == .auto ? String(localized: "Auto") : String(proto.defaultPort), text: $port).frame(width: 56)
 
             Button {
                 quickConnect()
             } label: {
-                Label(session.state == .connecting ? "Conectando…" : "Conectar", systemImage: "bolt.horizontal")
+                Label(session.state == .connecting ? String(localized: "Conectando…") : String(localized: "Conectar"), systemImage: "bolt.horizontal")
             }
             .keyboardShortcut(.return, modifiers: [])
             .disabled(host.trimmingCharacters(in: .whitespaces).isEmpty || session.state == .connecting)
@@ -258,10 +258,11 @@ struct StatusBarView: View {
             let host = session.site?.host ?? ""
             let user = session.site?.username ?? ""
             let proto = session.site?.protocolType.shortName ?? ""
-            return "Conectado por \(proto) a \(host) como \(user.isEmpty ? "anónimo" : user)"
-        case .connecting: return "Conectando…"
+            let shownUser = user.isEmpty ? String(localized: "anónimo") : user
+            return String(localized: "Conectado por \(proto) a \(host) como \(shownUser)")
+        case .connecting: return String(localized: "Conectando…")
         case .failed(let message): return message
-        case .disconnected: return "Sin conexión"
+        case .disconnected: return String(localized: "Sin conexión")
         }
     }
 }
@@ -322,7 +323,7 @@ struct HostKeyPromptView: View {
             HStack {
                 Spacer()
                 Button("Cancelar") { prompt.resolve(false) }.keyboardShortcut(.cancelAction)
-                Button(prompt.changed ? "Confiar en la nueva clave" : "Confiar y conectar") { prompt.resolve(true) }
+                Button(prompt.changed ? String(localized: "Confiar en la nueva clave") : String(localized: "Confiar y conectar")) { prompt.resolve(true) }
                     .keyboardShortcut(.defaultAction)
             }
         }

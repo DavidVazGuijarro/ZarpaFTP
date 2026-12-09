@@ -124,9 +124,9 @@ actor SFTPRemoteClient: RemoteClient {
         do {
             type = try SSHKeyDetection.detectPrivateKeyType(from: key)
         } catch let detection as SSHKeyDetectionError where detection == .encryptedPrivateKey || detection == .passphraseRequired {
-            throw ZarpaFTPError.message("La clave privada está cifrada. Indica su frase de paso en el sitio.")
+            throw ZarpaFTPError.message(String(localized: "La clave privada está cifrada. Indica su frase de paso en el sitio."))
         } catch {
-            throw ZarpaFTPError.message("No se reconoce la clave privada. Usa una clave OpenSSH (ed25519 o RSA).")
+            throw ZarpaFTPError.message(String(localized: "No se reconoce la clave privada. Usa una clave OpenSSH (ed25519 o RSA)."))
         }
         do {
             if type == .ed25519 {
@@ -137,9 +137,9 @@ actor SFTPRemoteClient: RemoteClient {
                 return .rsa(username: c.username, privateKey: k)
             }
         } catch let detection as SSHKeyDetectionError where detection == .incorrectPassphrase {
-            throw ZarpaFTPError.message("La frase de paso de la clave es incorrecta.")
+            throw ZarpaFTPError.message(String(localized: "La frase de paso de la clave es incorrecta."))
         }
-        throw ZarpaFTPError.message("Tipo de clave no soportado todavía (\(type.description)). Usa ed25519 o RSA.")
+        throw ZarpaFTPError.message(String(localized: "Tipo de clave no soportado todavía (\(type.description)). Usa ed25519 o RSA."))
     }
 
     private func client() async throws -> Citadel.SFTPClient {
@@ -222,7 +222,7 @@ actor SFTPRemoteClient: RemoteClient {
         let fm = FileManager.default
         if offset == 0 || !fm.fileExists(atPath: local.path) {
             guard fm.createFile(atPath: local.path, contents: nil) else {
-                throw ZarpaFTPError.message("No se puede crear \(local.lastPathComponent). Comprueba los permisos de la carpeta.")
+                throw ZarpaFTPError.message(String(localized: "No se puede crear \(local.lastPathComponent). Comprueba los permisos de la carpeta."))
             }
         }
         let handle = try FileHandle(forWritingTo: local)

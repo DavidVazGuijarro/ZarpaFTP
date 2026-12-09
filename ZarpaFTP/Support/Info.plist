@@ -4,6 +4,17 @@
 <dict>
 	<key>CFBundleDevelopmentRegion</key>
 	<string>es</string>
+	<key>CFBundleLocalizations</key>
+	<array>
+		<string>es</string>
+		<string>en</string>
+		<string>ca</string>
+		<string>de</string>
+		<string>fr</string>
+		<string>it</string>
+		<string>gl</string>
+		<string>pt-PT</string>
+	</array>
 	<key>CFBundleDisplayName</key>
 	<string>ZarpaFTP</string>
 	<key>CFBundleExecutable</key>

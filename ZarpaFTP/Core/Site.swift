@@ -10,11 +10,11 @@ enum SiteProtocol: String, Codable, CaseIterable, Identifiable {
 
     var title: String {
         switch self {
-        case .auto: return "Automático (recomendado)"
+        case .auto: return String(localized: "Automático (recomendado)")
         case .sftp: return "SFTP (SSH)"
-        case .ftp: return "FTP (sin cifrar)"
-        case .ftpsExplicit: return "FTPS explícito (FTP sobre TLS)"
-        case .ftpsImplicit: return "FTPS implícito"
+        case .ftp: return String(localized: "FTP (sin cifrar)")
+        case .ftpsExplicit: return String(localized: "FTPS explícito (FTP sobre TLS)")
+        case .ftpsImplicit: return String(localized: "FTPS implícito")
         }
     }
 
@@ -31,7 +31,7 @@ enum SiteProtocol: String, Codable, CaseIterable, Identifiable {
 
     var shortName: String {
         switch self {
-        case .auto: return "Auto"
+        case .auto: return String(localized: "Auto")
         case .sftp: return "SFTP"
         case .ftp: return "FTP"
         case .ftpsExplicit, .ftpsImplicit: return "FTPS"
@@ -42,7 +42,7 @@ enum SiteProtocol: String, Codable, CaseIterable, Identifiable {
 enum AuthMethod: String, Codable, CaseIterable, Identifiable {
     case password, privateKey
     var id: String { rawValue }
-    var title: String { self == .password ? "Contraseña" : "Clave privada" }
+    var title: String { self == .password ? String(localized: "Contraseña") : String(localized: "Clave privada") }
 }
 
 struct Site: Identifiable, Codable, Hashable {
@@ -59,7 +59,7 @@ struct Site: Identifiable, Codable, Hashable {
     var initialRemotePath = ""
     var acceptInvalidCertificates = false
 
-    var displayName: String { name.isEmpty ? (host.isEmpty ? "Sitio sin nombre" : host) : name }
+    var displayName: String { name.isEmpty ? (host.isEmpty ? String(localized: "Sitio sin nombre") : host) : name }
 }
 
 // MARK: - Llavero
@@ -157,7 +157,7 @@ final class SiteStore: ObservableObject {
     func duplicate(_ site: Site) -> Site {
         var copy = site
         copy.id = UUID()
-        copy.name = site.displayName + " (copia)"
+        copy.name = site.displayName + " " + String(localized: "(copia)")
         if let pw = Keychain.password(for: site) { Keychain.setPassword(pw, for: copy) }
         if let kp = Keychain.passphrase(for: site) { Keychain.setPassphrase(kp, for: copy) }
         upsert(copy)

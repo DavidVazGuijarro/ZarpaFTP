@@ -60,10 +60,10 @@ struct FilePaneView: View {
         .onChange(of: model.path) { pathText = model.path }
         .sheet(item: $namePrompt) { prompt in NamePromptView(prompt: prompt) }
         .confirmationDialog(deleteTitle, isPresented: $showDeleteConfirm, titleVisibility: .visible) {
-            Button(isRemote ? "Eliminar" : "Mover a la Papelera", role: .destructive) { model.delete(deleteTargets) }
+            Button(isRemote ? String(localized: "Eliminar") : String(localized: "Mover a la Papelera"), role: .destructive) { model.delete(deleteTargets) }
             Button("Cancelar", role: .cancel) {}
         } message: {
-            Text(isRemote ? "Esta acción no se puede deshacer." : "Podrás recuperarlos desde la Papelera.")
+            Text(isRemote ? String(localized: "Esta acción no se puede deshacer.") : String(localized: "Podrás recuperarlos desde la Papelera."))
         }
     }
 
@@ -73,7 +73,7 @@ struct FilePaneView: View {
         VStack(spacing: 6) {
             HStack(spacing: 6) {
                 Image(systemName: isRemote ? "network" : "internaldrive")
-                Text(isRemote ? (session.site?.displayName ?? "Servidor remoto") : "Este Mac")
+                Text(isRemote ? (session.site?.displayName ?? String(localized: "Servidor remoto")) : String(localized: "Este Mac"))
                     .font(.headline)
                 Spacer()
                 BookmarksMenu(scope: bookmarkScope, currentPath: model.path, isEnabled: isUsable) { model.navigate(to: $0) }
@@ -250,7 +250,7 @@ struct FilePaneView: View {
         Button("Actualizar", systemImage: "arrow.clockwise") { model.reload() }
         if !items.isEmpty {
             Divider()
-            Button(isRemote ? "Eliminar…" : "Mover a la Papelera…", systemImage: "trash", role: .destructive) {
+            Button(isRemote ? String(localized: "Eliminar…") : String(localized: "Mover a la Papelera…"), systemImage: "trash", role: .destructive) {
                 confirmDelete(items)
             }
         }
@@ -274,19 +274,22 @@ struct FilePaneView: View {
     }
 
     private func promptNewFolder() {
-        namePrompt = NamePrompt(title: "Nueva carpeta", message: "Nombre de la carpeta", initial: "",
-                                confirmTitle: "Crear") { model.makeFolder(named: $0) }
+        namePrompt = NamePrompt(title: String(localized: "Nueva carpeta"), message: String(localized: "Nombre de la carpeta"), initial: "",
+                                confirmTitle: String(localized: "Crear")) { model.makeFolder(named: $0) }
     }
 
     private func promptRename(_ item: FileItem) {
-        namePrompt = NamePrompt(title: "Renombrar", message: "Nuevo nombre para «\(item.name)»", initial: item.name,
-                                confirmTitle: "Renombrar") { model.rename(item, to: $0) }
+        namePrompt = NamePrompt(title: String(localized: "Renombrar"), message: String(localized: "Nuevo nombre para «\(item.name)»"), initial: item.name,
+                                confirmTitle: String(localized: "Renombrar")) { model.rename(item, to: $0) }
     }
 
     private var deleteTitle: String {
         let n = deleteTargets.count
-        if isRemote { return n == 1 ? "¿Eliminar «\(deleteTargets.first?.name ?? "")» del servidor?" : "¿Eliminar \(n) elementos del servidor?" }
-        return n == 1 ? "¿Mover «\(deleteTargets.first?.name ?? "")» a la Papelera?" : "¿Mover \(n) elementos a la Papelera?"
+        let name = deleteTargets.first?.name ?? ""
+        if isRemote {
+            return n == 1 ? String(localized: "¿Eliminar «\(name)» del servidor?") : String(localized: "¿Eliminar \(n) elementos del servidor?")
+        }
+        return n == 1 ? String(localized: "¿Mover «\(name)» a la Papelera?") : String(localized: "¿Mover \(n) elementos a la Papelera?")
     }
 
     private func confirmDelete(_ items: [FileItem]) {
@@ -424,7 +427,8 @@ struct FilePaneView: View {
             Text("\(visible.count) elementos")
             if !selected.isEmpty {
                 let bytes = selected.filter { !$0.isDirectory }.reduce(Int64(0)) { $0 + $1.size }
-                Text("· \(selected.count) seleccionados" + (bytes > 0 ? " (\(Format.bytes(bytes)))" : ""))
+                Text("· \(selected.count) seleccionados")
+                if bytes > 0 { Text(verbatim: "(\(Format.bytes(bytes)))") }
             }
             Spacer()
             if isUsable {

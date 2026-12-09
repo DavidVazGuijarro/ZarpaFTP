@@ -148,7 +148,7 @@ struct SiteManagerView: View {
     }
 
     private func newSite() {
-        let site = Site(name: "Nuevo sitio")
+        let site = Site(name: String(localized: "Nuevo sitio"))
         store.upsert(site)
         select(site.id)
     }

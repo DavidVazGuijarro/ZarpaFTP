@@ -102,14 +102,14 @@ struct WelcomeView: View {
                     .font(.system(size: 30))
                     .foregroundStyle(access.grantedFolders.isEmpty ? Color.secondary : Color.green)
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(access.grantedFolders.isEmpty ? "Aún no has concedido acceso" : "Acceso concedido")
+                    Text(access.grantedFolders.isEmpty ? String(localized: "Aún no has concedido acceso") : String(localized: "Acceso concedido"))
                         .font(.headline)
                     if let first = access.grantedFolders.first {
                         Text(first.path).font(.caption).foregroundStyle(.secondary).lineLimit(1).truncationMode(.middle)
                     }
                 }
                 Spacer()
-                Button(access.grantedFolders.isEmpty ? "Dar acceso a mi carpeta personal…" : "Añadir otra carpeta…") {
+                Button(access.grantedFolders.isEmpty ? String(localized: "Dar acceso a mi carpeta personal…") : String(localized: "Añadir otra carpeta…")) {
                     access.requestAccess()
                 }
             }
@@ -137,7 +137,7 @@ struct WelcomeView: View {
         .frame(maxWidth: .infinity, alignment: .leading)
     }
 
-    private func row(_ symbol: String, _ title: String, _ detail: String) -> some View {
+    private func row(_ symbol: String, _ title: LocalizedStringKey, _ detail: LocalizedStringKey) -> some View {
         HStack(alignment: .top, spacing: 12) {
             Image(systemName: symbol)
                 .font(.title3)

@@ -351,12 +351,12 @@ final class TransferQueue: ObservableObject {
                 let decision = await resolve(job, localSize: job.total, remoteSize: existing)
                 switch decision {
                 case .skip:
-                    job.state = .skipped("Ya existe")
+                    job.state = .skipped(String(localized: "Ya existe"))
                     return
                 case .overwrite:
                     offset = 0
                 case .resume:
-                    if existing == job.total { job.state = .skipped("Ya estaba completo"); return }
+                    if existing == job.total { job.state = .skipped(String(localized: "Ya estaba completo")); return }
                     offset = existing < job.total ? existing : 0
                 case .rename:
                     remotePath = try await uniqueRemotePath(remotePath, client: client)
@@ -367,12 +367,12 @@ final class TransferQueue: ObservableObject {
                 let decision = await resolve(job, localSize: existing, remoteSize: job.total)
                 switch decision {
                 case .skip:
-                    job.state = .skipped("Ya existe")
+                    job.state = .skipped(String(localized: "Ya existe"))
                     return
                 case .overwrite:
                     offset = 0
                 case .resume:
-                    if existing == job.total { job.state = .skipped("Ya estaba completo"); return }
+                    if existing == job.total { job.state = .skipped(String(localized: "Ya estaba completo")); return }
                     offset = existing < job.total ? existing : 0
                 case .rename:
                     localURL = LocalFS.uniqueURL(for: localURL)
@@ -448,7 +448,7 @@ final class TransferQueue: ObservableObject {
     private func beginActivity() {
         guard activity == nil else { return }
         activity = ProcessInfo.processInfo.beginActivity(options: [.userInitiated, .idleSystemSleepDisabled],
-                                                         reason: "Transfiriendo archivos")
+                                                         reason: String(localized: "Transfiriendo archivos"))
     }
 
     private func batchFinished() {

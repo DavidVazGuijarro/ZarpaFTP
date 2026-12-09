@@ -75,7 +75,7 @@ final class FTPClient: RemoteClient, @unchecked Sendable {
     func connect() async throws -> String {
         try await onQueue {
             if self.handle == nil { self.handle = curl_easy_init() }
-            guard self.handle != nil else { throw ZarpaFTPError.message("No se pudo inicializar libcurl.") }
+            guard self.handle != nil else { throw ZarpaFTPError.message(String(localized: "No se pudo inicializar libcurl.")) }
             // Hacer login y entrar en la raíz valida usuario/contraseña/TLS.
             let h = try self.prepare(url: self.rootURL)
             mu_opt_long(h, CURLOPT_NOBODY, 1)
@@ -102,7 +102,7 @@ final class FTPClient: RemoteClient, @unchecked Sendable {
             attempts.append("LIST -a")
             attempts.append(nil)
 
-            var lastError: Error = ZarpaFTPError.message("No se pudo listar el directorio.")
+            var lastError: Error = ZarpaFTPError.message(String(localized: "No se pudo listar el directorio."))
             for command in attempts {
                 do {
                     let text = try self.fetchListing(url: url, command: command)
@@ -152,7 +152,7 @@ final class FTPClient: RemoteClient, @unchecked Sendable {
         try await onQueue {
             let h = try self.prepare(url: self.url(for: remote, directory: false))
             guard let file = fopen(local.path, offset > 0 ? "ab" : "wb") else {
-                throw ZarpaFTPError.message("No se puede escribir en \(local.path). Comprueba los permisos de la carpeta.")
+                throw ZarpaFTPError.message(String(localized: "No se puede escribir en \(local.path). Comprueba los permisos de la carpeta."))
             }
             defer { fclose(file) }
 
@@ -174,7 +174,7 @@ final class FTPClient: RemoteClient, @unchecked Sendable {
             let attrs = try FileManager.default.attributesOfItem(atPath: local.path)
             let total = (attrs[.size] as? NSNumber)?.int64Value ?? 0
             guard let file = fopen(local.path, "rb") else {
-                throw ZarpaFTPError.message("No se puede leer \(local.lastPathComponent).")
+                throw ZarpaFTPError.message(String(localized: "No se puede leer \(local.lastPathComponent)."))
             }
             defer { fclose(file) }
 
@@ -254,7 +254,7 @@ final class FTPClient: RemoteClient, @unchecked Sendable {
         var detail = String(cString: errorBuffer)
         if detail.isEmpty { detail = String(cString: curl_easy_strerror(code)) }
         if code == CURLE_PEER_FAILED_VERIFICATION || code == CURLE_SSL_CACERT_BADFILE || code == CURLE_SSL_CONNECT_ERROR {
-            detail += " (si confías en este servidor, activa «Aceptar certificados no válidos» en el sitio)"
+            detail += " " + String(localized: "(si confías en este servidor, activa «Aceptar certificados no válidos» en el sitio)")
         }
         return .message(detail)
     }
@@ -273,7 +273,7 @@ final class FTPClient: RemoteClient, @unchecked Sendable {
     private func runCommands(_ commands: [String]) async throws {
         // Evita inyección de comandos FTP a través de nombres con saltos de línea
         for c in commands where c.contains("\r") || c.contains("\n") {
-            throw ZarpaFTPError.message("El nombre contiene caracteres no válidos.")
+            throw ZarpaFTPError.message(String(localized: "El nombre contiene caracteres no válidos."))
         }
         try await onQueue {
             let h = try self.prepare(url: self.rootURL)

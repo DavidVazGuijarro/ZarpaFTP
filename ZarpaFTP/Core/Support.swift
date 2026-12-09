@@ -10,11 +10,11 @@ enum ExistingFilePolicy: String, CaseIterable, Identifiable {
     var id: String { rawValue }
     var title: String {
         switch self {
-        case .ask: return "Preguntar"
-        case .overwrite: return "Sobrescribir"
-        case .skip: return "Omitir"
-        case .resume: return "Reanudar si es más pequeño"
-        case .rename: return "Renombrar el nuevo"
+        case .ask: return String(localized: "Preguntar")
+        case .overwrite: return String(localized: "Sobrescribir")
+        case .skip: return String(localized: "Omitir")
+        case .resume: return String(localized: "Reanudar si es más pequeño")
+        case .rename: return String(localized: "Renombrar el nuevo")
         }
     }
 }
@@ -175,13 +175,13 @@ final class AccessManager: ObservableObject {
 
     /// Abre el selector de carpetas. Devuelve la carpeta concedida.
     @discardableResult
-    func requestAccess(startingAt url: URL? = nil, message: String = "Elige la carpeta a la que ZarpaFTP puede acceder") -> URL? {
+    func requestAccess(startingAt url: URL? = nil, message: String = String(localized: "Elige la carpeta a la que ZarpaFTP puede acceder")) -> URL? {
         let panel = NSOpenPanel()
         panel.canChooseDirectories = true
         panel.canChooseFiles = false
         panel.allowsMultipleSelection = false
         panel.directoryURL = url ?? Self.realHome
-        panel.prompt = "Conceder acceso"
+        panel.prompt = String(localized: "Conceder acceso")
         panel.message = message
         guard panel.runModal() == .OK, let chosen = panel.url else { return nil }
         if chosen.startAccessingSecurityScopedResource() { accessing.append(chosen) }

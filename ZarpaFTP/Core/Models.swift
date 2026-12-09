@@ -148,10 +148,10 @@ enum ZarpaFTPError: LocalizedError {
 
     var errorDescription: String? {
         switch self {
-        case .notConnected: return "No hay conexión con el servidor."
-        case .cancelled: return "Cancelado."
-        case .authFailed: return "Usuario o contraseña incorrectos (o clave rechazada)."
-        case .hostKeyRejected: return "Has rechazado la clave del servidor. No se ha conectado."
+        case .notConnected: return String(localized: "No hay conexión con el servidor.")
+        case .cancelled: return String(localized: "Cancelado.")
+        case .authFailed: return String(localized: "Usuario o contraseña incorrectos (o clave rechazada).")
+        case .hostKeyRejected: return String(localized: "Has rechazado la clave del servidor. No se ha conectado.")
         case .message(let m): return m
         }
     }
@@ -174,13 +174,13 @@ enum ZarpaFTPError: LocalizedError {
         if ns.domain == NSCocoaErrorDomain, !ns.localizedDescription.isEmpty { return ns.localizedDescription }
         let text = String(describing: error)
         if text.contains("ChannelError") || text.contains("NIOCore") {
-            return "El servidor ha cerrado la conexión. Comprueba que admite SFTP en este puerto (muchos hostings compartidos solo ofrecen FTP/FTPS por el puerto 21)."
+            return String(localized: "El servidor ha cerrado la conexión. Comprueba que admite SFTP en este puerto (muchos hostings compartidos solo ofrecen FTP/FTPS por el puerto 21).")
         }
         // Mensajes tipicos de SFTP/NIO, algo mas legibles
-        if text.contains("permissionDenied") { return "Permiso denegado en el servidor." }
-        if text.contains("noSuchFile") { return "El archivo o la carpeta no existe en el servidor." }
+        if text.contains("permissionDenied") { return String(localized: "Permiso denegado en el servidor.") }
+        if text.contains("noSuchFile") { return String(localized: "El archivo o la carpeta no existe en el servidor.") }
         if text.contains("connectionClosed") || text.contains("ioOnClosedChannel") || text.contains("connectionLost") {
-            return "Se ha perdido la conexión con el servidor."
+            return String(localized: "Se ha perdido la conexión con el servidor.")
         }
         if text.contains("AuthenticationFailed") || text.contains("allAuthenticationOptionsFailed") {
             return ZarpaFTPError.authFailed.errorDescription ?? "Autenticacion fallida."

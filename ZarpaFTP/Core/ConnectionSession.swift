@@ -89,11 +89,11 @@ final class ConnectionSession: ObservableObject {
         var failures: [String] = []
 
         for candidate in candidates {
-            let label = "\(candidate.protocolType.shortName) (puerto \(candidate.port))"
+            let label = String(localized: "\(candidate.protocolType.shortName) (puerto \(candidate.port))")
             // Un puerto SSH cerrado se descarta en pocos segundos en vez de esperar al timeout largo
             if candidates.count > 1, candidate.protocolType == .sftp,
                !(await Self.portOpen(candidate.host, candidate.port)) {
-                failures.append("\(label): puerto cerrado o sin respuesta")
+                failures.append(String(localized: "\(label): puerto cerrado o sin respuesta"))
                 continue
             }
             let make = Self.makeFactory(site: candidate, password: password ?? "", passphrase: passphrase ?? "",
@@ -110,8 +110,9 @@ final class ConnectionSession: ObservableObject {
                 queue.siteKey = candidate.bookmarkKey
                 queue.loadResumable()
                 if candidate.protocolType == .ftp {
-                    var note = "Conexión FTP sin cifrar: usuario y contraseña viajan en claro."
-                    if !failures.isEmpty { note += " Antes falló: " + failures.joined(separator: " · ") }
+                    var note = String(localized: "Conexión FTP sin cifrar: usuario y contraseña viajan en claro.")
+                    if !failures.isEmpty { let earlier = failures.joined(separator: " · ")
+                    note += " " + String(localized: "Antes falló: \(earlier)") }
                     securityNote = note
                 }
                 state = .connected
@@ -130,13 +131,13 @@ final class ConnectionSession: ObservableObject {
                 }
                 if ZarpaFTPError.isAuthError(error) {
                     // El servidor sí habla este protocolo: el problema son los datos de acceso
-                    state = .failed("El servidor respondió por \(label), pero rechazó el usuario o la contraseña. Revísalos.")
+                    state = .failed(String(localized: "El servidor respondió por \(label), pero rechazó el usuario o la contraseña. Revísalos."))
                     return
                 }
                 failures.append("\(label): \(ZarpaFTPError.describe(error))")
             }
         }
-        state = .failed("No se pudo conectar con ninguna combinación:\n" + failures.joined(separator: "\n"))
+        state = .failed(String(localized: "No se pudo conectar con ninguna combinación:") + "\n" + failures.joined(separator: "\n"))
     }
 
     /// Combinaciones a probar, de más a menos seguras.
@@ -221,16 +222,16 @@ final class ConnectionSession: ObservableObject {
 
     private func readPrivateKey(_ site: Site) throws -> String {
         guard let bookmark = site.keyBookmark else {
-            throw ZarpaFTPError.message("Este sitio usa clave privada pero no hay ninguna seleccionada.")
+            throw ZarpaFTPError.message(String(localized: "Este sitio usa clave privada pero no hay ninguna seleccionada."))
         }
         var stale = false
         let url = try URL(resolvingBookmarkData: bookmark, options: .withSecurityScope, relativeTo: nil, bookmarkDataIsStale: &stale)
         guard url.startAccessingSecurityScopedResource() else {
-            throw ZarpaFTPError.message("No hay permiso para leer la clave privada. Vuelve a seleccionarla en el sitio.")
+            throw ZarpaFTPError.message(String(localized: "No hay permiso para leer la clave privada. Vuelve a seleccionarla en el sitio."))
         }
         defer { url.stopAccessingSecurityScopedResource() }
         guard let text = try? String(contentsOf: url, encoding: .utf8) else {
-            throw ZarpaFTPError.message("No se pudo leer el archivo de clave privada.")
+            throw ZarpaFTPError.message(String(localized: "No se pudo leer el archivo de clave privada."))
         }
         return text
     }

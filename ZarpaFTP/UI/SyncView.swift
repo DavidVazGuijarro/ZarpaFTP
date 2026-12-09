@@ -37,8 +37,8 @@ struct SyncView: View {
 
             VStack(alignment: .leading, spacing: 4) {
                 if model.mode != .both {
-                    Toggle(model.mode == .toRemote ? "Eliminar del servidor lo que no esté en el Mac"
-                                                   : "Mover a la Papelera lo que no esté en el servidor",
+                    Toggle(model.mode == .toRemote ? String(localized: "Eliminar del servidor lo que no esté en el Mac")
+                                                   : String(localized: "Mover a la Papelera lo que no esté en el servidor"),
                            isOn: $model.deleteExtras)
                         .onChange(of: model.deleteExtras) { refresh() }
                 }
