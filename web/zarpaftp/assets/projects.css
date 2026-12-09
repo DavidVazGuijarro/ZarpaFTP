@@ -26,3 +26,5 @@ nav{display:flex;align-items:center;gap:clamp(10px,2vw,24px);font-size:14px}
 .features article,.grid .card{padding:24px;border:1px solid var(--line);border-radius:18px;background:#fff}
 .features h3,.grid h3{font-size:20px;letter-spacing:-.03em;color:var(--ink)}.features p,.grid .card p{color:var(--muted)}
 footer{color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
+img[src$="/zarpaftp.webp"]{border-radius:0}
+.hero img.appicon[src$="/zarpaftp.webp"]{box-shadow:none;filter:drop-shadow(0 5px 8px #39286528)}
