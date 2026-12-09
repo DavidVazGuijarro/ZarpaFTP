@@ -3287,59 +3287,6 @@
         }
       }
     },
-    "Token no válido.": {
-      "extractionState": "manual",
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Token no válido."
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Invalid token."
-          }
-        },
-        "ca": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Token no vàlid."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ungültiges Token."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Jeton non valide."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Token non valido."
-          }
-        },
-        "gl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Token non válido."
-          }
-        },
-        "pt-PT": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Token inválido."
-          }
-        }
-      }
-    },
     "S3 compatible (AWS, Backblaze B2, Cloudflare R2…)": {
       "extractionState": "manual",
       "localizations": {
@@ -24540,55 +24487,55 @@
         }
       }
     },
-    "Nube, Telegram e informes": {
+    "Nube e informes": {
       "extractionState": "manual",
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nube, Telegram e informes"
+            "value": "Nube e informes"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cloud, Telegram and reports"
+            "value": "Cloud and reports"
           }
         },
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Núvol, Telegram i informes"
+            "value": "Núvol i informes"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cloud, Telegram und Berichte"
+            "value": "Cloud und Berichte"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cloud, Telegram et rapports"
+            "value": "Cloud et rapports"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cloud, Telegram e report"
+            "value": "Cloud e report"
           }
         },
         "gl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nube, Telegram e informes"
+            "value": "Nube e informes"
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nuvem, Telegram e relatórios"
+            "value": "Nuvem e relatórios"
           }
         }
       }
@@ -24854,112 +24801,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "É enviada uma cópia sem cifrar do último instantâneo: escolha um serviço de confiança."
-          }
-        }
-      }
-    },
-    "Avisos por Telegram": {
-      "extractionState": "manual",
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Avisos por Telegram"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Telegram alerts"
-          }
-        },
-        "ca": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Avisos per Telegram"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Telegram-Benachrichtigungen"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Alertes Telegram"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Avvisi Telegram"
-          }
-        },
-        "gl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Avisos por Telegram"
-          }
-        },
-        "pt-PT": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Alertas por Telegram"
-          }
-        }
-      }
-    },
-    "En **Ajustes > Herramientas** puedes poner el token de un bot de Telegram y el ID de un chat. Las notificaciones del monitor, las copias y los despliegues se reenvían también ahí.": {
-      "extractionState": "manual",
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "En **Ajustes > Herramientas** puedes poner el token de un bot de Telegram y el ID de un chat. Las notificaciones del monitor, las copias y los despliegues se reenvían también ahí."
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "In **Settings > Tools** you can enter a Telegram bot token and a chat ID. Notifications from the monitor, backups and deployments are also forwarded there."
-          }
-        },
-        "ca": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "A **Ajustos > Eines** pots posar el token d'un bot de Telegram i l'ID d'un xat. Les notificacions del monitor, les còpies i els desplegaments també s'hi reenvien."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "In **Einstellungen > Werkzeuge** kannst du das Token eines Telegram-Bots und eine Chat-ID eintragen. Benachrichtigungen des Monitors, der Sicherungen und der Bereitstellungen werden auch dorthin weitergeleitet."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Dans **Réglages > Outils**, tu peux saisir le jeton d'un bot Telegram et l'ID d'un chat. Les notifications du moniteur, des sauvegardes et des déploiements y sont aussi transmises."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "In **Impostazioni > Strumenti** puoi inserire il token di un bot Telegram e l'ID di una chat. Le notifiche del monitor, dei backup e delle distribuzioni vengono inoltrate anche lì."
-          }
-        },
-        "gl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "En **Axustes > Ferramentas** podes poñer o token dun bot de Telegram e o ID dun chat. As notificacións do monitor, as copias e os despregamentos reenvíanse tamén alí."
-          }
-        },
-        "pt-PT": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Em **Definições > Ferramentas** pode indicar o token de um bot do Telegram e o ID de uma conversa. As notificações do monitor, das cópias e das implementações são também reencaminhadas para lá."
           }
         }
       }
@@ -33073,324 +32914,6 @@
         }
       }
     },
-    "Token del bot": {
-      "extractionState": "manual",
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Token del bot"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bot token"
-          }
-        },
-        "ca": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Token del bot"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bot-Token"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Jeton du bot"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Token del bot"
-          }
-        },
-        "gl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Token do bot"
-          }
-        },
-        "pt-PT": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Token do bot"
-          }
-        }
-      }
-    },
-    "ID del chat": {
-      "extractionState": "manual",
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ID del chat"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Chat ID"
-          }
-        },
-        "ca": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ID del xat"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Chat-ID"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ID du chat"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ID della chat"
-          }
-        },
-        "gl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ID do chat"
-          }
-        },
-        "pt-PT": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ID da conversa"
-          }
-        }
-      }
-    },
-    "Enviar prueba": {
-      "extractionState": "manual",
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Enviar prueba"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Send test"
-          }
-        },
-        "ca": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Enviar prova"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Test senden"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Envoyer un test"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Invia prova"
-          }
-        },
-        "gl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Enviar proba"
-          }
-        },
-        "pt-PT": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Enviar teste"
-          }
-        }
-      }
-    },
-    "ZarpaFTP: aviso de prueba": {
-      "extractionState": "manual",
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ZarpaFTP: aviso de prueba"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ZarpaFTP: test alert"
-          }
-        },
-        "ca": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ZarpaFTP: avís de prova"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ZarpaFTP: Testbenachrichtigung"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ZarpaFTP : alerte de test"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ZarpaFTP: avviso di prova"
-          }
-        },
-        "gl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ZarpaFTP: aviso de proba"
-          }
-        },
-        "pt-PT": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ZarpaFTP: aviso de teste"
-          }
-        }
-      }
-    },
-    "Enviado.": {
-      "extractionState": "manual",
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Enviado."
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sent."
-          }
-        },
-        "ca": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Enviat."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Gesendet."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Envoyé."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Inviato."
-          }
-        },
-        "gl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Enviado."
-          }
-        },
-        "pt-PT": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Enviado."
-          }
-        }
-      }
-    },
-    "Crea un bot con @BotFather, copia su token y escríbele un mensaje. Cada notificación del monitor, las copias y los despliegues se reenviará también a ese chat.": {
-      "extractionState": "manual",
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Crea un bot con @BotFather, copia su token y escríbele un mensaje. Cada notificación del monitor, las copias y los despliegues se reenviará también a ese chat."
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Create a bot with @BotFather, copy its token and send it a message. Every notification from the monitor, backups and deployments will also be forwarded to that chat."
-          }
-        },
-        "ca": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Crea un bot amb @BotFather, copia el seu token i escriu-li un missatge. Cada notificació del monitor, les còpies i els desplegaments també es reenviarà a aquest xat."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Erstelle einen Bot mit @BotFather, kopiere sein Token und schreibe ihm eine Nachricht. Jede Benachrichtigung des Monitors, der Sicherungen und der Bereitstellungen wird auch an diesen Chat weitergeleitet."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Crée un bot avec @BotFather, copie son jeton et envoie-lui un message. Chaque notification du moniteur, des sauvegardes et des déploiements sera aussi transmise à ce chat."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Crea un bot con @BotFather, copia il suo token e scrivigli un messaggio. Ogni notifica del monitor, dei backup e delle distribuzioni verrà inoltrata anche a quella chat."
-          }
-        },
-        "gl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Crea un bot con @BotFather, copia o seu token e escríbelle unha mensaxe. Cada notificación do monitor, as copias e os despregamentos reenviarase tamén a ese chat."
-          }
-        },
-        "pt-PT": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Crie um bot com o @BotFather, copie o seu token e envie-lhe uma mensagem. Cada notificação do monitor, das cópias e das implementações será também reencaminhada para essa conversa."
-          }
-        }
-      }
-    },
     "Duplicar": {
       "extractionState": "manual",
       "localizations": {
@@ -38740,6 +38263,1066 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sincronizar pastas…"
+          }
+        }
+      }
+    },
+    "Propietario": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Propietario"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Owner"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Propietari"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Besitzer"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Propriétaire"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Proprietario"
+          }
+        },
+        "gl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Propietario"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Proprietário"
+          }
+        }
+      }
+    },
+    "Grupo": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grupo"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Group"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grup"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gruppe"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Groupe"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gruppo"
+          }
+        },
+        "gl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grupo"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grupo"
+          }
+        }
+      }
+    },
+    "Otros": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Otros"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Others"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Altres"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Andere"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Autres"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Altri"
+          }
+        },
+        "gl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Outros"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Outros"
+          }
+        }
+      }
+    },
+    "No encuentro ninguna copia con ese nombre.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No encuentro ninguna copia con ese nombre."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I can't find a backup with that name."
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No trobo cap còpia amb aquest nom."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ich finde keine Sicherung mit diesem Namen."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je ne trouve aucune sauvegarde portant ce nom."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Non trovo nessun backup con quel nome."
+          }
+        },
+        "gl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Non atopo ningunha copia con ese nome."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Não encontro nenhuma cópia com esse nome."
+          }
+        }
+      }
+    },
+    "Copia iniciada.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copia iniciada."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Backup started."
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Còpia iniciada."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sicherung gestartet."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sauvegarde lancée."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Backup avviato."
+          }
+        },
+        "gl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copia iniciada."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cópia iniciada."
+          }
+        }
+      }
+    },
+    "Todas las webs funcionan.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Todas las webs funcionan."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All websites are working."
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Totes les webs funcionen."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alle Websites funktionieren."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tous les sites fonctionnent."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tutti i siti funzionano."
+          }
+        },
+        "gl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Todas as webs funcionan."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Todos os sites funcionam."
+          }
+        }
+      }
+    },
+    "%lld webs no responden.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld webs no responden."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld websites are not responding."
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld webs no responen."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld Websites antworten nicht."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld sites ne répondent pas."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld siti non rispondono."
+          }
+        },
+        "gl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld webs non responden."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld sites não respondem."
+          }
+        }
+      }
+    },
+    "Atajos de macOS": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Atajos de macOS"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS Shortcuts"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dreceres de macOS"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS-Kurzbefehle"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Raccourcis macOS"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comandi rapidi di macOS"
+          }
+        },
+        "gl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Atallos de macOS"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Atalhos do macOS"
+          }
+        }
+      }
+    },
+    "ZarpaFTP añade acciones a la app **Atajos** para que automatices tareas sin abrir la ventana.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ZarpaFTP añade acciones a la app **Atajos** para que automatices tareas sin abrir la ventana."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ZarpaFTP adds actions to the **Shortcuts** app so you can automate tasks without opening the window."
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ZarpaFTP afegeix accions a l'app **Dreceres** perquè automatitzis tasques sense obrir la finestra."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ZarpaFTP fügt der App **Kurzbefehle** Aktionen hinzu, damit du Aufgaben automatisieren kannst, ohne das Fenster zu öffnen."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ZarpaFTP ajoute des actions à l'app **Raccourcis** pour automatiser des tâches sans ouvrir la fenêtre."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ZarpaFTP aggiunge azioni all'app **Comandi rapidi** per automatizzare le attività senza aprire la finestra."
+          }
+        },
+        "gl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ZarpaFTP engade accións á app **Atallos** para que automatices tarefas sen abrir a xanela."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O ZarpaFTP adiciona ações à app **Atalhos** para automatizar tarefas sem abrir a janela."
+          }
+        }
+      }
+    },
+    "**Ejecutar una copia de seguridad**: lanza ahora la copia que elijas por su nombre.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "**Ejecutar una copia de seguridad**: lanza ahora la copia que elijas por su nombre."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "**Run a backup**: starts the backup you choose by name right now."
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "**Executar una còpia de seguretat**: llança ara la còpia que triïs pel nom."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "**Sicherung ausführen**: startet sofort die Sicherung, die du über ihren Namen wählst."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "**Lancer une sauvegarde** : démarre maintenant la sauvegarde que tu choisis par son nom."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "**Esegui un backup**: avvia subito il backup che scegli per nome."
+          }
+        },
+        "gl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "**Executar unha copia de seguridade**: lanza agora a copia que elixas polo nome."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "**Executar uma cópia de segurança**: inicia agora a cópia que escolher pelo nome."
+          }
+        }
+      }
+    },
+    "**Comprobar mis webs**: comprueba todas las webs del monitor y te dice cuántas están caídas.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "**Comprobar mis webs**: comprueba todas las webs del monitor y te dice cuántas están caídas."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "**Check my websites**: checks all the monitor's websites and tells you how many are down."
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "**Comprovar les meves webs**: comprova totes les webs del monitor i et diu quantes estan caigudes."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "**Meine Websites prüfen**: prüft alle Websites des Monitors und sagt dir, wie viele nicht erreichbar sind."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "**Vérifier mes sites** : vérifie tous les sites du moniteur et te dit combien sont en panne."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "**Controlla i miei siti**: controlla tutti i siti del monitor e ti dice quanti sono non raggiungibili."
+          }
+        },
+        "gl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "**Comprobar as miñas webs**: comproba todas as webs do monitor e díche cantas están caídas."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "**Verificar os meus sites**: verifica todos os sites do monitor e diz-lhe quantos estão em baixo."
+          }
+        }
+      }
+    },
+    "En Atajos, busca ZarpaFTP en la lista de apps para ver las acciones. Puedes ejecutarlas a una hora fija o con un atajo de teclado.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En Atajos, busca ZarpaFTP en la lista de apps para ver las acciones. Puedes ejecutarlas a una hora fija o con un atajo de teclado."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In Shortcuts, look for ZarpaFTP in the list of apps to see the actions. You can run them at a set time or with a keyboard shortcut."
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A Dreceres, cerca ZarpaFTP a la llista d'apps per veure les accions. Pots executar-les a una hora fixa o amb una drecera de teclat."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suche in Kurzbefehle in der App-Liste nach ZarpaFTP, um die Aktionen zu sehen. Du kannst sie zu einer festen Uhrzeit oder per Tastenkürzel ausführen."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dans Raccourcis, cherche ZarpaFTP dans la liste des apps pour voir les actions. Tu peux les lancer à heure fixe ou avec un raccourci clavier."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In Comandi rapidi, cerca ZarpaFTP nell'elenco delle app per vedere le azioni. Puoi eseguirle a un'ora fissa o con una scorciatoia da tastiera."
+          }
+        },
+        "gl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En Atallos, busca ZarpaFTP na lista de apps para ver as accións. Podes executalas a unha hora fixa ou cun atallo de teclado."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Em Atalhos, procure o ZarpaFTP na lista de apps para ver as ações. Pode executá-las a uma hora fixa ou com um atalho de teclado."
+          }
+        }
+      }
+    },
+    "Órbita, mi editor de código": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Órbita, mi editor de código"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Órbita, my code editor"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Órbita, el meu editor de codi"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Órbita, mein Code-Editor"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Órbita, mon éditeur de code"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Órbita, il mio editor di codice"
+          }
+        },
+        "gl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Órbita, o meu editor de código"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Órbita, o meu editor de código"
+          }
+        }
+      }
+    },
+    "También hago **Órbita**, un editor de código nativo para macOS, rápido y sin anuncios. Si programas las webs que subes con ZarpaFTP, puede que te guste.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "También hago **Órbita**, un editor de código nativo para macOS, rápido y sin anuncios. Si programas las webs que subes con ZarpaFTP, puede que te guste."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I also make **Órbita**, a native code editor for macOS: fast and ad-free. If you code the websites you upload with ZarpaFTP, you might like it."
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "També faig **Órbita**, un editor de codi natiu per a macOS, ràpid i sense anuncis. Si programes les webs que puges amb ZarpaFTP, potser t'agradarà."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ich entwickle auch **Órbita**, einen nativen Code-Editor für macOS: schnell und ohne Werbung. Wenn du die Websites programmierst, die du mit ZarpaFTP hochlädst, gefällt er dir vielleicht."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je fais aussi **Órbita**, un éditeur de code natif pour macOS, rapide et sans publicité. Si tu programmes les sites que tu envoies avec ZarpaFTP, il pourrait te plaire."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Faccio anche **Órbita**, un editor di codice nativo per macOS, veloce e senza pubblicità. Se programmi i siti che carichi con ZarpaFTP, potrebbe piacerti."
+          }
+        },
+        "gl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tamén fago **Órbita**, un editor de código nativo para macOS, rápido e sen anuncios. Se programas as webs que subes con ZarpaFTP, quizais che guste."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Também faço o **Órbita**, um editor de código nativo para macOS, rápido e sem anúncios. Se programa os sites que envia com o ZarpaFTP, talvez goste."
+          }
+        }
+      }
+    },
+    "Conocer Órbita": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conocer Órbita"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Discover Órbita"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conèixer Órbita"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Órbita entdecken"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Découvrir Órbita"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scopri Órbita"
+          }
+        },
+        "gl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Coñecer Órbita"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conhecer o Órbita"
+          }
+        }
+      }
+    },
+    "Ejecutar una copia de seguridad": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ejecutar una copia de seguridad"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Run a backup"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Executar una còpia de seguretat"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sicherung ausführen"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lancer une sauvegarde"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esegui un backup"
+          }
+        },
+        "gl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Executar unha copia de seguridade"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Executar uma cópia de segurança"
+          }
+        }
+      }
+    },
+    "Lanza ahora una copia de seguridad de ZarpaFTP.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lanza ahora una copia de seguridad de ZarpaFTP."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Starts a ZarpaFTP backup right now."
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Llança ara una còpia de seguretat de ZarpaFTP."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Startet sofort eine ZarpaFTP-Sicherung."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lance maintenant une sauvegarde ZarpaFTP."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avvia subito un backup di ZarpaFTP."
+          }
+        },
+        "gl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lanza agora unha copia de seguridade de ZarpaFTP."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inicia agora uma cópia de segurança do ZarpaFTP."
+          }
+        }
+      }
+    },
+    "Nombre de la copia": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nombre de la copia"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Backup name"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nom de la còpia"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name der Sicherung"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nom de la sauvegarde"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nome del backup"
+          }
+        },
+        "gl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nome da copia"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nome da cópia"
+          }
+        }
+      }
+    },
+    "Comprobar mis webs": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comprobar mis webs"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Check my websites"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comprovar les meves webs"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Meine Websites prüfen"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vérifier mes sites"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Controlla i miei siti"
+          }
+        },
+        "gl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comprobar as miñas webs"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verificar os meus sites"
+          }
+        }
+      }
+    },
+    "Comprueba todas las webs del monitor y dice cuántas están caídas.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comprueba todas las webs del monitor y dice cuántas están caídas."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Checks all the monitor's websites and says how many are down."
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comprova totes les webs del monitor i diu quantes estan caigudes."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prüft alle Websites des Monitors und sagt, wie viele nicht erreichbar sind."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vérifie tous les sites du moniteur et indique combien sont en panne."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Controlla tutti i siti del monitor e dice quanti non sono raggiungibili."
+          }
+        },
+        "gl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comproba todas as webs do monitor e di cantas están caídas."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verifica todos os sites do monitor e diz quantos estão em baixo."
           }
         }
       }

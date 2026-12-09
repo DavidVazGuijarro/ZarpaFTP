@@ -32,7 +32,7 @@ enum FeatureFlags {
         #endif
     }
 
-    /// 1.5.0: copias en la nube (S3, B2, R2, WebDAV), avisos por Telegram, comprobaciones extra e informes PDF.
+    /// 1.5.0: copias en la nube (S3, B2, R2, WebDAV), comprobaciones extra e informes PDF.
     static let integrationToolsInRelease = true
 
     static var integrationTools: Bool {

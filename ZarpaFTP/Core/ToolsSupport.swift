@@ -27,7 +27,6 @@ enum Notifier {
         content.sound = .default
         let request = UNNotificationRequest(identifier: id, content: content, trigger: nil)
         UNUserNotificationCenter.current().add(request, withCompletionHandler: nil)
-        TelegramAlerts.forward(title: title, body: body)
     }
 }
 
