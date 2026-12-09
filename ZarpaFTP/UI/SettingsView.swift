@@ -60,7 +60,6 @@ struct SettingsView: View {
                 Text("Las copias programadas y las comprobaciones del monitor se hacen mientras ZarpaFTP esté abierto. Con la apertura al iniciar sesión, siguen funcionando sin que tengas que acordarte.")
                     .font(.caption).foregroundStyle(.secondary)
             }
-            if FeatureFlags.integrationTools { TelegramSettings() }
             Section {
                 HStack {
                     Button("Copias de seguridad…") { openWindow(id: "backup") }
@@ -178,35 +177,4 @@ struct SettingsView: View {
 extension Notification.Name {
     /// Los Ajustes piden a la ventana activa que muestre la bienvenida.
     static let showWelcomeRequested = Notification.Name("es.davidvazguijarro.zarpaftp.showWelcome")
-}
-
-
-// MARK: - Avisos por Telegram (1.5)
-
-private struct TelegramSettings: View {
-    @State private var token = TelegramAlerts.token
-    @State private var chat = TelegramAlerts.chatID
-    @State private var result: String?
-    @State private var sending = false
-
-    var body: some View {
-        Section("Avisos por Telegram") {
-            SecureField("Token del bot", text: $token).onChange(of: token) { _, v in TelegramAlerts.token = v }
-            TextField("ID del chat", text: $chat).onChange(of: chat) { _, v in TelegramAlerts.chatID = v }
-            HStack {
-                Button("Enviar prueba") {
-                    sending = true; result = nil
-                    Task {
-                        let err = await TelegramAlerts.send(token: token, chat: chat, text: String(localized: "ZarpaFTP: aviso de prueba"))
-                        result = err ?? String(localized: "Enviado.")
-                        sending = false
-                    }
-                }
-                .disabled(token.isEmpty || chat.isEmpty || sending)
-                if let result { Text(result).font(.caption).foregroundStyle(.secondary) }
-            }
-            Text("Crea un bot con @BotFather, copia su token y escríbele un mensaje. Cada notificación del monitor, las copias y los despliegues se reenviará también a ese chat.")
-                .font(.caption).foregroundStyle(.secondary)
-        }
-    }
 }

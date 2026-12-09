@@ -3287,59 +3287,6 @@
         }
       }
     },
-    "Token no válido.": {
-      "extractionState": "manual",
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Token no válido."
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Invalid token."
-          }
-        },
-        "ca": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Token no vàlid."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ungültiges Token."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Jeton non valide."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Token non valido."
-          }
-        },
-        "gl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Token non válido."
-          }
-        },
-        "pt-PT": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Token inválido."
-          }
-        }
-      }
-    },
     "S3 compatible (AWS, Backblaze B2, Cloudflare R2…)": {
       "extractionState": "manual",
       "localizations": {
@@ -24752,55 +24699,55 @@
         }
       }
     },
-    "Nube, Telegram e informes": {
+    "Nube e informes": {
       "extractionState": "manual",
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nube, Telegram e informes"
+            "value": "Nube e informes"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cloud, Telegram and reports"
+            "value": "Cloud and reports"
           }
         },
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Núvol, Telegram i informes"
+            "value": "Núvol i informes"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cloud, Telegram und Berichte"
+            "value": "Cloud und Berichte"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cloud, Telegram et rapports"
+            "value": "Cloud et rapports"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cloud, Telegram e report"
+            "value": "Cloud e report"
           }
         },
         "gl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nube, Telegram e informes"
+            "value": "Nube e informes"
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nuvem, Telegram e relatórios"
+            "value": "Nuvem e relatórios"
           }
         }
       }
@@ -25066,112 +25013,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "É enviada uma cópia sem cifrar do último instantâneo: escolha um serviço de confiança."
-          }
-        }
-      }
-    },
-    "Avisos por Telegram": {
-      "extractionState": "manual",
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Avisos por Telegram"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Telegram alerts"
-          }
-        },
-        "ca": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Avisos per Telegram"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Telegram-Benachrichtigungen"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Alertes Telegram"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Avvisi Telegram"
-          }
-        },
-        "gl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Avisos por Telegram"
-          }
-        },
-        "pt-PT": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Alertas por Telegram"
-          }
-        }
-      }
-    },
-    "En **Ajustes > Herramientas** puedes poner el token de un bot de Telegram y el ID de un chat. Las notificaciones del monitor, las copias y los despliegues se reenvían también ahí.": {
-      "extractionState": "manual",
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "En **Ajustes > Herramientas** puedes poner el token de un bot de Telegram y el ID de un chat. Las notificaciones del monitor, las copias y los despliegues se reenvían también ahí."
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "In **Settings > Tools** you can enter a Telegram bot token and a chat ID. Notifications from the monitor, backups and deployments are also forwarded there."
-          }
-        },
-        "ca": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "A **Ajustos > Eines** pots posar el token d'un bot de Telegram i l'ID d'un xat. Les notificacions del monitor, les còpies i els desplegaments també s'hi reenvien."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "In **Einstellungen > Werkzeuge** kannst du das Token eines Telegram-Bots und eine Chat-ID eintragen. Benachrichtigungen des Monitors, der Sicherungen und der Bereitstellungen werden auch dorthin weitergeleitet."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Dans **Réglages > Outils**, tu peux saisir le jeton d'un bot Telegram et l'ID d'un chat. Les notifications du moniteur, des sauvegardes et des déploiements y sont aussi transmises."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "In **Impostazioni > Strumenti** puoi inserire il token di un bot Telegram e l'ID di una chat. Le notifiche del monitor, dei backup e delle distribuzioni vengono inoltrate anche lì."
-          }
-        },
-        "gl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "En **Axustes > Ferramentas** podes poñer o token dun bot de Telegram e o ID dun chat. As notificacións do monitor, as copias e os despregamentos reenvíanse tamén alí."
-          }
-        },
-        "pt-PT": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Em **Definições > Ferramentas** pode indicar o token de um bot do Telegram e o ID de uma conversa. As notificações do monitor, das cópias e das implementações são também reencaminhadas para lá."
           }
         }
       }
@@ -33705,324 +33546,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Esquecer"
-          }
-        }
-      }
-    },
-    "Token del bot": {
-      "extractionState": "manual",
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Token del bot"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bot token"
-          }
-        },
-        "ca": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Token del bot"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bot-Token"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Jeton du bot"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Token del bot"
-          }
-        },
-        "gl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Token do bot"
-          }
-        },
-        "pt-PT": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Token do bot"
-          }
-        }
-      }
-    },
-    "ID del chat": {
-      "extractionState": "manual",
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ID del chat"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Chat ID"
-          }
-        },
-        "ca": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ID del xat"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Chat-ID"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ID du chat"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ID della chat"
-          }
-        },
-        "gl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ID do chat"
-          }
-        },
-        "pt-PT": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ID da conversa"
-          }
-        }
-      }
-    },
-    "Enviar prueba": {
-      "extractionState": "manual",
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Enviar prueba"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Send test"
-          }
-        },
-        "ca": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Enviar prova"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Test senden"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Envoyer un test"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Invia prova"
-          }
-        },
-        "gl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Enviar proba"
-          }
-        },
-        "pt-PT": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Enviar teste"
-          }
-        }
-      }
-    },
-    "ZarpaFTP: aviso de prueba": {
-      "extractionState": "manual",
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ZarpaFTP: aviso de prueba"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ZarpaFTP: test alert"
-          }
-        },
-        "ca": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ZarpaFTP: avís de prova"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ZarpaFTP: Testbenachrichtigung"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ZarpaFTP : alerte de test"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ZarpaFTP: avviso di prova"
-          }
-        },
-        "gl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ZarpaFTP: aviso de proba"
-          }
-        },
-        "pt-PT": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ZarpaFTP: aviso de teste"
-          }
-        }
-      }
-    },
-    "Enviado.": {
-      "extractionState": "manual",
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Enviado."
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sent."
-          }
-        },
-        "ca": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Enviat."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Gesendet."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Envoyé."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Inviato."
-          }
-        },
-        "gl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Enviado."
-          }
-        },
-        "pt-PT": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Enviado."
-          }
-        }
-      }
-    },
-    "Crea un bot con @BotFather, copia su token y escríbele un mensaje. Cada notificación del monitor, las copias y los despliegues se reenviará también a ese chat.": {
-      "extractionState": "manual",
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Crea un bot con @BotFather, copia su token y escríbele un mensaje. Cada notificación del monitor, las copias y los despliegues se reenviará también a ese chat."
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Create a bot with @BotFather, copy its token and send it a message. Every notification from the monitor, backups and deployments will also be forwarded to that chat."
-          }
-        },
-        "ca": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Crea un bot amb @BotFather, copia el seu token i escriu-li un missatge. Cada notificació del monitor, les còpies i els desplegaments també es reenviarà a aquest xat."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Erstelle einen Bot mit @BotFather, kopiere sein Token und schreibe ihm eine Nachricht. Jede Benachrichtigung des Monitors, der Sicherungen und der Bereitstellungen wird auch an diesen Chat weitergeleitet."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Crée un bot avec @BotFather, copie son jeton et envoie-lui un message. Chaque notification du moniteur, des sauvegardes et des déploiements sera aussi transmise à ce chat."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Crea un bot con @BotFather, copia il suo token e scrivigli un messaggio. Ogni notifica del monitor, dei backup e delle distribuzioni verrà inoltrata anche a quella chat."
-          }
-        },
-        "gl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Crea un bot con @BotFather, copia o seu token e escríbelle unha mensaxe. Cada notificación do monitor, as copias e os despregamentos reenviarase tamén a ese chat."
-          }
-        },
-        "pt-PT": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Crie um bot com o @BotFather, copie o seu token e envie-lhe uma mensagem. Cada notificação do monitor, das cópias e das implementações será também reencaminhada para essa conversa."
           }
         }
       }

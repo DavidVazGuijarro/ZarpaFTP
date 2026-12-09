@@ -1,44 +1,6 @@
 import Foundation
 import CryptoKit
 
-// MARK: - Avisos por Telegram
-
-enum TelegramAlerts {
-    static var chatID: String {
-        get { UserDefaults.standard.string(forKey: "telegramChatID") ?? "" }
-        set { UserDefaults.standard.set(newValue, forKey: "telegramChatID") }
-    }
-    static var token: String {
-        get { Keychain.get(account: "telegram-token") ?? "" }
-        set { Keychain.set(newValue, account: "telegram-token") }
-    }
-    static var enabled: Bool { FeatureFlags.integrationTools && !chatID.isEmpty && !token.isEmpty }
-
-    /// Reenvía un aviso a Telegram (si está configurado). Nunca bloquea ni falla en voz alta.
-    static func forward(title: String, body: String) {
-        guard enabled else { return }
-        let token = token, chat = chatID
-        Task.detached { _ = await send(token: token, chat: chat, text: title + "\n" + body) }
-    }
-
-    /// Devuelve nil si salió bien, o el motivo del error.
-    static func send(token: String, chat: String, text: String) async -> String? {
-        guard let url = URL(string: "https://api.telegram.org/bot\(token)/sendMessage") else { return String(localized: "Token no válido.") }
-        var req = URLRequest(url: url, timeoutInterval: 15)
-        req.httpMethod = "POST"
-        req.setValue("application/x-www-form-urlencoded", forHTTPHeaderField: "Content-Type")
-        var comps = URLComponents()
-        comps.queryItems = [URLQueryItem(name: "chat_id", value: chat), URLQueryItem(name: "text", value: text)]
-        req.httpBody = comps.percentEncodedQuery?.data(using: .utf8)
-        do {
-            let (data, resp) = try await URLSession.shared.data(for: req)
-            if (resp as? HTTPURLResponse)?.statusCode == 200 { return nil }
-            if let obj = try? JSONSerialization.jsonObject(with: data) as? [String: Any], let d = obj["description"] as? String { return d }
-            return "HTTP \((resp as? HTTPURLResponse)?.statusCode ?? 0)"
-        } catch { return error.localizedDescription }
-    }
-}
-
 // MARK: - Destinos en la nube
 
 struct MirrorConfig: Codable, Hashable {

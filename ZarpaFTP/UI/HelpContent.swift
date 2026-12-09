@@ -246,7 +246,7 @@ enum HelpContent {
             .paragraph("Con **Servidor > Terminal SSH** (**⌥⌘T**) lanzas comandos en la carpeta actual del servidor. Cada comando es independiente: sirve para tareas rápidas, no para programas interactivos."),
             .tip("Los despliegues y la terminal necesitan SFTP. Para guardar la contraseña, actívalo en el gestor de sitios.")
         ]),
-        HelpArticle(id: "cloud", title: "Nube, Telegram e informes", symbol: "cloud", blocks: [
+        HelpArticle(id: "cloud", title: "Nube e informes", symbol: "cloud", blocks: [
             .heading("Copia en la nube"),
             .paragraph("Cada copia de seguridad puede subirse además a un servicio de almacenamiento: Amazon S3, Backblaze B2, Cloudflare R2 o cualquier servicio S3 compatible, y también WebDAV (Nextcloud, por ejemplo). Se activa dentro de cada copia, en **Copia en la nube**."),
             .list([
@@ -254,8 +254,6 @@ enum HelpContent {
                 "Las claves se guardan en el Llavero.",
                 "Se sube una copia sin cifrar de la última instantánea: elige un servicio de confianza."
             ]),
-            .heading("Avisos por Telegram"),
-            .paragraph("En **Ajustes > Herramientas** puedes poner el token de un bot de Telegram y el ID de un chat. Las notificaciones del monitor, las copias y los despliegues se reenvían también ahí."),
             .heading("Más comprobaciones del monitor"),
             .paragraph("En cada web puedes vigilar puertos TCP (por ejemplo 22 o 3306) y comprobar que el dominio tiene correo configurado: registros MX, SPF y DMARC."),
             .heading("Informe PDF"),

@@ -32,7 +32,7 @@ enum FeatureFlags {
         #endif
     }
 
-    /// 1.5.0: copias en la nube (S3, B2, R2, WebDAV), avisos por Telegram, comprobaciones extra e informes PDF.
+    /// 1.5.0: copias en la nube (S3, B2, R2, WebDAV), comprobaciones extra e informes PDF.
     static let integrationToolsInRelease = true
 
     static var integrationTools: Bool {
@@ -54,8 +54,8 @@ enum FeatureFlags {
         #endif
     }
 
-    /// Recomendación de Órbita en Ayuda. Apagado hasta que confirmes la web y la oferta.
-    static let orbitaPromoInRelease = false
+    /// Recomendación de Órbita en Ayuda. Activa desde la 1.0.0.
+    static let orbitaPromoInRelease = true
 
     static var orbitaPromo: Bool {
         #if DEBUG
