@@ -189,7 +189,17 @@ struct FilePaneView: View {
         } primaryAction: { ids in
             primaryAction(ids)
         }
-        .onDeleteCommand { confirmDelete(model.selectedItems()) }
+        // Borrar (⌫) sube a la carpeta anterior; eliminar lo seleccionado es ⌘⌫ (o Supr, ⌦).
+        .onKeyPress(keys: [.delete, .deleteForward], phases: .down) { press in
+            if press.modifiers.contains(.command) || press.key == .deleteForward {
+                let selected = model.selectedItems()
+                guard !selected.isEmpty else { return .ignored }
+                confirmDelete(selected)
+            } else {
+                model.goUp()
+            }
+            return .handled
+        }
         .onKeyPress(.space) {
             let selected = model.selectedItems()
             guard selected.count == 1, let item = selected.first, !item.isDirectory else { return .ignored }
