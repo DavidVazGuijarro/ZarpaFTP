@@ -78,6 +78,8 @@ struct MainView: View {
             PasswordPromptView(request: request) { password, passphrase in
                 passwordRequest = nil
                 guard let password else { return }
+                // La contraseña escrita se guarda en el Llavero para no volver a pedirla.
+                if request.site.savePassword, !password.isEmpty { Keychain.setPassword(password, for: request.site) }
                 Task { await session.connect(request.site, password: password, passphrase: passphrase) }
             }
         }
