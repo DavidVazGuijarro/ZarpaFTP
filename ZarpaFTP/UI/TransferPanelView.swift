@@ -203,5 +203,6 @@ struct ConflictSheet: View {
         .padding(20)
         .frame(width: 460)
         .interactiveDismissDisabled()
+        .onDisappear { request.resolve(.skip, false) }
     }
 }

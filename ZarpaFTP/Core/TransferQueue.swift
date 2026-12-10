@@ -347,7 +347,16 @@ final class TransferQueue: ObservableObject {
         if let c = idleClients.popLast() { return c }
         guard let makeClient else { throw ZarpaFTPError.notConnected }
         let c = makeClient()
-        _ = try await c.connect()
+        // Sin límite de espera, una conexión que no responde dejaba la cola parada para siempre.
+        try await withThrowingTaskGroup(of: Void.self) { group in
+            group.addTask { _ = try await c.connect() }
+            group.addTask {
+                try await Task.sleep(nanoseconds: 30_000_000_000)
+                throw ZarpaFTPError.message(String(localized: "El servidor no responde al abrir otra conexión. Baja las transferencias en paralelo en Ajustes."))
+            }
+            try await group.next()
+            group.cancelAll()
+        }
         return c
     }
 
@@ -445,9 +454,12 @@ final class TransferQueue: ObservableObject {
             // Un solo diálogo a la vez
             while pendingConflict != nil { try? await Task.sleep(nanoseconds: 150_000_000) }
             if let sticky = stickyDecision { return sticky }
+            var answered = false
             return await withCheckedContinuation { (cont: CheckedContinuation<ConflictDecision, Never>) in
                 pendingConflict = ConflictRequest(fileName: name, direction: direction,
                                                   localSize: localSize, remoteSize: remoteSize) { [weak self] decision, applyToAll in
+                    guard !answered else { return }
+                    answered = true
                     if applyToAll { self?.stickyDecision = decision }
                     self?.pendingConflict = nil
                     cont.resume(returning: decision)
