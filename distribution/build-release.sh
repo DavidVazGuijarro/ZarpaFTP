@@ -14,8 +14,12 @@ if security find-identity -v -p codesigning | grep -q "ZarpaFTP Local Signing"; 
 else
   echo "Firma ad-hoc: macOS volverá a pedir permisos tras cada compilación. Para evitarlo: ./distribution/crear-firma-local.sh"
 fi
+# Versión y compilación opcionales (las pone release.sh): ZARPAFTP_VERSION=1.0.1 ZARPAFTP_BUILD=2
+EXTRA=()
+[ -n "${ZARPAFTP_VERSION:-}" ] && EXTRA+=("MARKETING_VERSION=$ZARPAFTP_VERSION")
+[ -n "${ZARPAFTP_BUILD:-}" ] && EXTRA+=("CURRENT_PROJECT_VERSION=$ZARPAFTP_BUILD")
 ./distribution/xcodebuild-barra.sh -project ZarpaFTP.xcodeproj -scheme ZarpaFTP -configuration Release -derivedDataPath build \
-  CODE_SIGN_IDENTITY="-" CODE_SIGNING_REQUIRED=YES DEVELOPMENT_TEAM="" build
+  CODE_SIGN_IDENTITY="-" CODE_SIGNING_REQUIRED=YES DEVELOPMENT_TEAM="" ${EXTRA[@]+"${EXTRA[@]}"} build
 APP=build/Build/Products/Release/ZarpaFTP.app
 if [ -n "$SIGN" ] && [ -d "$APP" ]; then
   codesign --force --deep --options runtime --timestamp=none --sign "$SIGN" \
