@@ -5,13 +5,21 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 # Se borra todo salvo la memoria de la barra de progreso
 mkdir -p build && find build -mindepth 1 -maxdepth 1 ! -name .pasos -exec rm -rf {} +
-IDENTITY="-"
+# Siempre se compila con firma ad-hoc (con una identidad real, Xcode exigiría un equipo de desarrollo también para las
+# librerías) y después se vuelve a firmar la app con la firma propia, si existe.
+SIGN=""
 if security find-identity -v -p codesigning | grep -q "ZarpaFTP Local Signing"; then
-  IDENTITY="ZarpaFTP Local Signing"
+  SIGN="ZarpaFTP Local Signing"
   echo "Firmando con «ZarpaFTP Local Signing» (los permisos de macOS se conservan entre compilaciones)."
 else
   echo "Firma ad-hoc: macOS volverá a pedir permisos tras cada compilación. Para evitarlo: ./distribution/crear-firma-local.sh"
 fi
 ./distribution/xcodebuild-barra.sh -project ZarpaFTP.xcodeproj -scheme ZarpaFTP -configuration Release -derivedDataPath build \
-  CODE_SIGN_IDENTITY="$IDENTITY" CODE_SIGNING_REQUIRED=YES DEVELOPMENT_TEAM="" build
+  CODE_SIGN_IDENTITY="-" CODE_SIGNING_REQUIRED=YES DEVELOPMENT_TEAM="" build
+APP=build/Build/Products/Release/ZarpaFTP.app
+if [ -n "$SIGN" ] && [ -d "$APP" ]; then
+  codesign --force --deep --options runtime --timestamp=none --sign "$SIGN" \
+    --entitlements ZarpaFTP/Support/ZarpaFTP.entitlements "$APP"
+  codesign --verify --deep --strict "$APP" && echo "Firmada con «$SIGN»."
+fi
 [ -d build/Build/Products/Release/ZarpaFTP.app ] && echo "Compilado: build/Build/Products/Release/ZarpaFTP.app"
