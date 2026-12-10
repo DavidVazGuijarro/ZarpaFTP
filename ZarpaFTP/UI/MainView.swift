@@ -150,6 +150,7 @@ struct PasswordRequest: Identifiable {
 @MainActor
 struct QuickConnectBar: View {
     @ObservedObject var session: ConnectionSession
+    @EnvironmentObject private var sites: SiteStore
     var onOpenSites: () -> Void
     var connectSite: (Site) -> Void
 
@@ -177,6 +178,19 @@ struct QuickConnectBar: View {
 
     var body: some View {
         HStack(spacing: 8) {
+            Menu {
+                let recent = Array(sites.sites.sorted { ($0.lastUsed ?? .distantPast) > ($1.lastUsed ?? .distantPast) }.prefix(10))
+                if recent.isEmpty { Text("Aún no tienes sitios guardados") }
+                ForEach(recent) { site in
+                    Button(site.username.isEmpty ? site.host : "\(site.username)@\(site.host)") { connectSite(site) }
+                }
+            } label: {
+                Label("Recientes", systemImage: "clock.arrow.circlepath")
+            }
+            .menuStyle(.borderlessButton)
+            .fixedSize()
+            .help("Conexiones anteriores")
+
             Picker("Protocolo", selection: $proto) {
                 ForEach(SiteProtocol.allCases) { Text($0.title).tag($0) }
             }
@@ -232,12 +246,15 @@ struct QuickConnectBar: View {
     }
 
     private func quickConnect() {
-        let site = makeSite()
+        // Se guarda como sitio (sin duplicar) para que aparezca en Recientes y no pida la contraseña otra vez.
+        let site = saveAsSite()
         Last.save(proto: proto, host: site.host, user: user, port: port, password: password)
-        Task { await session.connect(site, password: password, passphrase: nil) }
+        let secret = password.isEmpty ? Keychain.password(for: site) : password
+        Task { await session.connect(site, password: secret, passphrase: nil) }
     }
 
-    private func saveAsSite() {
+    @discardableResult
+    private func saveAsSite() -> Site {
         var site = makeSite()
         // Si ya hay un sitio igual se actualiza en vez de crear otro.
         if let same = SiteStore.shared.sites.first(where: { $0.host == site.host && $0.username == site.username && $0.protocolType == site.protocolType && $0.port == site.port }) {
@@ -246,6 +263,7 @@ struct QuickConnectBar: View {
         }
         SiteStore.shared.upsert(site)
         if !password.isEmpty { Keychain.setPassword(password, for: site) }
+        return site
     }
 }
 

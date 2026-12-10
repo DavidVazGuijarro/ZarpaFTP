@@ -1,6 +1,7 @@
 import Foundation
 import SwiftUI
 import Network
+import Combine
 import UniformTypeIdentifiers
 
 struct HostKeyPrompt: Identifiable {
@@ -44,6 +45,10 @@ final class ConnectionSession: ObservableObject {
     private var factory: (() -> RemoteClient)?
     private let settings = AppSettings.shared
     private let access = AccessManager.shared
+    private var bag = Set<AnyCancellable>()
+
+    private static let lastLocalKey = "zarpaftp.lastLocalPath"
+    private static func lastRemoteKey(_ site: Site) -> String { "zarpaftp.lastRemotePath.\(site.id.uuidString)" }
 
     init() {
         local = BrowserModel(side: .local, startPath: AccessManager.realHome.path)
@@ -52,7 +57,22 @@ final class ConnectionSession: ObservableObject {
             self?.local.reload()
             self?.remote.reload()
         }
-        local.navigate(to: AccessManager.realHome.path)
+        var startLocal = AccessManager.realHome.path
+        if let saved = UserDefaults.standard.string(forKey: Self.lastLocalKey) {
+            var isDir: ObjCBool = false
+            if FileManager.default.fileExists(atPath: saved, isDirectory: &isDir), isDir.boolValue,
+               FileManager.default.isReadableFile(atPath: saved) { startLocal = saved }
+        }
+        local.navigate(to: startLocal)
+
+        // Se recuerdan las carpetas abiertas para volver a ellas la próxima vez.
+        local.$path.dropFirst().sink { path in
+            UserDefaults.standard.set(path, forKey: Self.lastLocalKey)
+        }.store(in: &bag)
+        remote.$path.dropFirst().sink { [weak self] path in
+            guard let self, self.state == .connected, let site = self.site, path != "/" else { return }
+            UserDefaults.standard.set(path, forKey: Self.lastRemoteKey(site))
+        }.store(in: &bag)
     }
 
     var isConnected: Bool { state == .connected }
@@ -117,9 +137,17 @@ final class ConnectionSession: ObservableObject {
                     note += " " + String(localized: "Antes falló: \(earlier)") }
                     securityNote = note
                 }
+                let savedRemote = UserDefaults.standard.string(forKey: Self.lastRemoteKey(candidate))
                 state = .connected
                 remote.reset()
                 remote.navigate(to: start)
+                SiteStore.shared.markUsed(candidate.id)
+                // Vuelve a la carpeta donde se estaba, si sigue existiendo.
+                if let savedRemote, savedRemote != start {
+                    Task { [weak self] in
+                        if (try? await primary.list(savedRemote)) != nil { self?.remote.navigate(to: savedRemote) }
+                    }
+                }
                 return
             } catch {
                 await primary.disconnect()

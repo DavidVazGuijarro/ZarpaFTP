@@ -58,6 +58,8 @@ struct Site: Identifiable, Codable, Hashable {
     var keyDisplayName: String?
     var initialRemotePath = ""
     var acceptInvalidCertificates = false
+    /// Última vez que se conectó (para la lista de recientes).
+    var lastUsed: Date?
 
     var displayName: String { name.isEmpty ? (host.isEmpty ? String(localized: "Sitio sin nombre") : host) : name }
 }
@@ -177,6 +179,12 @@ final class SiteStore: ObservableObject {
     func remove(_ site: Site) {
         Keychain.deleteAll(for: site)
         sites.removeAll { $0.id == site.id }
+        save()
+    }
+
+    func markUsed(_ id: UUID) {
+        guard let i = sites.firstIndex(where: { $0.id == id }) else { return }
+        sites[i].lastUsed = Date()
         save()
     }
 
