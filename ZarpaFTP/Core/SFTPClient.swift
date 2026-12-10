@@ -266,6 +266,11 @@ actor SFTPRemoteClient: RemoteClient {
         } catch SFTPError.errorStatus(let status) where status.errorCode == .noSuchFile || String(describing: status.errorCode).lowercased() == "eof" {
             // Algunos servidores contestan «EOF» en lugar de «no existe» cuando el archivo todavía no está.
             return nil
+        } catch {
+            // Otras formas de decir «no existe» según el servidor (por ejemplo EOF en un archivo todavía nuevo).
+            let text = String(describing: error).lowercased()
+            if text.contains("eof") || text.contains("nosuchfile") { return nil }
+            throw error
         }
     }
 
