@@ -189,47 +189,10 @@ struct FilePaneView: View {
         } primaryAction: { ids in
             primaryAction(ids)
         }
-        // Borrar (⌫) sube a la carpeta anterior; eliminar lo seleccionado es ⌘⌫ (o Supr, ⌦).
-        .onKeyPress(keys: [.delete, .deleteForward], phases: .down) { press in
-            if press.modifiers.contains(.command) || press.key == .deleteForward {
-                let selected = model.selectedItems()
-                guard !selected.isEmpty else { return .ignored }
-                confirmDelete(selected)
-            } else {
-                model.goUp()
-            }
-            return .handled
-        }
-        // Atajos como en FileZilla: F2 renombrar, F4 editar (remoto), F5 recargar, Intro abrir/transferir.
+        // Atajos de teclado de los paneles (configurables en Ajustes > Atajos; por defecto como en FileZilla).
         .onKeyPress(phases: .down) { press in
-            let code = press.characters.unicodeScalars.first?.value ?? 0
-            switch code {
-            case 0xF705:   // F2
-                let sel = model.selectedItems()
-                guard sel.count == 1, let item = sel.first else { return .ignored }
-                promptRename(item)
-                return .handled
-            case 0xF707:   // F4
-                let sel = model.selectedItems()
-                guard isRemote, sel.count == 1, let item = sel.first, !item.isDirectory else { return .ignored }
-                session.editRemote(item, chooseApp: false)
-                return .handled
-            case 0xF708:   // F5
-                model.reload()
-                return .handled
-            default:
-                if press.key == .return, press.modifiers.isEmpty, !model.selection.isEmpty {
-                    primaryAction(model.selection)
-                    return .handled
-                }
-                return .ignored
-            }
-        }
-        .onKeyPress(.space) {
-            let selected = model.selectedItems()
-            guard selected.count == 1, let item = selected.first, !item.isDirectory else { return .ignored }
-            session.preview(item, isRemote: isRemote)
-            return .handled
+            guard let combo = Shortcut.from(press), let action = ShortcutStore.shared.paneAction(for: combo) else { return .ignored }
+            return performPaneAction(action)
         }
         .onDrop(of: acceptedDropTypes, isTargeted: $dropTargeted, perform: handleDrop)
         .overlay {
@@ -289,6 +252,34 @@ struct FilePaneView: View {
                 confirmDelete(items)
             }
         }
+    }
+
+    private func performPaneAction(_ action: ShortcutAction) -> KeyPress.Result {
+        let selected = model.selectedItems()
+        switch action {
+        case .parentFolder:
+            model.goUp()
+        case .deleteSelection, .deleteSelectionAlt:
+            guard !selected.isEmpty else { return .ignored }
+            confirmDelete(selected)
+        case .rename:
+            guard selected.count == 1, let item = selected.first else { return .ignored }
+            promptRename(item)
+        case .editRemote:
+            guard isRemote, selected.count == 1, let item = selected.first, !item.isDirectory else { return .ignored }
+            session.editRemote(item, chooseApp: false)
+        case .reloadPane:
+            model.reload()
+        case .openOrTransfer:
+            guard !model.selection.isEmpty else { return .ignored }
+            primaryAction(model.selection)
+        case .preview:
+            guard selected.count == 1, let item = selected.first, !item.isDirectory else { return .ignored }
+            session.preview(item, isRemote: isRemote)
+        default:
+            return .ignored
+        }
+        return .handled
     }
 
     private func primaryAction(_ ids: Set<FileItem.ID>) {

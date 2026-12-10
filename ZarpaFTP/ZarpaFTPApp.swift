@@ -97,7 +97,7 @@ struct AppCommands: Commands {
 
         CommandGroup(replacing: .help) {
             Button("Ayuda de ZarpaFTP") { openWindow(id: "help") }
-                .keyboardShortcut("?", modifiers: .command)
+                .shortcut(.help)
             Button("Bienvenida…") {
                 NotificationCenter.default.post(name: .showWelcomeRequested, object: nil)
             }
@@ -110,61 +110,61 @@ struct AppCommands: Commands {
 
         CommandMenu("Conexión") {
             Button("Gestor de sitios…") { session?.showSiteManager = true }
-                .keyboardShortcut("k", modifiers: .command)
+                .shortcut(.siteManager)
                 .disabled(session == nil)
             Button("Desconectar") { Task { await session?.disconnect() } }
-                .keyboardShortcut("d", modifiers: [.command, .option])
+                .shortcut(.disconnect)
                 .disabled(session == nil || session?.state == .disconnected)
         }
 
         if FeatureFlags.proTools {
             CommandMenu("Herramientas") {
                 Button("Copias de seguridad…") { openWindow(id: "backup") }
-                    .keyboardShortcut("b", modifiers: [.command, .option])
+                    .shortcut(.backups)
                 Button("Monitor de webs…") { openWindow(id: "monitor") }
-                    .keyboardShortcut("m", modifiers: [.command, .option])
+                    .shortcut(.monitor)
             }
         }
 
         if FeatureFlags.workflowTools {
             CommandMenu("Flujo de trabajo") {
                 Button("Nueva pestaña") { NSApp.sendAction(NSSelectorFromString("newWindowForTab:"), to: nil, from: nil) }
-                    .keyboardShortcut("t", modifiers: .command)
+                    .shortcut(.newTab)
                 Button("Buscar en el servidor…") { session?.showSearch = true }
-                    .keyboardShortcut("f", modifiers: [.command, .option])
+                    .shortcut(.search)
                     .disabled(session?.isConnected != true)
                 Divider()
                 Button("Carpetas vigiladas…") { openWindow(id: "watch") }
-                    .keyboardShortcut("w", modifiers: [.command, .option])
+                    .shortcut(.watch)
             }
         }
 
         if FeatureFlags.deployTools {
             CommandMenu("Servidor") {
                 Button("Despliegues…") { openWindow(id: "deploy") }
-                    .keyboardShortcut("p", modifiers: [.command, .option])
+                    .shortcut(.deploy)
                 Button("Terminal SSH…") { session?.showTerminal = true }
-                    .keyboardShortcut("t", modifiers: [.command, .option])
+                    .shortcut(.terminal)
                     .disabled(session?.isConnected != true)
             }
         }
 
         CommandMenu("Archivos") {
             Button("Subir seleccionados") { session?.uploadSelected() }
-                .keyboardShortcut("u", modifiers: .command)
+                .shortcut(.upload)
                 .disabled(session?.isConnected != true)
             Button("Descargar seleccionados") { session?.downloadSelected() }
-                .keyboardShortcut("d", modifiers: .command)
+                .shortcut(.download)
                 .disabled(session?.isConnected != true)
             Divider()
             Button("Sincronizar carpetas…") { session?.showSync = true }
-                .keyboardShortcut("s", modifiers: [.command, .option])
+                .shortcut(.sync)
                 .disabled(session?.isConnected != true)
             Button("Actualizar") {
                 session?.local.reload()
                 session?.remote.reload()
             }
-            .keyboardShortcut("r", modifiers: .command)
+            .shortcut(.refreshAll)
             .disabled(session == nil)
         }
     }

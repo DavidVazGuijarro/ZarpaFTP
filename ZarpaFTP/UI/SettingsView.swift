@@ -15,6 +15,7 @@ struct SettingsView: View {
                 tools.tabItem { Label("Herramientas", systemImage: "wrench.and.screwdriver") }
             }
             security.tabItem { Label("Seguridad", systemImage: "lock.shield") }
+            ShortcutsSettingsView().tabItem { Label("Atajos", systemImage: "keyboard") }
         }
         .frame(width: 560, height: 460)
         .tint(settings.theme.color)
