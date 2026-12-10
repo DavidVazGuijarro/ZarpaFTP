@@ -200,6 +200,31 @@ struct FilePaneView: View {
             }
             return .handled
         }
+        // Atajos como en FileZilla: F2 renombrar, F4 editar (remoto), F5 recargar, Intro abrir/transferir.
+        .onKeyPress(phases: .down) { press in
+            let code = press.characters.unicodeScalars.first?.value ?? 0
+            switch code {
+            case 0xF705:   // F2
+                let sel = model.selectedItems()
+                guard sel.count == 1, let item = sel.first else { return .ignored }
+                promptRename(item)
+                return .handled
+            case 0xF707:   // F4
+                let sel = model.selectedItems()
+                guard isRemote, sel.count == 1, let item = sel.first, !item.isDirectory else { return .ignored }
+                session.editRemote(item, chooseApp: false)
+                return .handled
+            case 0xF708:   // F5
+                model.reload()
+                return .handled
+            default:
+                if press.key == .return, press.modifiers.isEmpty, !model.selection.isEmpty {
+                    primaryAction(model.selection)
+                    return .handled
+                }
+                return .ignored
+            }
+        }
         .onKeyPress(.space) {
             let selected = model.selectedItems()
             guard selected.count == 1, let item = selected.first, !item.isDirectory else { return .ignored }
