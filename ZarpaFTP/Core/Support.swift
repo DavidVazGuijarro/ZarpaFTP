@@ -27,6 +27,8 @@ final class AppSettings: ObservableObject {
 
     @Published var parallelTransfers: Int { didSet { defaults.set(parallelTransfers, forKey: "parallelTransfers") } }
     @Published var existingFilePolicy: ExistingFilePolicy { didSet { defaults.set(existingFilePolicy.rawValue, forKey: "existingFilePolicy") } }
+    /// Editor para los archivos del servidor: "" = el del sistema, "orbita" = Órbita, otra cosa = ruta de una aplicación.
+    @Published var editorChoice: String { didSet { defaults.set(editorChoice, forKey: "editorChoice") } }
     @Published var showHiddenFiles: Bool { didSet { defaults.set(showHiddenFiles, forKey: "showHiddenFiles") } }
     @Published var confirmDelete: Bool { didSet { defaults.set(confirmDelete, forKey: "confirmDelete") } }
     @Published var preserveModificationDates: Bool { didSet { defaults.set(preserveModificationDates, forKey: "preserveDates") } }
@@ -88,6 +90,7 @@ final class AppSettings: ObservableObject {
         let n = defaults.integer(forKey: "parallelTransfers")
         parallelTransfers = n == 0 ? 2 : min(max(n, 1), 8)
         existingFilePolicy = ExistingFilePolicy(rawValue: defaults.string(forKey: "existingFilePolicy") ?? "") ?? .ask
+        editorChoice = defaults.string(forKey: "editorChoice") ?? ""
         showHiddenFiles = defaults.bool(forKey: "showHiddenFiles")
         confirmDelete = defaults.object(forKey: "confirmDelete") as? Bool ?? true
         preserveModificationDates = defaults.object(forKey: "preserveDates") as? Bool ?? true
@@ -332,5 +335,24 @@ enum DragState {
     static func clear() {
         localURLs = []
         remoteItems = []
+    }
+}
+
+
+// MARK: - Editor para archivos remotos
+
+enum EditorApps {
+    static let orbitaBundleID = "es.davidvazguijarro.orbita"
+
+    /// Órbita, si está instalada en este Mac.
+    static var orbita: URL? { NSWorkspace.shared.urlForApplication(withBundleIdentifier: orbitaBundleID) }
+
+    /// Aplicación elegida en Ajustes (nil = la predeterminada del sistema para ese tipo de archivo).
+    @MainActor static func preferredAppURL() -> URL? {
+        let choice = AppSettings.shared.editorChoice
+        if choice.isEmpty { return nil }
+        if choice == "orbita" { return orbita }   // si ya no está instalada, se usa la del sistema
+        let url = URL(fileURLWithPath: choice)
+        return FileManager.default.fileExists(atPath: url.path) ? url : nil
     }
 }

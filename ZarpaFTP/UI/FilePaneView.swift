@@ -194,6 +194,13 @@ struct FilePaneView: View {
             guard let combo = Shortcut.from(press), let action = ShortcutStore.shared.paneAction(for: combo) else { return .ignored }
             return performPaneAction(action)
         }
+        // En macOS, la tabla convierte ⌫ y ⌦ en una orden de "borrar" que no siempre llega como pulsación de tecla.
+        // Se lee la tecla real del evento y se resuelve con el mismo atajo configurable (⌫ = carpeta anterior, ⌦ = eliminar).
+        .onDeleteCommand {
+            guard let event = NSApp.currentEvent, event.type == .keyDown,
+                  let combo = Shortcut.from(event), let action = ShortcutStore.shared.paneAction(for: combo) else { return }
+            _ = performPaneAction(action)
+        }
         .onDrop(of: acceptedDropTypes, isTargeted: $dropTargeted, perform: handleDrop)
         .overlay {
             if dropTargeted {
@@ -226,6 +233,9 @@ struct FilePaneView: View {
                 }
                 if isRemote && !item.isDirectory {
                     Button("Editar", systemImage: "square.and.pencil") { session.editRemote(item, chooseApp: false) }
+                    if let orbita = EditorApps.orbita {
+                        Button("Editar con Órbita", systemImage: "square.and.pencil") { session.editRemote(item, chooseApp: false, appURL: orbita) }
+                    }
                     Button("Editar con…", systemImage: "square.and.pencil") { session.editRemote(item, chooseApp: true) }
                 }
                 Button("Renombrar…", systemImage: "pencil") { promptRename(item) }

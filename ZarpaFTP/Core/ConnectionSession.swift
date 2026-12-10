@@ -348,10 +348,10 @@ extension ConnectionSession {
     }
 
     /// Abre un archivo remoto en un editor y lo vuelve a subir cuando se guarda.
-    func editRemote(_ item: FileItem, chooseApp: Bool) {
+    func editRemote(_ item: FileItem, chooseApp: Bool, appURL given: URL? = nil) {
         guard isConnected, !item.isDirectory else { return }
-        var appURL: URL?
-        if chooseApp {
+        var appURL: URL? = given ?? (chooseApp ? nil : EditorApps.preferredAppURL())
+        if chooseApp && given == nil {
             let panel = NSOpenPanel()
             panel.canChooseFiles = true
             panel.canChooseDirectories = false

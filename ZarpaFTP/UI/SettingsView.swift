@@ -1,4 +1,5 @@
 import SwiftUI
+import UniformTypeIdentifiers
 
 struct SettingsView: View {
     @EnvironmentObject private var settings: AppSettings
@@ -86,6 +87,26 @@ struct SettingsView: View {
         .formStyle(.grouped)
     }
 
+    /// Nombre de la aplicación elegida a mano (si no es Órbita ni la del sistema).
+    private var customEditorName: String? {
+        let c = settings.editorChoice
+        guard !c.isEmpty, c != "orbita" else { return nil }
+        return URL(fileURLWithPath: c).deletingPathExtension().lastPathComponent
+    }
+
+    private var editorSelection: Binding<String> {
+        Binding(get: { settings.editorChoice }, set: { value in
+            guard value == "__choose__" else { settings.editorChoice = value; return }
+            let panel = NSOpenPanel()
+            panel.canChooseFiles = true
+            panel.canChooseDirectories = false
+            panel.allowedContentTypes = [.application]
+            panel.directoryURL = URL(fileURLWithPath: "/Applications")
+            panel.message = String(localized: "Elige la aplicación con la que editar el archivo")
+            if panel.runModal() == .OK, let url = panel.url { settings.editorChoice = url.path }
+        })
+    }
+
     private var transfers: some View {
         Form {
             Stepper(value: $settings.parallelTransfers, in: 1...8) {
@@ -95,6 +116,16 @@ struct SettingsView: View {
                 ForEach(ExistingFilePolicy.allCases) { Text($0.title).tag($0) }
             }
             Toggle("Conservar la fecha de modificación al descargar", isOn: $settings.preserveModificationDates)
+            Section("Editar archivos del servidor") {
+                Picker("Editor", selection: editorSelection) {
+                    Text("Predeterminado del sistema").tag("")
+                    if EditorApps.orbita != nil { Text("Órbita").tag("orbita") }
+                    if let other = customEditorName { Text(other).tag(settings.editorChoice) }
+                    Text("Otra aplicación…").tag("__choose__")
+                }
+                Text("«Editar» en el menú del botón derecho usa este editor. Los cambios se vuelven a subir al guardar.")
+                    .font(.caption).foregroundStyle(.secondary)
+            }
             Section("Límite de velocidad") {
                 LabeledContent("Subida") {
                     HStack(spacing: 6) {
