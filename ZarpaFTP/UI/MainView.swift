@@ -238,7 +238,12 @@ struct QuickConnectBar: View {
     }
 
     private func saveAsSite() {
-        let site = makeSite()
+        var site = makeSite()
+        // Si ya hay un sitio igual se actualiza en vez de crear otro.
+        if let same = SiteStore.shared.sites.first(where: { $0.host == site.host && $0.username == site.username && $0.protocolType == site.protocolType && $0.port == site.port }) {
+            site.id = same.id
+            site.name = same.name
+        }
         SiteStore.shared.upsert(site)
         if !password.isEmpty { Keychain.setPassword(password, for: site) }
     }

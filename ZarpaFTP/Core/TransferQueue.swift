@@ -58,7 +58,7 @@ final class TransferJob: ObservableObject, Identifiable {
         /// Se puede quitar de la lista con "Limpiar" (los fallidos se conservan para reintentar).
         var isClearable: Bool {
             switch self {
-            case .done, .cancelled, .skipped: return true
+            case .done, .cancelled, .skipped, .failed: return true
             default: return false
             }
         }
@@ -268,6 +268,8 @@ final class TransferQueue: ObservableObject {
 
     func cancelAll() {
         for job in jobs { cancel(job) }
+        // Si había un diálogo de conflicto abierto, se resuelve como «omitir» para que los trabajos en espera terminen.
+        if let conflict = pendingConflict { conflict.resolve(.skip, true) }
     }
 
     func retry(_ job: TransferJob) {
@@ -283,6 +285,8 @@ final class TransferQueue: ObservableObject {
 
     func clearFinished() {
         jobs.removeAll { $0.state.isClearable }
+        updateBadge()
+        persist()
     }
 
     func reset() {
@@ -355,7 +359,9 @@ final class TransferQueue: ObservableObject {
         switch job.direction {
         case .upload:
             if let existing = try await client.fileSize(remotePath) {
+                if job.cancelFlag.isSet { throw ZarpaFTPError.cancelled }
                 let decision = await resolve(job, localSize: job.total, remoteSize: existing)
+                if job.cancelFlag.isSet { throw ZarpaFTPError.cancelled }
                 switch decision {
                 case .skip:
                     job.state = .skipped(String(localized: "Ya existe"))

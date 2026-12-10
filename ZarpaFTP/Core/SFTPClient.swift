@@ -263,14 +263,24 @@ actor SFTPRemoteClient: RemoteClient {
         do {
             let attrs = try await sftp.getAttributes(at: path)
             return Int64(attrs.size ?? 0)
-        } catch SFTPError.errorStatus(let status) where status.errorCode == .noSuchFile || String(describing: status.errorCode).lowercased() == "eof" {
-            // Algunos servidores contestan «EOF» en lugar de «no existe» cuando el archivo todavía no está.
-            return nil
+        } catch let status as SFTPMessage.Status {
+            return try Self.missingOrThrow(status)
+        } catch SFTPError.errorStatus(let status) {
+            return try Self.missingOrThrow(status)
         } catch {
             // Otras formas de decir «no existe» según el servidor (por ejemplo EOF en un archivo todavía nuevo).
             let text = String(describing: error).lowercased()
             if text.contains("eof") || text.contains("nosuchfile") { return nil }
             throw error
+        }
+    }
+
+    /// Muchos hostings contestan «EOF» o «failure» en vez de «no existe» al consultar un archivo nuevo.
+    /// Solo una conexión caída es un error de verdad.
+    private static func missingOrThrow(_ status: SFTPMessage.Status) throws -> Int64? {
+        switch status.errorCode {
+        case .noConnection, .connectionLost: throw status
+        default: return nil
         }
     }
 

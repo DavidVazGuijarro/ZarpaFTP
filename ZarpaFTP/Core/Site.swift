@@ -138,7 +138,23 @@ final class SiteStore: ObservableObject {
     private func load() {
         guard let data = try? Data(contentsOf: fileURL),
               let decoded = try? JSONDecoder().decode([Site].self, from: data) else { return }
-        sites = decoded
+        // Limpia duplicados idénticos (mismo servidor, usuario, protocolo y puerto) creados al pulsar «+» varias veces.
+        var seen: [String: Site] = [:]
+        var unique: [Site] = []
+        var changed = false
+        for site in decoded {
+            let key = "\(site.protocolType.rawValue)|\(site.host)|\(site.port)|\(site.username)|\(site.name)"
+            if let kept = seen[key] {
+                if Keychain.password(for: kept) == nil, let pw = Keychain.password(for: site) { Keychain.setPassword(pw, for: kept) }
+                Keychain.deleteAll(for: site)
+                changed = true
+            } else {
+                seen[key] = site
+                unique.append(site)
+            }
+        }
+        sites = unique
+        if changed { save() }
     }
 
     private func save() {
