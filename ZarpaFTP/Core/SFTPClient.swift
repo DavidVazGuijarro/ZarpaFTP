@@ -350,7 +350,9 @@ actor SFTPRemoteClient: RemoteClient {
 
         var flags: SFTPOpenFileFlags = [.write, .create]
         if offset == 0 { flags.insert(.truncate) }
-        let file = try await sftp.openFile(filePath: remote, flags: flags)
+        let file: SFTPFile
+        do { file = try await sftp.openFile(filePath: remote, flags: flags) }
+        catch { throw Self.readable(error, step: "abrir", path: remote) }
 
         let chunk = writeChunk
         let window = writeWindow
@@ -381,7 +383,35 @@ actor SFTPRemoteClient: RemoteClient {
             try await file.close()
         } catch {
             try? await file.close()
-            throw error
+            throw Self.readable(error, step: "escribir", path: remote)
+        }
+    }
+
+    /// Convierte la respuesta de estado de SFTP en un mensaje que diga qué ha pasado de verdad.
+    static func readable(_ error: Error, step: String, path: String) -> Error {
+        guard let status = error as? SFTPMessage.Status else { return error }
+        let code: String
+        switch status.errorCode {
+        case .ok: code = "ok"
+        case .eof: code = "eof"
+        case .noSuchFile: code = "noSuchFile"
+        case .permissionDenied: code = "permissionDenied"
+        case .failure: code = "failure"
+        case .badMessage: code = "badMessage"
+        case .noConnection: code = "noConnection"
+        case .connectionLost: code = "connectionLost"
+        case .unsupportedOperation: code = "unsupportedOperation"
+        case .unknown(let n): code = "unknown\(n)"
+        }
+        let name = (path as NSString).lastPathComponent
+        let extra = status.message.isEmpty ? "" : " — \(status.message)"
+        switch status.errorCode {
+        case .permissionDenied:
+            return ZarpaFTPError.message(String(localized: "Permiso denegado en el servidor.") + " [\(code)] \(name)\(extra)")
+        case .noSuchFile:
+            return ZarpaFTPError.message(String(localized: "El archivo o la carpeta no existe en el servidor.") + " [\(code)] \(name)\(extra)")
+        default:
+            return ZarpaFTPError.message("SFTP [\(code)] \(step) \(name)\(extra)")
         }
     }
 }

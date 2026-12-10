@@ -168,7 +168,10 @@ enum ZarpaFTPError: LocalizedError {
 
     /// Respuesta «EOF» de SFTP (código 1): el servidor cierra el archivo antes de tiempo. Suele ser pasajera.
     static func isTransientSFTP(_ error: Error) -> Bool {
-        if error is ZarpaFTPError { return false }
+        if let e = error as? ZarpaFTPError {
+            if case .message(let m) = e { return m.hasPrefix("SFTP [eof]") }
+            return false
+        }
         return String(describing: error).lowercased().contains("eof")
     }
 
