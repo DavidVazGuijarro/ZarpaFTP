@@ -21,7 +21,9 @@ extendedKeyUsage=critical,codeSigning
 basicConstraints=critical,CA:false
 CNF
 openssl req -x509 -newkey rsa:2048 -nodes -days 3650 -config "$TMP/o.cnf" -keyout "$TMP/k.pem" -out "$TMP/c.pem" 2>/dev/null
-openssl pkcs12 -export -inkey "$TMP/k.pem" -in "$TMP/c.pem" -out "$TMP/c.p12" -passout pass:zarpa 2>/dev/null
+# Cifrado clásico (3DES + SHA1): el "security" de macOS no sabe importar los .p12 que OpenSSL 3 crea por defecto.
+openssl pkcs12 -export -inkey "$TMP/k.pem" -in "$TMP/c.pem" -out "$TMP/c.p12" -passout pass:zarpa \
+  -keypbe PBE-SHA1-3DES -certpbe PBE-SHA1-3DES -macalg sha1
 security import "$TMP/c.p12" -k "$HOME/Library/Keychains/login.keychain-db" -P zarpa -T /usr/bin/codesign
 security add-trusted-cert -p codeSign -k "$HOME/Library/Keychains/login.keychain-db" "$TMP/c.pem"
 echo "Listo. Desde ahora build-release.sh firmará con «$NAME»."
