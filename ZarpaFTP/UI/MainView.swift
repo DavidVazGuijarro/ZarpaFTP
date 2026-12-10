@@ -27,6 +27,17 @@ struct MainView: View {
             }
             StatusBarView(session: session)
         }
+        // zarpaftp://local?path=/ruta  (lo usa Órbita para abrir una carpeta del Mac en el panel local)
+        .onOpenURL { url in
+            guard url.scheme == "zarpaftp", url.host == "local",
+                  let path = URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems?.first(where: { $0.name == "path" })?.value,
+                  path.hasPrefix("/") else { return }
+            var isDir: ObjCBool = false
+            let folder = FileManager.default.fileExists(atPath: path, isDirectory: &isDir) && !isDir.boolValue
+                ? URL(fileURLWithPath: path).deletingLastPathComponent().path : path
+            session.local.navigate(to: folder)
+            NSApp.activate(ignoringOtherApps: true)
+        }
         .toolbar {
             ToolbarItemGroup(placement: .primaryAction) {
                 Menu {

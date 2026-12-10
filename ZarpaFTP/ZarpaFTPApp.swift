@@ -28,6 +28,7 @@ struct ZarpaFTPApp: App {
                 .environmentObject(access)
                 .frame(minWidth: 900, minHeight: 560)
         }
+        .handlesExternalEvents(matching: ["*"])
         .defaultSize(width: 1180, height: 760)
         .commands { AppCommands() }
 
