@@ -57,13 +57,15 @@ final class ConnectionSession: ObservableObject {
             self?.local.reload()
             self?.remote.reload()
         }
-        var startLocal = AccessManager.realHome.path
-        if let saved = UserDefaults.standard.string(forKey: Self.lastLocalKey) {
-            var isDir: ObjCBool = false
-            if FileManager.default.fileExists(atPath: saved, isDirectory: &isDir), isDir.boolValue,
-               FileManager.default.isReadableFile(atPath: saved) { startLocal = saved }
+        // Se vuelve a la última carpeta local abierta. No se comprueba antes si existe (en el sandbox esa comprobación falla en
+        // carpetas como Descargas); si no se puede abrir porque ya no existe, se vuelve a la carpeta personal.
+        let home = AccessManager.realHome.path
+        if let saved = UserDefaults.standard.string(forKey: Self.lastLocalKey), saved != home {
+            local.fallbackPath = home
+            local.navigate(to: saved)
+        } else {
+            local.navigate(to: home)
         }
-        local.navigate(to: startLocal)
 
         // Se recuerdan las carpetas abiertas para volver a ellas la próxima vez.
         local.$path.dropFirst().sink { path in

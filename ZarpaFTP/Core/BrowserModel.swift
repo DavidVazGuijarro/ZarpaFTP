@@ -87,6 +87,8 @@ final class BrowserModel: ObservableObject {
 
     private var loadTask: Task<Void, Never>?
     private var hasLoaded = false
+    /// Carpeta a la que volver si la que se pide ya no existe (solo para la primera carga al restaurar la sesión).
+    var fallbackPath: String?
 
     init(side: Side, startPath: String) {
         self.side = side
@@ -133,6 +135,7 @@ final class BrowserModel: ObservableObject {
                     self.selection = []
                 }
                 self.accessDenied = false
+                self.fallbackPath = nil
                 self.hasLoaded = true
                 self.isLoading = false
             } catch {
@@ -143,6 +146,12 @@ final class BrowserModel: ObservableObject {
                 if self.accessDenied {
                     self.path = newPath
                     self.items = []
+                }
+                if !self.accessDenied, let fallback = self.fallbackPath, fallback != newPath {
+                    self.fallbackPath = nil
+                    self.isLoading = false
+                    self.navigate(to: fallback)
+                    return
                 }
                 self.errorMessage = ZarpaFTPError.describe(error)
                 self.isLoading = false
