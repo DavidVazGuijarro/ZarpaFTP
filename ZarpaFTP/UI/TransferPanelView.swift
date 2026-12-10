@@ -5,27 +5,16 @@ struct TransferPanelView: View {
     @ObservedObject var editor: RemoteEditor
     /// Por defecto las completadas no se listan (solo cuentan en el resumen): con cientos de archivos el panel sería enorme.
     @State private var showDone = false
-    private let maxQueuedShown = 6
 
     private var doneCount: Int { queue.jobs.filter { $0.state == .done }.count }
     private var failedCount: Int { queue.jobs.filter { if case .failed = $0.state { return true } else { return false } }.count }
 
     /// Lo que se lista: lo que se está haciendo, los errores y las primeras en cola.
     private var visibleJobs: [TransferJob] {
-        var queued = 0
-        return queue.jobs.filter { job in
-            switch job.state {
-            case .done: return showDone
-            case .queued:
-                queued += 1
-                return queued <= maxQueuedShown
-            default: return true
-            }
+        queue.jobs.filter { job in
+            if case .done = job.state { return showDone }
+            return true
         }
-    }
-
-    private var hiddenQueued: Int {
-        max(0, queue.jobs.filter { $0.state == .queued }.count - maxQueuedShown)
     }
 
     var body: some View {
@@ -89,11 +78,6 @@ struct TransferPanelView: View {
                 List {
                     ForEach(visibleJobs) { job in
                         TransferRow(job: job, queue: queue)
-                    }
-                    if hiddenQueued > 0 {
-                        Text("+\(hiddenQueued) más en cola")
-                            .font(.caption)
-                            .foregroundStyle(.secondary)
                     }
                 }
                 .listStyle(.plain)

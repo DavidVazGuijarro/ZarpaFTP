@@ -76,7 +76,8 @@ final class TransferJob: ObservableObject, Identifiable {
     /// Reanudación de la sesión anterior: continuar donde se quedó sin preguntar.
     var preferResume = false
 
-    @Published var state: State = .queued
+    @Published var state: State = .queued { didSet { onStateChange?() } }
+    var onStateChange: (() -> Void)?
     @Published var transferred: Int64 = 0
     @Published var speed: Double = 0
     private(set) var cancelFlag = CancelFlag()
@@ -117,7 +118,14 @@ struct ConflictRequest: Identifiable {
 
 @MainActor
 final class TransferQueue: ObservableObject {
-    @Published private(set) var jobs: [TransferJob] = []
+    @Published private(set) var jobs: [TransferJob] = [] {
+        didSet {
+            // La lista y los contadores se refrescan cuando cambia el estado de cualquier transferencia.
+            for job in jobs where job.onStateChange == nil {
+                job.onStateChange = { [weak self] in self?.objectWillChange.send() }
+            }
+        }
+    }
     @Published var pendingConflict: ConflictRequest?
     @Published private(set) var isPlanning = false
     /// Transferencias que quedaron a medias en la sesión anterior con este servidor.
