@@ -20,6 +20,6 @@ APP=build/Build/Products/Release/ZarpaFTP.app
 if [ -n "$SIGN" ] && [ -d "$APP" ]; then
   codesign --force --deep --options runtime --timestamp=none --sign "$SIGN" \
     --entitlements ZarpaFTP/Support/ZarpaFTP.entitlements "$APP"
-  codesign --verify --deep --strict "$APP" && echo "Firmada con «$SIGN»."
+  codesign --verify --deep --strict "$APP" && echo "Firmada con «${SIGN}»."
 fi
 [ -d build/Build/Products/Release/ZarpaFTP.app ] && echo "Compilado: build/Build/Products/Release/ZarpaFTP.app"
