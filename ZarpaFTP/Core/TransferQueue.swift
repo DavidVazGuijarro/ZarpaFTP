@@ -95,6 +95,9 @@ final class TransferJob: ObservableObject, Identifiable {
         return min(1, Double(transferred) / Double(total))
     }
 
+    /// Ya se ha reintentado solo una vez tras un error pasajero.
+    var autoRetried = false
+
     func resetForRetry() {
         state = .queued
         transferred = 0
@@ -323,6 +326,10 @@ final class TransferQueue: ObservableObject {
             if let e = error as? ZarpaFTPError, case .cancelled = e { wasCancelled = true }
             if wasCancelled {
                 job.state = .cancelled
+            } else if !job.autoRetried, ZarpaFTPError.isTransientSFTP(error) {
+                // Un reintento automático con una conexión nueva antes de dar el error.
+                job.autoRetried = true
+                job.resetForRetry()
             } else {
                 job.state = .failed(ZarpaFTPError.describe(error))
             }

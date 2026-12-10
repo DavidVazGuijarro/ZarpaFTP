@@ -23,7 +23,7 @@ struct MainView: View {
                 }
                 .frame(minHeight: 300)
                 TransferPanelView(queue: session.queue, editor: session.editor)
-                    .frame(minHeight: 110, idealHeight: 190)
+                    .frame(minHeight: 110, idealHeight: 150)
             }
             StatusBarView(session: session)
         }

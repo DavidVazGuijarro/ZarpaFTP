@@ -263,7 +263,8 @@ actor SFTPRemoteClient: RemoteClient {
         do {
             let attrs = try await sftp.getAttributes(at: path)
             return Int64(attrs.size ?? 0)
-        } catch SFTPError.errorStatus(let status) where status.errorCode == .noSuchFile {
+        } catch SFTPError.errorStatus(let status) where status.errorCode == .noSuchFile || String(describing: status.errorCode).lowercased() == "eof" {
+            // Algunos servidores contestan «EOF» en lugar de «no existe» cuando el archivo todavía no está.
             return nil
         }
     }

@@ -3,6 +3,30 @@ import SwiftUI
 struct TransferPanelView: View {
     @ObservedObject var queue: TransferQueue
     @ObservedObject var editor: RemoteEditor
+    /// Por defecto las completadas no se listan (solo cuentan en el resumen): con cientos de archivos el panel sería enorme.
+    @State private var showDone = false
+    private let maxQueuedShown = 6
+
+    private var doneCount: Int { queue.jobs.filter { $0.state == .done }.count }
+    private var failedCount: Int { queue.jobs.filter { if case .failed = $0.state { return true } else { return false } }.count }
+
+    /// Lo que se lista: lo que se está haciendo, los errores y las primeras en cola.
+    private var visibleJobs: [TransferJob] {
+        var queued = 0
+        return queue.jobs.filter { job in
+            switch job.state {
+            case .done: return showDone
+            case .queued:
+                queued += 1
+                return queued <= maxQueuedShown
+            default: return true
+            }
+        }
+    }
+
+    private var hiddenQueued: Int {
+        max(0, queue.jobs.filter { $0.state == .queued }.count - maxQueuedShown)
+    }
 
     var body: some View {
         VStack(spacing: 0) {
@@ -15,7 +39,18 @@ struct TransferPanelView: View {
                 } else if queue.activeCount > 0 {
                     Text("\(queue.activeCount) pendientes").font(.caption).foregroundStyle(.secondary)
                 }
+                if doneCount > 0 {
+                    Text("\(doneCount) completadas").font(.caption).foregroundStyle(.green)
+                }
+                if failedCount > 0 {
+                    Text("\(failedCount) con error").font(.caption).foregroundStyle(.red)
+                }
                 Spacer()
+                if doneCount > 0 {
+                    Toggle("Ver completadas", isOn: $showDone)
+                        .toggleStyle(.checkbox)
+                        .controlSize(.small)
+                }
                 if queue.jobs.contains(where: { if case .failed = $0.state { return true } else { return false } }) {
                     Button("Reintentar fallidas") { queue.retryFailed() }
                 }
@@ -51,10 +86,18 @@ struct TransferPanelView: View {
                     .foregroundStyle(.secondary)
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
             } else {
-                List(queue.jobs) { job in
-                    TransferRow(job: job, queue: queue)
+                List {
+                    ForEach(visibleJobs) { job in
+                        TransferRow(job: job, queue: queue)
+                    }
+                    if hiddenQueued > 0 {
+                        Text("+\(hiddenQueued) más en cola")
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                    }
                 }
                 .listStyle(.plain)
+                .environment(\.defaultMinListRowHeight, 22)
             }
         }
         .sheet(item: $queue.pendingConflict) { request in
@@ -71,16 +114,17 @@ private struct TransferRow: View {
         HStack(spacing: 10) {
             Image(systemName: job.direction == .upload ? "arrow.up.circle" : "arrow.down.circle")
                 .foregroundStyle(job.direction == .upload ? Color.blue : Color.green)
-            VStack(alignment: .leading, spacing: 2) {
-                Text(job.name).lineLimit(1).truncationMode(.middle)
-                Text(job.remotePath).font(.caption2).foregroundStyle(.secondary).lineLimit(1).truncationMode(.head)
-            }
-            .frame(minWidth: 160, alignment: .leading)
+            Text(job.name)
+                .font(.callout)
+                .lineLimit(1)
+                .truncationMode(.middle)
+                .frame(minWidth: 160, alignment: .leading)
+                .help(job.remotePath)
             Spacer(minLength: 8)
             statusView
             actionButton
         }
-        .padding(.vertical, 2)
+        .padding(.vertical, 0)
     }
 
     @ViewBuilder
@@ -103,7 +147,7 @@ private struct TransferRow: View {
             Text(reason).font(.caption).foregroundStyle(.secondary)
         case .failed(let message):
             Label(message, systemImage: "exclamationmark.triangle.fill")
-                .font(.caption).foregroundStyle(.red).lineLimit(2).frame(maxWidth: 280, alignment: .trailing)
+                .font(.caption).foregroundStyle(.red).lineLimit(1).truncationMode(.tail).frame(maxWidth: 360, alignment: .trailing).help(message)
         }
     }
 

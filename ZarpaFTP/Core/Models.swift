@@ -166,8 +166,17 @@ enum ZarpaFTPError: LocalizedError {
         return false
     }
 
+    /// Respuesta «EOF» de SFTP (código 1): el servidor cierra el archivo antes de tiempo. Suele ser pasajera.
+    static func isTransientSFTP(_ error: Error) -> Bool {
+        if error is ZarpaFTPError { return false }
+        return String(describing: error).lowercased().contains("eof")
+    }
+
     static func describe(_ error: Error) -> String {
         if let e = error as? ZarpaFTPError { return e.errorDescription ?? "Error" }
+        if isTransientSFTP(error) {
+            return String(localized: "El servidor cerró la transferencia antes de tiempo (EOF). Reinténtalo; si se repite, baja las transferencias en paralelo en Ajustes.")
+        }
         let ns = error as NSError
         if ns.domain == NSCocoaErrorDomain, !ns.localizedDescription.isEmpty { return ns.localizedDescription }
         let text = String(describing: error)
