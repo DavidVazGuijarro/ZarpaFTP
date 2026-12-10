@@ -67,33 +67,43 @@ struct Site: Identifiable, Codable, Hashable {
 enum Keychain {
     private static let service = "es.davidvazguijarro.zarpaftp"
 
-    private static func query(_ account: String) -> [String: Any] {
-        [kSecClass as String: kSecClassGenericPassword,
-         kSecAttrService as String: service,
-         kSecAttrAccount as String: account,
-         kSecUseDataProtectionKeychain as String: true]
+    /// Llavero moderno (necesita una firma con equipo de desarrollo) o, si no está disponible, el llavero clásico.
+    /// Con una firma ad-hoc (sin cuenta de desarrollador) el moderno rechaza guardar y las contraseñas se perdían al actualizar la app.
+    private static func query(_ account: String, modern: Bool) -> [String: Any] {
+        var q: [String: Any] = [kSecClass as String: kSecClassGenericPassword,
+                                kSecAttrService as String: service,
+                                kSecAttrAccount as String: account]
+        if modern { q[kSecUseDataProtectionKeychain as String] = true }
+        return q
     }
 
     static func set(_ value: String, account: String) {
         delete(account: account)
         guard !value.isEmpty else { return }
-        var q = query(account)
-        q[kSecValueData as String] = Data(value.utf8)
-        q[kSecAttrAccessible as String] = kSecAttrAccessibleAfterFirstUnlock
-        SecItemAdd(q as CFDictionary, nil)
+        var modern = query(account, modern: true)
+        modern[kSecValueData as String] = Data(value.utf8)
+        modern[kSecAttrAccessible as String] = kSecAttrAccessibleAfterFirstUnlock
+        if SecItemAdd(modern as CFDictionary, nil) == errSecSuccess { return }
+        var classic = query(account, modern: false)
+        classic[kSecValueData as String] = Data(value.utf8)
+        SecItemAdd(classic as CFDictionary, nil)
     }
 
     static func get(account: String) -> String? {
-        var q = query(account)
-        q[kSecReturnData as String] = true
-        q[kSecMatchLimit as String] = kSecMatchLimitOne
-        var out: CFTypeRef?
-        guard SecItemCopyMatching(q as CFDictionary, &out) == errSecSuccess, let data = out as? Data else { return nil }
-        return String(data: data, encoding: .utf8)
+        for modern in [true, false] {
+            var q = query(account, modern: modern)
+            q[kSecReturnData as String] = true
+            q[kSecMatchLimit as String] = kSecMatchLimitOne
+            var out: CFTypeRef?
+            if SecItemCopyMatching(q as CFDictionary, &out) == errSecSuccess, let data = out as? Data,
+               let text = String(data: data, encoding: .utf8) { return text }
+        }
+        return nil
     }
 
     static func delete(account: String) {
-        SecItemDelete(query(account) as CFDictionary)
+        SecItemDelete(query(account, modern: true) as CFDictionary)
+        SecItemDelete(query(account, modern: false) as CFDictionary)
     }
 
     static func password(for site: Site) -> String? { get(account: "pw-\(site.id.uuidString)") }

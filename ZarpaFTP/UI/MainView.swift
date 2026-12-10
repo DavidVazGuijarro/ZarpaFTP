@@ -159,6 +159,22 @@ struct QuickConnectBar: View {
     @State private var password = ""
     @State private var port = ""
 
+    /// Última conexión rápida: se recuerda al volver a abrir la app (la contraseña va en el Llavero).
+    private enum Last {
+        static let key = "zarpaftp.lastQuickConnect"
+        static let account = "pw-last-quick-connect"
+
+        static func save(proto: SiteProtocol, host: String, user: String, port: String, password: String) {
+            UserDefaults.standard.set(["proto": proto.rawValue, "host": host, "user": user, "port": port], forKey: key)
+            Keychain.set(password, account: account)
+        }
+
+        static func load() -> (proto: SiteProtocol, host: String, user: String, port: String, password: String)? {
+            guard let d = UserDefaults.standard.dictionary(forKey: key) as? [String: String], let host = d["host"], !host.isEmpty else { return nil }
+            return (SiteProtocol(rawValue: d["proto"] ?? "") ?? .auto, host, d["user"] ?? "", d["port"] ?? "", Keychain.get(account: account) ?? "")
+        }
+    }
+
     var body: some View {
         HStack(spacing: 8) {
             Picker("Protocolo", selection: $proto) {
@@ -194,6 +210,15 @@ struct QuickConnectBar: View {
         .textFieldStyle(.roundedBorder)
         .padding(.horizontal, 12)
         .padding(.vertical, 8)
+        .onAppear {
+            guard host.isEmpty, let last = Last.load() else { return }
+            proto = last.proto
+            host = last.host
+            user = last.user
+            password = last.password
+            // El selector de protocolo borra el puerto al cambiar; se restaura después.
+            DispatchQueue.main.async { port = last.port }
+        }
     }
 
     private func makeSite() -> Site {
@@ -208,6 +233,7 @@ struct QuickConnectBar: View {
 
     private func quickConnect() {
         let site = makeSite()
+        Last.save(proto: proto, host: site.host, user: user, port: port, password: password)
         Task { await session.connect(site, password: password, passphrase: nil) }
     }
 
