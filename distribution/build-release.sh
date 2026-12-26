@@ -18,6 +18,8 @@ fi
 EXTRA=()
 [ -n "${ZARPAFTP_VERSION:-}" ] && EXTRA+=("MARKETING_VERSION=$ZARPAFTP_VERSION")
 [ -n "${ZARPAFTP_BUILD:-}" ] && EXTRA+=("CURRENT_PROJECT_VERSION=$ZARPAFTP_BUILD")
+# Compilación propia (no es la de la tienda): sin prueba ni compra.
+EXTRA+=('OTHER_SWIFT_FLAGS=$(inherited) -DLOCAL_BUILD')
 ./distribution/xcodebuild-barra.sh -project ZarpaFTP.xcodeproj -scheme ZarpaFTP -configuration Release -derivedDataPath build \
   CODE_SIGN_IDENTITY="-" CODE_SIGNING_REQUIRED=YES DEVELOPMENT_TEAM="" ${EXTRA[@]+"${EXTRA[@]}"} build
 APP=build/Build/Products/Release/ZarpaFTP.app

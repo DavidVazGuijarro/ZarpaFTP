@@ -52,6 +52,11 @@ struct SiteManagerView: View {
                     .disabled(selectedID == nil)
                     .help("Eliminar sitio")
                 Spacer()
+                Button {
+                    SiteImport.run(into: store)
+                    if selectedID == nil, let first = store.sites.first { select(first.id) }
+                } label: { Image(systemName: "square.and.arrow.down") }
+                    .help("Importar sitios…")
             }
             .buttonStyle(.borderless)
             .padding(8)

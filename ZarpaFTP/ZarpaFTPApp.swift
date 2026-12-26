@@ -10,13 +10,15 @@ struct ZarpaFTPApp: App {
         DispatchQueue.main.async { UpdateChecker.checkInBackground() }
         if FeatureFlags.proTools {
             DispatchQueue.main.async {
-                BackupManager.shared.startScheduler()
-                MonitorManager.shared.start()
+                LicenseStore.shared.whenAllowed {
+                    BackupManager.shared.startScheduler()
+                    MonitorManager.shared.start()
+                }
             }
         }
         if FeatureFlags.workflowTools {
             NSWindow.allowsAutomaticWindowTabbing = true
-            DispatchQueue.main.async { WatchManager.shared.startEnabled() }
+            DispatchQueue.main.async { LicenseStore.shared.whenAllowed { WatchManager.shared.startEnabled() } }
         }
     }
 
@@ -26,6 +28,7 @@ struct ZarpaFTPApp: App {
                 .environmentObject(sites)
                 .environmentObject(settings)
                 .environmentObject(access)
+                .requiresLicense()
                 .frame(minWidth: 900, minHeight: 560)
         }
         .handlesExternalEvents(matching: ["*"])
@@ -40,6 +43,7 @@ struct ZarpaFTPApp: App {
         Window("Copias de seguridad", id: "backup") {
             BackupView()
                 .environmentObject(settings)
+                .requiresLicense()
         }
         .defaultSize(width: 980, height: 700)
         .commandsRemoved()
@@ -47,6 +51,7 @@ struct ZarpaFTPApp: App {
         Window("Monitor de webs", id: "monitor") {
             MonitorView()
                 .environmentObject(settings)
+                .requiresLicense()
         }
         .defaultSize(width: 920, height: 640)
         .commandsRemoved()
@@ -54,6 +59,7 @@ struct ZarpaFTPApp: App {
         Window("Despliegues", id: "deploy") {
             DeployView()
                 .environmentObject(settings)
+                .requiresLicense()
         }
         .defaultSize(width: 940, height: 660)
         .commandsRemoved()
@@ -61,6 +67,7 @@ struct ZarpaFTPApp: App {
         Window("Carpetas vigiladas", id: "watch") {
             WatchView()
                 .environmentObject(settings)
+                .requiresLicense()
         }
         .defaultSize(width: 900, height: 640)
         .commandsRemoved()
@@ -94,6 +101,9 @@ struct AppCommands: Commands {
         CommandGroup(replacing: .appInfo) {
             Button("Acerca de ZarpaFTP") { AppInfo.showAboutPanel() }
             Button("Buscar actualizaciones…") { UpdateChecker.checkManually() }
+            if LicenseStore.isStoreBuild {
+                Button("Comprar ZarpaFTP…") { LicenseStore.shared.showPurchase = true }
+            }
         }
 
         CommandGroup(replacing: .help) {
@@ -113,6 +123,7 @@ struct AppCommands: Commands {
             Button("Gestor de sitios…") { session?.showSiteManager = true }
                 .shortcut(.siteManager)
                 .disabled(session == nil)
+            Button("Importar sitios…") { SiteImport.run() }
             Button("Desconectar") { Task { await session?.disconnect() } }
                 .shortcut(.disconnect)
                 .disabled(session == nil || session?.state == .disconnected)

@@ -87,6 +87,7 @@ struct WelcomeView: View {
             }
             Text("Guarda tus servidores en el gestor de sitios para conectarte con un solo clic.")
                 .foregroundStyle(.secondary)
+            Button("Importar sitios…") { SiteImport.run() }
             Spacer(minLength: 0)
         }
         .frame(maxWidth: .infinity, alignment: .leading)

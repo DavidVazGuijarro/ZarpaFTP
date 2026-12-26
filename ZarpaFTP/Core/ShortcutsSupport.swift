@@ -13,6 +13,10 @@ struct RunBackupIntent: AppIntent {
 
     @MainActor
     func perform() async throws -> some IntentResult & ProvidesDialog {
+        await LicenseStore.shared.refresh()
+        guard LicenseStore.shared.isAllowed else {
+            return .result(dialog: IntentDialog(stringLiteral: String(localized: "Necesitas la versión completa de ZarpaFTP.")))
+        }
         let manager = BackupManager.shared
         guard let job = manager.jobs.first(where: { $0.displayName.localizedCaseInsensitiveCompare(name) == .orderedSame }) else {
             return .result(dialog: IntentDialog(stringLiteral: String(localized: "No encuentro ninguna copia con ese nombre.")))
@@ -30,6 +34,10 @@ struct CheckWebsitesIntent: AppIntent {
 
     @MainActor
     func perform() async throws -> some IntentResult & ReturnsValue<Int> & ProvidesDialog {
+        await LicenseStore.shared.refresh()
+        guard LicenseStore.shared.isAllowed else {
+            return .result(value: 0, dialog: IntentDialog(stringLiteral: String(localized: "Necesitas la versión completa de ZarpaFTP.")))
+        }
         let monitor = MonitorManager.shared
         for site in monitor.sites where !site.paused { await monitor.check(site) }
         let down = monitor.downCount

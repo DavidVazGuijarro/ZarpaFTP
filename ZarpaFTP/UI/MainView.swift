@@ -6,6 +6,7 @@ struct MainView: View {
     @EnvironmentObject private var settings: AppSettings
     @EnvironmentObject private var access: AccessManager
     @StateObject private var session = ConnectionSession()
+    @ObservedObject private var license = LicenseStore.shared
 
     @Environment(\.openWindow) private var openWindow
     @State private var passwordRequest: PasswordRequest?
@@ -25,6 +26,7 @@ struct MainView: View {
                 TransferPanelView(queue: session.queue, editor: session.editor)
                     .frame(minHeight: 110, idealHeight: 150)
             }
+            TrialBanner()
             StatusBarView(session: session)
         }
         // zarpaftp://local?path=/ruta  (lo usa Órbita para abrir una carpeta del Mac en el panel local)
@@ -49,6 +51,7 @@ struct MainView: View {
                     }
                     Divider()
                     Button("Gestor de sitios…") { session.showSiteManager = true }
+                    Button("Importar sitios…") { SiteImport.run() }
                 } label: {
                     Label("Sitios", systemImage: "server.rack")
                 }
@@ -84,6 +87,9 @@ struct MainView: View {
                 connect(site)
             })
             .environmentObject(sites)
+        }
+        .sheet(isPresented: $license.showPurchase) {
+            PurchaseView(canClose: true)
         }
         .sheet(item: $passwordRequest) { request in
             PasswordPromptView(request: request) { password, passphrase in

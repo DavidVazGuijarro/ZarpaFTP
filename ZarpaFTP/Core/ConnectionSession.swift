@@ -89,6 +89,10 @@ final class ConnectionSession: ObservableObject {
 
     func connect(_ site: Site, password: String?, passphrase: String?) async {
         guard state != .connecting else { return }
+        guard LicenseStore.shared.isAllowed else {
+            LicenseStore.shared.showPurchase = true
+            return
+        }
         if client != nil { await disconnect() }
         state = .connecting
         securityNote = nil
