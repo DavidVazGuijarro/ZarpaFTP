@@ -234,7 +234,7 @@ final class FTPClient: RemoteClient, @unchecked Sendable {
         // Ignora la IP que anuncia el servidor en PASV (típico de servidores tras NAT/hosting)
         mu_opt_long(h, CURLOPT_FTP_SKIP_PASV_IP, 1)
         if security == .explicitTLS {
-            mu_opt_long(h, CURLOPT_USE_SSL, Int(CURLUSESSL_ALL.rawValue))
+            mu_opt_long(h, CURLOPT_USE_SSL, 3) // CURLUSESSL_ALL (enum o macro según la versión de libcurl)
         }
         if security != .none {
             mu_opt_long(h, CURLOPT_SSL_VERIFYPEER, verifyCertificates ? 1 : 0)
