@@ -24,6 +24,8 @@ struct FilePaneView: View {
     @State private var deleteTargets: [FileItem] = []
     @State private var showDeleteConfirm = false
     @State private var dropTargeted = false
+    @StateObject private var clicks = PaneClicks()
+    @State private var wentUpAt = Date.distantPast
 
     private var isRemote: Bool { side == .remote }
     private var bookmarkScope: String {
@@ -56,8 +58,15 @@ struct FilePaneView: View {
             Divider()
             footer
         }
-        .onAppear { pathText = model.path }
-        .onChange(of: model.path) { pathText = model.path }
+        .onAppear {
+            pathText = model.path
+            clicks.start(selection: { model.selection }, action: handleClick)
+        }
+        .onDisappear { clicks.stop() }
+        .onChange(of: model.path) {
+            pathText = model.path
+            clicks.cancel()
+        }
         .sheet(item: $namePrompt) { prompt in NamePromptView(prompt: prompt) }
         .confirmationDialog(deleteTitle, isPresented: $showDeleteConfirm, titleVisibility: .visible) {
             Button(isRemote ? String(localized: "Eliminar") : String(localized: "Mover a la Papelera"), role: .destructive) { model.delete(deleteTargets) }
@@ -159,6 +168,10 @@ struct FilePaneView: View {
                         Image(systemName: "arrow.turn.up.right").font(.caption2).foregroundStyle(.secondary)
                     }
                 }
+                .contentShape(Rectangle())
+                .onHover { inside in
+                    if inside { clicks.hovered = item.id } else if clicks.hovered == item.id { clicks.hovered = nil }
+                }
             }
             TableColumn("Tamaño", value: \.size) { item in
                 Text(item.isDirectory ? "" : Format.bytes(item.size))
@@ -179,6 +192,10 @@ struct FilePaneView: View {
             }
             .width(min: 70, ideal: 80)
         } rows: {
+            // Fila ".." siempre arriba, sin ordenar, filtrar ni arrastrar.
+            ForEach(parentRows) { item in
+                TableRow(item)
+            }
             ForEach(model.visibleItems(showHidden: settings.showHiddenFiles)) { item in
                 TableRow(item)
                     .itemProvider { dragProvider(for: item) }
@@ -209,6 +226,32 @@ struct FilePaneView: View {
                     .padding(2)
                     .allowsHitTesting(false)
             }
+        }
+    }
+
+    // MARK: Carpeta superior y renombrar con un segundo clic
+
+    private static let parentID = ".."
+
+    private var parentRows: [FileItem] {
+        let parent = isRemote ? RPath.parent(model.path) : URL(fileURLWithPath: model.path).deletingLastPathComponent().path
+        guard parent != model.path else { return [] }
+        // Su ruta es ".." para que no coincida con ningún archivo real; no está en model.items,
+        // así que no se puede borrar, renombrar ni transferir.
+        return [FileItem(name: "..", path: Self.parentID, isDirectory: true)]
+    }
+
+    private func goToParent() {
+        wentUpAt = Date()
+        model.goUp()
+    }
+
+    private func handleClick(_ id: FileItem.ID) {
+        if id == Self.parentID {
+            goToParent()
+        } else if namePrompt == nil, model.selection == [id],
+                  let item = model.items.first(where: { $0.id == id }), item.isDirectory {
+            promptRename(item)
         }
     }
 
@@ -293,6 +336,12 @@ struct FilePaneView: View {
     }
 
     private func primaryAction(_ ids: Set<FileItem.ID>) {
+        clicks.cancel()
+        if ids.contains(Self.parentID) {
+            // El primer clic de un doble clic ya ha subido: no subir dos niveles.
+            if Date().timeIntervalSince(wentUpAt) > NSEvent.doubleClickInterval { goToParent() }
+            return
+        }
         let items = model.items.filter { ids.contains($0.id) }
         guard let first = items.first else { return }
         if items.count == 1 && (first.isDirectory || first.isSymlink) {
@@ -487,6 +536,70 @@ struct FilePaneView: View {
         .font(.caption)
         .padding(.horizontal, 10)
         .padding(.vertical, 5)
+    }
+}
+
+// MARK: - Clics en el nombre
+
+/// Sigue los clics sobre los nombres de un panel sin consumirlos, para no estorbar a la selección,
+/// el doble clic ni el arrastre de la tabla. Un clic en ".." sube; un segundo clic (no doble) en
+/// una carpeta ya seleccionada la renombra, como en Finder.
+@MainActor
+private final class PaneClicks: ObservableObject {
+    var hovered: String?
+    private var armed: String?
+    private var downAt = NSPoint.zero
+    private var pending: Task<Void, Never>?
+    private var monitor: Any?
+    private var selection: @MainActor () -> Set<String> = { [] }
+    private var action: @MainActor (String) -> Void = { _ in }
+
+    func start(selection: @escaping @MainActor () -> Set<String>, action: @escaping @MainActor (String) -> Void) {
+        self.selection = selection
+        self.action = action
+        guard monitor == nil else { return }
+        monitor = NSEvent.addLocalMonitorForEvents(matching: [.leftMouseDown, .leftMouseUp, .rightMouseDown, .keyDown]) { [weak self] event in
+            MainActor.assumeIsolated { self?.handle(event) }
+            return event
+        }
+    }
+
+    func stop() {
+        cancel()
+        if let monitor { NSEvent.removeMonitor(monitor) }
+        monitor = nil
+    }
+
+    func cancel() {
+        pending?.cancel()
+        pending = nil
+        armed = nil
+    }
+
+    private func handle(_ event: NSEvent) {
+        switch event.type {
+        case .leftMouseDown:
+            // Se ejecuta antes de que la tabla cambie la selección.
+            cancel()
+            let plain = event.modifierFlags.intersection([.command, .shift, .control, .option]).isEmpty
+            guard plain, event.clickCount == 1, event.window?.isKeyWindow == true, let id = hovered,
+                  id == ".." || selection() == [id] else { return }
+            armed = id
+            downAt = event.locationInWindow
+        case .leftMouseUp:
+            guard let id = armed, hovered == id,
+                  hypot(event.locationInWindow.x - downAt.x, event.locationInWindow.y - downAt.y) < 4 else { return }
+            armed = nil
+            // ".." responde enseguida; renombrar espera por si era un doble clic (que abre la carpeta).
+            let delay = id == ".." ? 0 : NSEvent.doubleClickInterval
+            pending = Task { [weak self] in
+                try? await Task.sleep(for: .seconds(delay))
+                guard !Task.isCancelled else { return }
+                self?.action(id)
+            }
+        default:
+            cancel()
+        }
     }
 }
 
