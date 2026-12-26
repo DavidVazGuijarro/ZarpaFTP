@@ -69598,6 +69598,273 @@
           }
         }
       }
+    },
+    "Está por encima de tu carpeta personal. Entra en tu carpeta personal para ver tus archivos.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Está por encima de tu carpeta personal. Entra en tu carpeta personal para ver tus archivos."
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Està per sobre de la teva carpeta personal. Entra a la carpeta personal per veure els teus fitxers."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dieser Ordner liegt über deinem Benutzerordner. Öffne deinen Benutzerordner, um deine Dateien zu sehen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This folder is above your home folder. Open your home folder to see your files."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ce dossier est au-dessus de votre dossier de départ. Ouvrez votre dossier de départ pour voir vos fichiers."
+          }
+        },
+        "gl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Está por riba do teu cartafol persoal. Entra no cartafol persoal para ver os teus ficheiros."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Questa cartella è sopra la tua cartella Inizio. Apri la cartella Inizio per vedere i tuoi file."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "このフォルダはホームフォルダより上の階層にあります。ファイルを表示するにはホームフォルダを開いてください。"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deze map ligt boven je thuismap. Open je thuismap om je bestanden te zien."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ten folder znajduje się powyżej folderu domowego. Otwórz folder domowy, aby zobaczyć swoje pliki."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esta pasta está acima da sua pasta pessoal. Abra a pasta pessoal para ver os seus ficheiros."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Эта папка находится выше вашей домашней папки. Откройте домашнюю папку, чтобы увидеть свои файлы."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu klasör ana klasörünüzün üstünde. Dosyalarınızı görmek için ana klasörünüzü açın."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "此文件夹位于个人文件夹之上。请打开个人文件夹查看你的文件。"
+          }
+        }
+      }
+    },
+    "macOS sigue sin permitir abrir esta carpeta. Prueba con una que esté dentro.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS sigue sin permitir abrir esta carpeta. Prueba con una que esté dentro."
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El macOS continua sense permetre obrir aquesta carpeta. Prova amb una que hi sigui a dins."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS lässt das Öffnen dieses Ordners weiterhin nicht zu. Versuche es mit einem Unterordner."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS still won’t let this folder be opened. Try one inside it."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS n’autorise toujours pas l’ouverture de ce dossier. Essayez un de ses sous-dossiers."
+          }
+        },
+        "gl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS segue sen permitir abrir este cartafol. Proba con un que estea dentro."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS continua a non permettere di aprire questa cartella. Prova con una al suo interno."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS はまだこのフォルダを開くことを許可していません。中にあるフォルダを試してください。"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS staat nog steeds niet toe deze map te openen. Probeer een map daarbinnen."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS nadal nie pozwala otworzyć tego folderu. Spróbuj folderu znajdującego się w środku."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O macOS continua sem permitir abrir esta pasta. Experimente uma que esteja dentro."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS по-прежнему не разрешает открыть эту папку. Попробуйте вложенную папку."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS bu klasörün açılmasına hâlâ izin vermiyor. İçindeki bir klasörü deneyin."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS 仍不允许打开此文件夹。请尝试其中的子文件夹。"
+          }
+        }
+      }
+    },
+    "Ir a mi carpeta personal": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ir a mi carpeta personal"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ves a la meva carpeta personal"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zu meinem Benutzerordner"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Go to my home folder"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aller à mon dossier de départ"
+          }
+        },
+        "gl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ir ao meu cartafol persoal"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vai alla mia cartella Inizio"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ホームフォルダへ移動"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ga naar mijn thuismap"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Przejdź do folderu domowego"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ir para a minha pasta pessoal"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Перейти в домашнюю папку"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ana klasörüme git"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "前往个人文件夹"
+          }
+        }
+      }
     }
   },
   "version": "1.0"

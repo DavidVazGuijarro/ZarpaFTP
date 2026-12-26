@@ -26,6 +26,7 @@ struct FilePaneView: View {
     @State private var dropTargeted = false
     @StateObject private var clicks = PaneClicks()
     @State private var wentUpAt = Date.distantPast
+    @State private var grantedPath: String?
 
     private var isRemote: Bool { side == .remote }
     private var bookmarkScope: String {
@@ -474,22 +475,48 @@ struct FilePaneView: View {
         .frame(maxWidth: .infinity, maxHeight: .infinity)
     }
 
+    /// Carpetas por encima de la personal (/, /Users): el sandbox puede seguir negándolas aunque se elijan.
+    private var isAboveHome: Bool {
+        AccessManager.realHome.path.hasPrefix(model.path == "/" ? "/" : model.path + "/")
+    }
+
     private var accessView: some View {
         VStack(spacing: 12) {
             Image(systemName: "lock.shield").font(.system(size: 34)).foregroundStyle(.secondary)
             Text("ZarpaFTP necesita tu permiso para ver esta carpeta").font(.headline)
-            Text("macOS protege tus archivos. Concede acceso una vez y ZarpaFTP lo recordará.")
+            Text(isAboveHome
+                 ? String(localized: "Está por encima de tu carpeta personal. Entra en tu carpeta personal para ver tus archivos.")
+                 : String(localized: "macOS protege tus archivos. Concede acceso una vez y ZarpaFTP lo recordará."))
                 .foregroundStyle(.secondary)
                 .multilineTextAlignment(.center)
                 .frame(maxWidth: 340)
-            Button("Conceder acceso…") {
-                if let url = access.requestAccess(startingAt: URL(fileURLWithPath: model.path)) {
-                    model.navigate(to: url.path)
-                }
+            // Sin este aviso, si macOS la sigue negando parece que el botón no hace nada.
+            if grantedPath == model.path {
+                Text("macOS sigue sin permitir abrir esta carpeta. Prueba con una que esté dentro.")
+                    .font(.caption)
+                    .foregroundStyle(.orange)
+                    .multilineTextAlignment(.center)
+                    .frame(maxWidth: 340)
             }
-            .buttonStyle(.borderedProminent)
+            if isAboveHome {
+                Button("Ir a mi carpeta personal") { model.navigate(to: AccessManager.realHome.path) }
+                    .buttonStyle(.borderedProminent)
+                Button("Conceder acceso…") { grantAccess() }
+            } else {
+                Button("Conceder acceso…") { grantAccess() }
+                    .buttonStyle(.borderedProminent)
+            }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
+    }
+
+    private func grantAccess() {
+        // Desde / o /Users el selector se abre en la carpeta personal, que sí se puede conceder.
+        let start = isAboveHome ? AccessManager.realHome : URL(fileURLWithPath: model.path)
+        if let url = access.requestAccess(startingAt: start) {
+            grantedPath = url.path
+            model.navigate(to: url.path)
+        }
     }
 
     private func errorBanner(_ message: String) -> some View {
